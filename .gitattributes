@@ -1,0 +1,4 @@
+*.py text eol=lf
+data/ssh32/* text eol=lf
+results/ssh32/* text eol=lf
+README.md text eol=lf
