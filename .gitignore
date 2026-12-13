@@ -1,3 +1,11 @@
 __pycache__/
 *.py[cod]
 .venv/
+.env
+*.ova
+*.ovf
+*.vdi
+*.vmdk
+*.iso
+**/russellmitchell.zip
+/Workspace/

@@ -1,0 +1,8 @@
+id,path,kind,source,version,collected_or_created,records,labels,terms,purpose,bytes,sha256
+ssh-basic,synthetic/ssh-basic/ssh-sample.log,synthetic,LinuxAnalysisCTI,f6e40d1,2026-11-22,12,manual,Учебный сценарий,Входы SSH,1178,58188f0ccaf0c41bf21126b112d5805aa44a781f7e565e8b2eaf9150f85f1a9d
+ssh32,synthetic/ssh-32-episodes/events.log,synthetic,LinuxAnalysisCTI,035b4a3,2026-12-13,137,episodes,Учебный сценарий,Серии отказов и успешные входы,13895,452e68199f393ab0107f6c27cb2b1899261a4692cea1b7c707f40df515e83ccd
+ssh32-labels,synthetic/ssh-32-episodes/labels.csv,reference,LinuxAnalysisCTI,035b4a3,2026-12-13,32,review,Учебный сценарий,Эталон эпизодов,5755,26adef4ebf849a6e9f94e0751ec550b221bc4d3cab013a2a769b18b19ab261fd
+ssh-ioc,indicators/blocklist-de/ioc.csv,snapshot,https://lists.blocklist.de/lists/ssh.txt,ssh,2026-11-22,10,none,blocklist.de,Точное совпадение IP,972,53ad892522bbf004f3ea5cc50809610cdcbfa3931fd98790f6ff1db8dd010d29
+loghub-ssh,public/loghub/SSH.tar.gz,observed,https://zenodo.org/records/8196385,v8,2026-12-13,655147,none,public/loghub/LICENSE,Подсчёт повторений,4596666,296610a35773f58b7c295e5407fc5ccdf48beb3c544fc14a6309addf904a2712
+loghub-apache,public/loghub/Apache.tar.gz,observed,https://zenodo.org/records/8196385,v8,2026-12-13,56482,none,public/loghub/LICENSE,Диагностика Apache,262905,f2cb5014453c8a0f71596838e1639a2131ff6d360839ad280409f621a6cac452
+ait-intranet,public/ait-v2/samples/intranet-server.zip,simulated,https://zenodo.org/records/5789064,v2_0,2026-12-13,11154,line,CC BY-NC-SA 4.0,"HTTP, аутентификация и аудит одного узла",101061,dbd571f26ac448bc4878644ea26d6017b3ef31667491e8b5076b02aa524d43cb

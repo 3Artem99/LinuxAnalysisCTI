@@ -1,4 +1,12 @@
+* text=auto
 *.py text eol=lf
-data/ssh32/* text eol=lf
-results/ssh32/* text eol=lf
-README.md text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
+*.csv text eol=lf
+*.sha256 text eol=lf
+*.zip binary
+*.gz binary
+*.svg text eol=lf
+datasets/public/loghub/LICENSE binary

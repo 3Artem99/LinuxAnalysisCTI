@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="299" viewBox="0 0 800 299" role="img" aria-labelledby="title summary">
+  <title id="title">Как длина окна влияет на число пропусков</title>
+  <desc id="summary">Порог равен пяти отказам. Справа указано число эпизодов, требующих проверки. 60 с — 3 TP, 9 FN. 100 с — 4 TP, 8 FN. 300 с — 8 TP, 4 FN.</desc>
+  <rect width="100%" height="100%" fill="#f7fafc" rx="14"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#172f47">
+    <text x="26" y="38" font-size="22" font-weight="700">Как длина окна влияет на число пропусков</text>
+    <rect x="26" y="58" width="17" height="17" rx="3" fill="#08665c"/>
+    <text x="52" y="72" font-size="16">Обнаружено (TP)</text>
+    <rect x="311" y="58" width="17" height="17" rx="3" fill="#a4461c"/>
+    <text x="337" y="72" font-size="16">Пропущено (FN)</text>
+    <g transform="translate(0 98)" font-size="17">
+      <text x="26" y="24">60 с</text>
+      <rect x="186" width="540" height="36" fill="#e5edf3"/>
+      <rect x="186" width="135" height="36" fill="#08665c"/>
+      <rect x="321" width="405" height="36" fill="#a4461c"/>
+      <g text-anchor="middle" fill="#ffffff" font-weight="700">
+        <text x="253.5" y="24">3</text>
+        <text x="523.5" y="24">9</text>
+      </g>
+      <text x="771" y="24" text-anchor="end" font-weight="700">12</text>
+    </g>
+    <g transform="translate(0 153)" font-size="17">
+      <text x="26" y="24">100 с</text>
+      <rect x="186" width="540" height="36" fill="#e5edf3"/>
+      <rect x="186" width="180" height="36" fill="#08665c"/>
+      <rect x="366" width="360" height="36" fill="#a4461c"/>
+      <g text-anchor="middle" fill="#ffffff" font-weight="700">
+        <text x="276" y="24">4</text>
+        <text x="546" y="24">8</text>
+      </g>
+      <text x="771" y="24" text-anchor="end" font-weight="700">12</text>
+    </g>
+    <g transform="translate(0 208)" font-size="17">
+      <text x="26" y="24">300 с</text>
+      <rect x="186" width="540" height="36" fill="#e5edf3"/>
+      <rect x="186" width="360" height="36" fill="#08665c"/>
+      <rect x="546" width="180" height="36" fill="#a4461c"/>
+      <g text-anchor="middle" fill="#ffffff" font-weight="700">
+        <text x="366" y="24">8</text>
+        <text x="636" y="24">4</text>
+      </g>
+      <text x="771" y="24" text-anchor="end" font-weight="700">12</text>
+    </g>
+    <text x="26" y="281" font-size="14" fill="#405a72">SSH32 · 24 проверочных эпизода · 12 требуют проверки</text>
+  </g>
+</svg>

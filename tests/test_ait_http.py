@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from ait_http import NAME, compare, from_zip
+from tools.analysis.ait_http import NAME, compare, from_zip
 
 ROWS = [
     b'192.0.2.1 - - [23/Jan/2022:06:36:13 +0000] "GET /a HTTP/1.1" 404 9',

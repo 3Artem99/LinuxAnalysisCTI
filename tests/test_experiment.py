@@ -7,8 +7,8 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from experiment import DATA, SOURCE, RULES, match_labels, metrics, score
-from ssh_events import STAMP, detect, group, peak
+from tools.analysis.experiment import INDICATORS, SOURCE, RULES, match_labels, metrics, score
+from tools.parsing.ssh_events import STAMP, detect, group, peak
 
 BASE = datetime(2026, 11, 24, 23, 58)
 
@@ -60,7 +60,7 @@ class ParsingAndWindows(unittest.TestCase):
 class Experiment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.predictions = detect(SOURCE / "events.log", DATA / "ioc.csv")
+        cls.predictions = detect(SOURCE / "events.log", INDICATORS)
         with (SOURCE / "labels.csv").open(encoding="utf-8", newline="") as src:
             cls.labels = list(csv.DictReader(src))
 

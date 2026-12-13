@@ -1,0 +1,7 @@
+58188f0ccaf0c41bf21126b112d5805aa44a781f7e565e8b2eaf9150f85f1a9d  synthetic/ssh-basic/ssh-sample.log
+452e68199f393ab0107f6c27cb2b1899261a4692cea1b7c707f40df515e83ccd  synthetic/ssh-32-episodes/events.log
+26adef4ebf849a6e9f94e0751ec550b221bc4d3cab013a2a769b18b19ab261fd  synthetic/ssh-32-episodes/labels.csv
+53ad892522bbf004f3ea5cc50809610cdcbfa3931fd98790f6ff1db8dd010d29  indicators/blocklist-de/ioc.csv
+296610a35773f58b7c295e5407fc5ccdf48beb3c544fc14a6309addf904a2712  public/loghub/SSH.tar.gz
+f2cb5014453c8a0f71596838e1639a2131ff6d360839ad280409f621a6cac452  public/loghub/Apache.tar.gz
+dbd571f26ac448bc4878644ea26d6017b3ef31667491e8b5076b02aa524d43cb  public/ait-v2/samples/intranet-server.zip

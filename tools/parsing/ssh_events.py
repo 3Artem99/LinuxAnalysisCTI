@@ -1,11 +1,12 @@
 """Разбор учебного журнала. Этот модуль не читает эталон и не выходит в сеть."""
 
-import csv
 import re
 from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime
 from ipaddress import ip_address
+
+from tools.enrichment.indicators import read_indicators
 
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 GAP = 600
@@ -27,15 +28,6 @@ class Episode:
     end: datetime
     lines: list = field(default_factory=list)
     failures: list = field(default_factory=list)
-
-
-def read_indicators(path):
-    """Сверяем полные адреса, без поиска подстрок и сетевых запросов."""
-    with path.open(encoding="utf-8-sig", newline="") as src:
-        indicators = {str(ip_address(row["ip"])) for row in csv.DictReader(src)}
-    if not indicators:
-        raise ValueError("Пустая выборка индикаторов")
-    return indicators
 
 
 def group(lines):
