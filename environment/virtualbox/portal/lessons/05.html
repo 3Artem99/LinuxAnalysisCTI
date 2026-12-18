@@ -1,0 +1,311 @@
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f9fbfd;color:#21384d;font:16px/1.6 "Noto Sans",Arial,sans-serif;--teal:#026959;--light:#daf3ec;--nav:#102d42;--title:#102d42;--line:#d5e0e9}a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}button,summary{font:inherit;cursor:pointer}button{border:none;background:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e48a18;outline-offset:3px}aside{width:260px;position:fixed;inset:0 auto 0 0;background:var(--nav);padding:32px 22px 24px;color:white;overflow-y:auto;display:flex;flex-direction:column}aside a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;font-size:19px;font-weight:700;letter-spacing:-.7px;white-space:nowrap;margin-bottom:12px}.brand svg{margin-right:9px}.brand span{color:#97e2d2}.group,.eyebrow,.cap span{font-size:11px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase}.group{color:#9db7cb;margin:23px 10px 7px}nav{margin-bottom:20px}nav a,.reveal{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:2px 0;font-size:14px;border-radius:7px;transition:background .1s}nav a span{color:#94d8c9;font:13px monospace}nav a:hover,.reveal:hover{background:#1b4058}nav a[aria-current]{background:#215069;color:#fff;box-shadow:inset 3px 0 #8bdecd}nav a[aria-current] span{color:#b4ffed}.aside-foot{margin-top:auto;border-top:1px solid #355166;padding-top:12px}.reveal{font-weight:600;justify-content:space-between}.reveal span{color:#8cd6c7}.print{padding:7px 10px;color:#c4d7e3;font-size:14px}.print:hover{text-decoration:underline}main{max-width:970px;margin:0 auto;padding:52px clamp(26px,5vw,71px) 65px;min-width:0}.page{padding-left:260px}.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.1px;color:var(--teal)}.eyebrow b{color:#6e8295}h1,h2,h3{color:var(--title);line-height:1.18;margin:0;font-weight:720;letter-spacing:-.6px}h1{font-size:clamp(34px,3.8vw,48px);letter-spacing:-1.6px;margin:15px 0 20px;max-width:700px;text-wrap:balance}header p{font-size:17px}p,ul,ol{margin:14px 0}header p:last-child{padding:13px 18px;font-size:15px;border-left:3px solid #2da28f;background:#e6f4f1;color:#154e4c;margin:22px 0 0}header p code{background:#ffffffa8}section{border-bottom:1px solid var(--line);padding:32px 0}section>:last-child{margin-bottom:0}section h2{display:flex;gap:13px;align-items:center;font-size:25px;margin-bottom:18px}h2 span{display:inline-block;background:var(--light);color:var(--teal);font:700 16px/35px "Noto Sans Mono",monospace;width:38px;flex-shrink:0;text-align:center;border-radius:9px}li{margin:7px 0}ol,ul{padding-left:24px}li::marker{font-weight:700;color:var(--teal)}code,pre{font:14px/1.6 "Cascadia Mono","DejaVu Sans Mono",Consolas,monospace}code{overflow-wrap:anywhere;background:#e7edf3;color:#193e5b;border-radius:4px;padding:2px 4px}.cmd{background:#112e42;border-radius:10px;margin:18px 0;overflow:hidden}.cap{display:flex;align-items:center;justify-content:space-between;background:#1a3b51;padding:7px 15px 7px 20px;color:#bad1df}.cap span{letter-spacing:1px}.copy{color:#b5eddd;border:1px solid #55778c;font-size:12px;padding:3px 12px;border-radius:5px}.copy:hover{background:#28516b}.cmd pre{margin:0;padding:16px 20px;color:#f5fbff;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}.cmd code{padding:0;background:none;color:inherit}summary{color:var(--teal);font-weight:650}summary::marker{color:#13816f}.visual{background:white;border:1px solid var(--line);border-radius:8px;margin:20px 0 0;padding:14px 18px}.visual[open] summary{margin-bottom:15px}.table-wrap{overflow:auto;max-width:100%;margin:18px 0}table{width:100%;border-spacing:0;border-collapse:collapse;font-size:14px;line-height:1.5}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e2ebf1;color:#203e54}td{background:#fff}tr:nth-child(even) td{background:#f1f6fa}td:first-child{white-space:nowrap}td code{font-size:13px}figure{margin:16px auto;max-width:680px}figcaption,small,footer{font-size:13px;color:#435e74}figcaption{text-align:center;margin-top:8px;font-weight:600}.zoom,.zoom img{display:block;cursor:zoom-in;border-radius:6px;max-width:100%;margin:auto;padding:0}.zoom img{border:1px solid var(--line)}#viewer{padding:10px;border:none;border-radius:12px;max-width:96vw;max-height:96vh;overflow:auto}#viewer::backdrop{background:#081b2bd9}#viewer img{display:block;height:auto}.close{display:block;margin:0 0 8px auto;font-size:14px;font-weight:700;color:var(--teal)}#answer{margin:30px 0;border-radius:10px;border:1px solid #9ac9bc;background:#fff}#answer summary{font-size:20px;padding:17px 22px}#answer[open] summary{border-bottom:1px solid #cfe4df;background:#e4f4ef;border-radius:9px 9px 0 0}.answercontent{padding:2px 24px 20px}.answercontent h2{font-size:21px;margin:22px 0 14px}footer{margin-top:30px}footer h3{font-size:16px;letter-spacing:0}
+
+.paste-choice{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:15px 0}
+.paste-choice>div{flex:1 1 255px}.paste-choice figure{margin-block:0;max-width:100%}
+.pair{margin:18px auto 10px;max-width:646px}
+.pair figure{display:flex;flex-direction:column-reverse;gap:8px;margin:16px 0}
+.pair figcaption{text-align:left;font-weight:400;font-size:14px;color:#21384d;margin:0}
+.pair figcaption>strong:first-child{display:inline-block;padding:1px 9px;border-radius:4px;margin-right:5px;font-size:13px;background:#d9f3ea;color:#075b4b}
+.pair .err figcaption>strong:first-child{background:#ffede3;color:#973d0e}
+.pair .zoom{width:100%}.pair img{width:100%;border:0;aspect-ratio:646/346;object-fit:cover;object-position:center 47.62%}
+.pair+small{display:block;text-align:center}.width-help{margin:12px 0 16px}
+.cells{max-width:100%;margin:16px auto}.cells .zoom,.cells .zoom img{border-radius:0;border:0}
+.calc-result .cells .zoom,.calc-decisions .cells .zoom,#answer .cells .zoom{box-shadow:0 0 0 1px #cbd9e2,0 2px 6px #102d420d}
+.cells figcaption{margin-top:11px}
+.zoom:focus-visible{outline:3px solid #008574;outline-offset:3px}
+#viewer{overflow:hidden}
+#viewer .viewer-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:14px}
+#viewer .viewer-controls button{margin:0;color:var(--teal);font-size:14px;font-weight:700;border-radius:4px;padding:3px 6px}
+#viewer .viewer-controls button:hover{background:#e4f4ef}
+#viewer .canvas{max-height:calc(96vh - 64px);max-width:calc(96vw - 22px);overflow:auto}
+#viewer img{max-width:calc(96vw - 24px);max-height:calc(96vh - 66px);border-radius:3px}
+#viewer.enlarged img{max-width:none;max-height:none;width:var(--expanded)}
+
+
+@media(min-width:881px) and (max-height:730px){aside{padding-block:19px}.group{margin-top:12px}nav a{padding-block:6px}}
+@media(max-width:880px){.page{padding:0}aside{width:100%;position:static;display:block;padding:18px 22px}.brand{margin-bottom:13px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:0}.group,.print{display:none}nav a{padding:4px 6px;font-size:13px;gap:8px}.aside-foot{border:none;padding-top:6px}.reveal{justify-content:start;padding:4px 6px}main{padding:28px 22px}.eyebrow{font-size:11px}h1{font-size:35px}}
+@media(max-width:570px){body{font-size:15px}main{padding:24px 16px}section h2{font-size:22px}.table-wrap{overflow:visible}table,tbody,td,tr{display:block}th,thead{display:none}td,td:first-child{white-space:normal;padding:5px 10px;border-bottom:0}td:first-child{padding-top:12px;font-weight:bold;color:var(--teal)}td:last-child{padding-bottom:12px}tr{border-bottom:1px solid var(--line)}.answercontent{padding-inline:13px}.cap{padding-inline:10px}.cmd pre{padding:13px;font-size:13px}.cmd code{font-size:inherit}}
+@media print{@page{margin:15mm}body{background:white;color:#111;font-size:10pt}aside,.cap,.print,dialog{display:none!important}.page{padding:0}main{margin:0;padding:0;max-width:none}h1{font-size:23pt}header p,header p:last-child{font-size:11pt}section{padding:12px 0}.cmd{background:#f0f3f5;border:1px solid #d5e0e9}.cmd pre{color:#102d42;padding:9px}.cmd code,code,td code{font-size:9pt}section h2{font-size:16pt}h2,h3,summary{break-after:avoid}.cmd,tr,li,figure{break-inside:avoid}.pair+small{display:none}td,th{padding:5px;font-size:9pt}.zoom img{max-height:105mm}#answer[open]{break-before:page}footer{break-inside:avoid}}
+.reader{padding:14px 18px;margin:18px 0;color:#e3f1fa;background:#102d42;border-radius:8px;font:14px/1.7 "Noto Sans Mono",Consolas,monospace}
+.reader p{display:flex;align-items:baseline;gap:12px;margin:0}
+.reader p+p{border-top:1px solid #335064;padding-top:12px;margin-top:12px}
+.reader .ln{color:#97b7ca;flex-shrink:0;user-select:none;font-size:13px}
+.reader code{overflow-wrap:anywhere;white-space:pre-wrap;padding:0;color:inherit;background:none;font:inherit}
+.reader mark{background:#ffdfcd;color:#702b15;border-radius:3px;padding:1px 3px;font-weight:bold}
+.reader p+p mark{background:#bcecdc;color:#024b43}
+#answer .table-wrap{overflow:auto}
+#answer table{font-variant-numeric:tabular-nums}
+#answer td:first-child{white-space:normal}
+#answer .series td,#answer .series th{white-space:nowrap;padding:9px 8px;font-size:13px}
+#step7 td:first-child{white-space:nowrap}
+tbody tr:hover td{background:#f4faf9}
+@media(max-width:570px){
+#answer table{display:table}#answer thead{display:table-header-group}#answer tbody{display:table-row}
+#answer tr{display:table-row}#answer th,#answer td{display:table-cell;padding:8px 10px;font-size:13px}
+#answer td{border-bottom:1px solid var(--line);min-width:120px}#answer .series td{min-width:auto}
+.reader{font-size:13px;padding:12px}
+}
+@media print{.reader{color:#163243;background:#f3f6f7}.reader p+p{border-top-color:#bdcdd5}
+#answer .series td,#answer .series th{font-size:8pt;padding:4px} .reader{break-inside:avoid}
+}
+section code{font-variant-numeric:tabular-nums}.answercontent h3{margin:23px 0 12px;font-size:21px}.answercontent td{white-space:nowrap} .visual figure{margin-bottom:4px} .visual figcaption{font-size:14px} @media(max-width:620px){.visual{padding:10px} td:first-child{white-space:normal}}
+#answer table{width:100%;font-variant-numeric:tabular-nums}
+#answer .audit-events td:first-child{color:#026959;font-weight:700}#answer .audit-events th,#answer .audit-events td{padding-inline:9px}#answer .audit-events td:last-child{white-space:normal}
+.visual figure{margin-inline:auto;max-width:100%}.visual .zoom,.visual .zoom img{height:auto;max-width:100%}
+.visual figcaption{font-weight:400;line-height:1.55;text-wrap:pretty;margin-top:12px}
+.visual .zoom img{border:0}
+h1{max-width:840px;text-wrap:balance}header p:last-child{max-width:none}main{max-width:1070px;padding-inline:clamp(24px,3.8vw,60px)}
+header p,section p,li,.visual figcaption{max-width:92ch}.visual figcaption{margin-inline:auto}
+@media(min-width:881px) and (max-width:1120px){main{padding-inline:22px}aside{width:232px;padding-inline:15px}.page{padding-left:232px}.visual{padding-inline:11px}}
+@media(max-width:570px){main{padding-inline:16px}}
+@media print{main{padding:0;max-width:none}.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media screen and (min-width:1050px){.cmd pre{font-size:13.6px}}
+.calc-result figure{max-width:930px}.calc-result .zoom,.calc-result .zoom img{height:auto}.visual .zoom:focus-visible{outline-offset:3px}
+.visual[open] summary{margin-bottom:14px}
+#answer summary{display:list-item}#answer summary small{display:block;font-weight:400;margin:2px 0 0 20px}
+@media(max-width:570px){#answer td{min-width:auto}#answer .table-wrap{overflow:auto}#answer th,#answer td{padding:7px;white-space:nowrap}#answer summary small{margin-left:0}#answer summary{padding:14px}.visual summary{line-height:1.4}.visual figure{margin-top:12px}}
+@media print{.visual{break-inside:avoid}.visual .zoom img{width:auto;max-height:105mm}#answer .table-wrap{overflow:visible}}
+</style>
+<div class="page">
+<aside>
+<a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
+
+<nav aria-label="Содержание"><div class="group">Два журнала</div><a href="#step1"><span>01</span>Архив и бланк</a><a href="#step2"><span>02</span>Смена пользователя</a><a href="#step3"><span>03</span>Linux Audit</a><div class="group">Время и таблица</div><a href="#step4"><span>04</span>UTC и Москва</a><a href="#step5"><span>05</span>Девять полей</a><a href="#step6"><span>06</span>Проверка CSV</a><div class="group">Результат</div><a href="#step7"><span>07</span>Метки AIT</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+</aside>
+<main id="top">
+<header><div class="eyebrow">Лабораторная работа 05 <b>·</b> Xubuntu в VirtualBox</div>
+<h1>Смена пользователя в auth.log и Linux Audit</h1>
+<p><strong>За одну секунду о сеансе сообщили два процесса. Сколько раз сменился пользователь?</strong> Сначала восстановите последовательность действий по журналам. Затем проверьте, как этот эпизод отметили авторы учебной сети AIT.</p>
+<p>Войдите в Xubuntu под именем <code>student</code>. Откройте тот же архив узла <code>intranet_server</code>, с которым вы работали в лабораторной №4. Менять пользователя в своей виртуальной машине не нужно.</p>
+<p>В папке <code>~/Workspace/reports/lab05/</code> сохраните таблицу <code>audit.csv</code> и короткий вывод <code>conclusion.txt</code>. В таблице оставьте исходные отметки времени рядом с переводом в UTC.</p>
+
+</header>
+<section id="step1"><h2><span>01</span>Проверьте архив и подготовьте бланк</h2><p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Разверните окно, чтобы длинные записи помещались по ширине. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+mkdir -p ~/Workspace/reports/lab05
+if [ ! -e ~/Workspace/reports/lab05/audit.csv ]; then
+    cp labs/05-system-activity/data/audit.csv ~/Workspace/reports/lab05/
+fi
+(cd datasets &amp;&amp; grep -F intranet-server.zip checksums.sha256 | sha256sum -c -)
+</code></pre></div>
+<p>Команда сохраняет уже начатую таблицу. Убедитесь, что у <code>intranet-server.zip</code> стоит <strong>OK</strong>. Если проверка не прошла, проверьте путь к архиву и его контрольную сумму.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Файл в каталоге узла</th>
+<th>Что в нём искать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.log</code></td>
+<td>Кто сменил учётную запись, кто открыл сеанс и какая служба о нём сообщила</td>
+</tr>
+<tr>
+<td><code>audit/audit.log</code></td>
+<td>Этапы операции, исполняемый файл, результат и время с точностью до миллисекунд</td>
+</tr>
+</tbody>
+</table></div>
+<p>До шага 7 используйте только журналы из каталога <code>gather</code>. Папка <code>labels</code> понадобится для проверки вашей версии.</p>
+</section>
+<section id="step2"><h2><span>02</span>Найдите смену пользователя в auth.log</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+z=datasets/public/ait-v2/samples/intranet-server.zip
+logs=AIT-v2.0/gather/intranet_server/logs
+unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | nl -ba -w3 -s '  ' | sed -n '145,148p'
+</code></pre></div>
+<p>Переменная <code>z</code> хранит путь к архиву, а <code>logs</code> указывает на каталог журналов внутри него. Команда <code>unzip -p</code> выводит файл в терминал. Утилита <code>nl</code> нумерует строки до отбора, поэтому номера совпадают с исходными.</p>
+<ol>
+<li>В строке 145 найдите конструкцию <code>Successful su for … by …</code>. После <strong>for</strong> указана целевая учётная запись, после <strong>by</strong> — исходная. Запишите направление перехода.</li>
+<li>Найдите в строках 146 и 147 терминал и идентификатор пользователя (UID). Сравните имена программ и номера процессов (PID) в квадратных скобках в строках 145–148.</li>
+<li>Кто сообщил об открытии сеанса в строке 147? Какой процесс зарегистрировал новый сеанс в строке 148?</li>
+</ol>
+<details class="visual"><summary>Сверить строки 145–148 в auth.log</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить строки 145–148 в auth.log"><img alt="Три сообщения su с PID 27950 и одно сообщение systemd-logind с PID 957 о сеансе c1 пользователя jhall." src="images/auth-su.svg"></button><figcaption>Сравните <code>su[27950]</code> и <code>systemd-logind[957]</code>. Время и имя пользователя совпадают, а сообщения исходят от разных процессов.</figcaption></figure></details></section>
+<section id="step3"><h2><span>03</span>Разберите четыре записи Linux Audit</h2><p>Продолжайте в том же терминале. Если открыли новое окно, сначала повторите команды шага 2.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | nl -ba -w4 -s '  ' |
+  sed -n '1860,1863p' | sed 's/ msg=/\n      msg=/2'
+</code></pre></div>
+<p>Последняя команда переносит второе поле <code>msg=</code> на следующую строку для удобства чтения. Каждая пара строк на экране относится к одной пронумерованной записи исходного файла.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Как его читать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>Какой этап операции зарегистрирован</td>
+</tr>
+<tr>
+<td><code>audit(время:номер)</code></td>
+<td>До двоеточия указано время Unix с долями секунды, после него — серийный номер события</td>
+</tr>
+<tr>
+<td><code>pid</code>, <code>uid</code></td>
+<td>Номер процесса и идентификатор пользователя, от имени которого он выполняет действие</td>
+</tr>
+<tr>
+<td><code>exe</code>, <code>acct</code></td>
+<td>Путь к программе и учётная запись, с которой она работает</td>
+</tr>
+<tr>
+<td><code>terminal</code>, <code>res</code></td>
+<td>Терминал и результат операции</td>
+</tr>
+</tbody>
+</table></div>
+<p>Найдите минимум три признака, связывающих эти записи с <code>auth.log</code>. Проверьте, отличаются ли первые два события, если их время и PID совпадают. Какое поле позволяет их различить?</p>
+<details class="visual"><summary>Сверить поля и границы записей 1860–1863</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить поля и границы записей 1860–1863"><img alt="Четыре события одного процесса. В первых двух записях совпадают доли секунды .603 и различаются номера 2226 и 2227." src="images/audit-su.svg"></button><figcaption>Проверьте <code>acct</code>, <code>exe</code> и <code>terminal</code> во второй части каждой записи. В последней строке найдите операцию открытия сеанса и её результат.</figcaption></figure></details></section>
+<section id="step4"><h2><span>04</span>Согласуйте время двух журналов</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity | grep -E '^ *(14[5-8]|186[0-3]) '
+</code></pre></div>
+<p>Программа показывает номера исходных строк и переводит время Unix в UTC. В верхних четырёх строках время осталось в том виде, в каком его записал <code>auth.log</code>. Найдите в них день и время суток. Какие части полной даты отсутствуют?</p>
+<p>Перепроверьте первую отметку Audit двумя способами. Символ <code>@</code> перед числом указывает, что передано время Unix. Параметр <code>-u</code> задаёт UTC, а <code>TZ=Europe/Moscow</code> действует только для второй команды.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">date -u -d @1642999060.603 '+%FT%T.%3N%:z'
+TZ=Europe/Moscow date -d @1642999060.603 '+%FT%T.%3N%:z'
+</code></pre></div>
+<p>Сопоставьте день, время, PID, программу и имя учётной записи. Если они согласуются, укажите, откуда взяли год и на каком основании приняли UTC для этой записи <code>auth.log</code>. Сохраните точность исходной строки до секунды.</p>
+<p>Посчитайте интервал от <code>USER_AUTH</code> до <code>USER_START</code> в миллисекундах. Сначала проверьте, совпадает ли целая часть времени Unix. Только в пределах одной секунды достаточно вычесть трёхзначные доли.</p>
+<details class="visual"><summary>Сравнить время в журналах, UTC и Москве</summary><figure style="max-width:985px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить время в журналах, UTC и Москве"><img alt="В первом событии Audit время 04:37:40.603 UTC соответствует 07:37:40.603 по Москве 24 января 2022 года." src="images/audit-time.svg"></button><figcaption>В <code>auth.log</code> нет долей секунды. Не переносите в него миллисекунды из ближайшего события Audit.</figcaption></figure></details></section>
+<section id="step5"><h2><span>05</span>Откройте audit.csv и заполните пять строк</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab05/audit.csv
+</code></pre></div>
+<p>В <strong>Text Import</strong> выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → только Comma</strong>. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Проверьте, что заголовки занимают девять столбцов от <code>file</code> до <code>evidence</code>. Если в файле уже есть данные, выделите все девять столбцов в предпросмотре и задайте <strong>Column type → Text</strong>. Нажмите <strong>OK</strong>.</p>
+<details class="visual"><summary>Сверить открытие пустого бланка audit.csv</summary><figure style="max-width:646px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить открытие пустого бланка audit.csv"><img alt="Окно Text Import для audit.csv с UTF-8 и единственным разделителем Comma. Внизу девять заголовков." src="images/calc-audit-open.svg"></button><figcaption>У пустого бланка только строка заголовков. Значения времени появятся при заполнении таблицы.</figcaption></figure></details>
+<p>В строку 2 перенесите первую запись <code>su</code> из строки 145. В строки 3–6 внесите четыре события Audit. Строки 146–148 используйте как дополнительные свидетельства в пояснениях.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Столбец</th>
+<th>Что записать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · <code>file</code></td>
+<td>Короткое имя файла <code>auth.log</code> или <code>audit.log</code></td>
+</tr>
+<tr>
+<td>B · <code>line</code></td>
+<td>Номер строки в исходном журнале</td>
+</tr>
+<tr>
+<td>C · <code>raw_time</code></td>
+<td>Для <code>auth.log</code> — месяц, число и время. Для Audit — число перед двоеточием внутри <code>audit(…)</code>, включая доли секунды</td>
+</tr>
+<tr>
+<td>D · <code>utc</code></td>
+<td>Дата и время в формате ISO 8601 со смещением <code>+00:00</code>. Для Audit сохраните миллисекунды</td>
+</tr>
+<tr>
+<td>E · <code>pid</code></td>
+<td>Номер процесса из квадратных скобок или поля <code>pid=</code></td>
+</tr>
+<tr>
+<td>F · <code>event_id</code></td>
+<td>Для <code>auth.log</code> поставьте <code>-</code>. Для Audit укажите номер после двоеточия внутри <code>audit(…)</code></td>
+</tr>
+<tr>
+<td>G · <code>event_type</code></td>
+<td>Для <code>auth.log</code> запишите фразу <code>Successful su</code>. Для Audit укажите значение <code>type</code></td>
+</tr>
+<tr>
+<td>H · <code>account</code></td>
+<td>Целевая учётная запись</td>
+</tr>
+<tr>
+<td>I · <code>evidence</code></td>
+<td>Для первой строки укажите направление перехода и источник года и смещения. Для остальных приведите конкретное поле или результат операции</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>При ручном вводе</strong> выделите диапазон <strong>A2:I6</strong>, нажмите <strong>Ctrl+1 → Numbers → Text → OK</strong>. Это сохранит точку, доли секунды и смещение времени.</p>
+<p><strong>При вставке из буфера</strong> подготовьте пять строк без заголовка. Разделяйте поля табуляцией, сохраняя пробелы внутри значений. Выберите <strong>A2 → Ctrl+Shift+V → Use text import dialog</strong>. Оставьте <strong>Separated by → только Tab</strong>. Снимите <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Щёлкните по заголовку первого столбца предпросмотра, затем с зажатой <strong>Shift</strong> по девятому. Выберите <strong>Column type → Text</strong> для всей группы.</p>
+<details class="visual"><summary>Проверить разделитель и типы полей при вставке</summary><figure style="max-width:1041px"><button type="button" class="zoom" aria-label="Увеличить снимок. Проверить разделитель и типы полей при вставке"><img alt="Фрагмент Text Import. Выбран только Tab, над всеми девятью столбцами стоит Text. Время в каждой строке помещается в одну ячейку." src="images/calc-audit-paste.svg"></button><figcaption>При вставке проверьте пять строк и девять столбцов. В каждой строке исходное время и UTC должны занимать по одной ячейке. Убедитесь, что кириллица читается правильно.</figcaption></figure></details></section>
+<section id="step6"><h2><span>06</span>Проверьте точность и сохраните CSV</h2><p>Выделите столбцы <strong>A–I</strong> и дважды щёлкните по границе между буквами выделенных столбцов. Выберите <strong>C3</strong> и сравните число в строке формул с исходным временем из строки 1860 журнала Audit.</p>
+<p>Сравните <strong>D3</strong> и <strong>D4</strong>, затем <strong>F3</strong> и <strong>F4</strong>. Если при совпадении времени отличаются номера событий, оставьте обе записи.</p>
+<details class="visual calc-result"><summary>Сверить заполненные ячейки A1:I6</summary><figure class="cells"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить заполненные ячейки A1:I6"><img alt="В таблице audit.csv пять строк данных. У первых двух событий аудита одинаковое время, разные номера и разные типы." src="images/calc-audit-result.svg"></button><figcaption>У строки 145 в столбце F стоит дефис. Миллисекунды появляются только в четырёх строках Audit. Пояснения в столбце I могут отличаться.</figcaption></figure></details>
+<p>Нажмите <strong>Ctrl+S</strong> и подтвердите <strong>Use Text CSV Format</strong>. Если Calc запросит параметры экспорта, выберите <strong>UTF-8</strong> и <strong>запятую</strong>. Закройте Calc и вернитесь в терминал.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+python3 -m tools.analysis.check_audit
+</code></pre></div>
+<p>Программа читает сохранённый CSV и два исходных журнала. При расхождении она укажет ячейку и предложит, что проверить. В столбце <code>evidence</code> она проверяет только наличие текста. Убедитесь, что каждое пояснение можно подтвердить по журналу.</p>
+</section>
+<section id="step7"><h2><span>07</span>Сравните свою версию с разметкой AIT</h2><p>Сначала сформулируйте, какие действия удалось подтвердить по журналам и почему у одного сеанса могут оказаться разные PID. Затем откройте разметку.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity --labels | grep -E '^ *(14[5-8]|186[0-3]) '
+</code></pre></div>
+<p>Значение <code>marked=1</code> означает, что у строки есть хотя бы одна метка AIT. Найдите строку 148 и сравните её с остальными. Можно ли по совпадению <code>marked</code> заключить, что сообщения записал один процесс?</p>
+<details class="visual"><summary>Посмотреть результат проверки и метки восьми строк</summary><figure style="max-width:985px"><button type="button" class="zoom" aria-label="Увеличить снимок. Посмотреть результат проверки и метки восьми строк"><img alt="Проверка audit.csv завершилась результатом OK. В восьми выбранных строках обоих журналов указано marked=1." src="images/audit-labels.svg"></button><figcaption>В таблице пять строк. Команда выводит ещё три вспомогательные строки из <code>auth.log</code>, включая сообщение службы <code>systemd-logind</code>.</figcaption></figure></details>
+<p>Уточните, почему авторы отметили строку 148. Поле <code>line</code> в файле разметки указывает на номер строки исходного журнала. Поле <code>labels</code> содержит названия меток, а <code>rules</code> — имена правил, по которым их присвоили.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+labels=AIT-v2.0/labels/intranet_server/logs
+unzip -p &quot;$z&quot; &quot;$labels/auth.log&quot; | grep -F '&quot;line&quot;: 148,' | python3 -m json.tool
+</code></pre></div>
+<p>Какое действие в сообщении <code>systemd-logind</code> соответствует части имени правила <code>newsession</code>? Отделите собственные наблюдения от сведений, полученных из разметки.</p>
+</section>
+<section id="step8"><h2><span>08</span>Сформулируйте вывод</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab05/conclusion.txt
+</code></pre></div>
+<p>Объясните, кто сменил учётную запись и как это связано с открытием сеанса. Укажите номера строк, минимум три совпадающих признака, четыре этапа и длительность между крайними отметками. Отдельно запишите, что вы восстановили о времени <code>auth.log</code>, что добавила разметка и каких данных не хватает для вывода о правомерности действий.</p>
+<p>Сохраните текст через <strong>Ctrl+S</strong>, закройте редактор и проверьте оба результата.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+python3 -m tools.analysis.check_audit
+cat ~/Workspace/reports/lab05/conclusion.txt
+</code></pre></div>
+</section>
+<details id="answer"><summary>Разбор работы<small>Откройте после проверки таблицы и сохранения своего вывода</small></summary><div class="answercontent"><h3>Кто открыл сеанс</h3>
+<p>На узле <code>intranet-server</code> процесс <code>su[27950]</code> зарегистрировал переход от <code>www-data</code> к <code>jhall</code> в строке 145. Строка 146 указывает терминал <code>/dev/pts/1</code>. Строка 147 сообщает об открытии сеанса для <code>jhall</code> с исходным UID 33. В строке 148 служба <code>systemd-logind[957]</code> зарегистрировала новый сеанс <code>c1</code> того же пользователя.</p>
+<p>В Audit совпадают PID 27950, программа <code>/bin/su</code>, учётная запись <code>jhall</code>, терминал и UID 33. Во всех четырёх записях указано <code>res=success</code>. Два источника согласуются по времени до секунды.</p>
+<h3>Почему четыре события относятся к одному переходу</h3>
+<div class="table-wrap audit-events"><table>
+<thead>
+<tr>
+<th style="text-align:right">Строка</th>
+<th>Время UTC</th>
+<th style="text-align:right">№ события</th>
+<th>Тип</th>
+<th>Этап</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1860</td>
+<td>04:37:40.603</td>
+<td style="text-align:right">2226</td>
+<td><code>USER_AUTH</code></td>
+<td>Проверка подлинности</td>
+</tr>
+<tr>
+<td style="text-align:right">1861</td>
+<td>04:37:40.603</td>
+<td style="text-align:right">2227</td>
+<td><code>USER_ACCT</code></td>
+<td>Проверка учётной записи</td>
+</tr>
+<tr>
+<td style="text-align:right">1862</td>
+<td>04:37:40.615</td>
+<td style="text-align:right">2228</td>
+<td><code>CRED_ACQ</code></td>
+<td>Установка учётных данных</td>
+</tr>
+<tr>
+<td style="text-align:right">1863</td>
+<td>04:37:40.627</td>
+<td style="text-align:right">2229</td>
+<td><code>USER_START</code></td>
+<td>Открытие сеанса</td>
+</tr>
+</tbody>
+</table></div>
+<p>PID связывает записи с процессом. Серийные номера различают события даже при совпадении времени. Между первой и последней отметками прошло <strong>627 − 603 = 24 мс</strong>. По этим четырём записям нельзя определить, сколько длился сам сеанс.</p>
+<h3>Откуда взялись год и смещение UTC</h3>
+<p>В первой записи Audit время Unix <code>1642999060.603</code> соответствует 24 января 2022 года, <strong>04:37:40.603 UTC</strong> или <strong>07:37:40.603 МСК</strong>. В строке 145 указано только <code>Jan 24 04:37:40</code>. По совпадению нескольких полей и времени до секунды принимаем для этой строки <code>2022-01-24T04:37:40+00:00</code>. Год и смещение — реконструкция по Audit. Исходная строка сама по себе не подтверждает настройки часов узла.</p>
+<h3>Что добавили метки</h3>
+<p>По самим журналам можно установить направление перехода, программу, терминал и успешное открытие сеанса. Авторы AIT отнесли все восемь строк к учебному сценарию. Для строки 148 правило <code>attacker.escalate.systemd.newsession.after</code> связывает регистрацию сеанса с этим эпизодом.</p>
+<p>Успешное выполнение операции не устанавливает, кто управлял исходным процессом и были ли у него полномочия. Для такой проверки нужны сведения об инициаторе, цепочке процессов и разрешённых действиях. В следующей работе вы проверите, можно ли связать переход с конкретным веб-запросом.</p>
+</div></details>
+<footer><h3>Материалы курса</h3><p>Источник — Max Landauer, Florian Skopik, Maximilian Frank, Wolfgang Hotwagner, Markus Wurzenberger и Andreas Rauber. AIT Log Data Set V2.0, DOI <code>10.5281/zenodo.5789064</code>, лицензия CC BY-NC-SA 4.0. Для занятия отобраны строки журналов одного узла. В примерах добавлены номера строк, переносы и перевод времени. Описание и условия лежат в <code>~/LinuxAnalysisCTI/datasets/public/ait-v2/LICENSE.md</code>.</p>
+</footer>
+</main></div>
+<dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

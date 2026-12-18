@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- LinuxAnalysisCTI / VirtualBox / offline -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Практикум по анализу журналов Linux · LinuxAnalysisCTI</title>
+  <link rel="icon" href="<!-- ICON -->">
+  <style><!-- STYLE --></style>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M13.5 14.5a6.1 6.1 0 1 0-4-4L2.5 17.5V22h4v-3h3v-2h1.7z"/><circle cx="16.8" cy="7.2" r="1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 21 3m-7 1-1 1"/><circle cx="12" cy="12" r="1"/><circle cx="6" cy="15" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9h18M3 15h18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="9.5" cy="7.5" r="3.9"/><path d="M2.5 20v-1a6 6 0 0 1 6-5h1.6m8-3.5 4 1.8v3.8c0 2.3-1.6 4.1-4 5.2-2.6-1.1-4.1-2.9-4.1-5.2v-3.8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7.5 11h6m-6-3h3m-3 6h3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.3c-1.1.8-1.7 1.2-1.7 2.5M12 17h.01"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+  </svg>
+  <div id="home">
+    <header class="mast">
+      <div class="container">
+        <div class="wordmark"><span class="mark"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="m7 9 7 7-7 7m10 0h8"/></svg></span>LinuxAnalysis<span>CTI</span></div>
+        <div class="mast-actions">
+          <span class="offline"><i></i>Доступно без сети</span>
+          <button type="button" class="help" aria-haspopup="dialog"><svg><use href="#i-help"/></svg>Как работать</button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <header class="intro">
+        <!-- ART -->
+        <div class="intro-body">
+          <div class="platform">Xubuntu <b></b> VirtualBox</div>
+          <h1>Анализ журналов Linux</h1>
+          <p>Проверьте входы по SSH, сопоставьте IP-адреса с индикаторами угроз и восстановите ход событий по трём журналам.</p>
+          <div class="launch">
+            <a class="start" href="#lab01"><span>Начать практикум</span><svg><use href="#i-arrow"/></svg></a>
+            <span class="hint">6 работ · 48 шагов</span>
+          </div>
+        </div>
+      </header>
+      <section id="program" aria-labelledby="course-heading">
+        <div class="list-head">
+          <h2 id="course-heading">Лабораторные работы</h2>
+          <div class="status">
+            <span id="meter-text" aria-live="polite">Выполнено <strong>0 из 6</strong></span>
+            <span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <ol class="lessons">
+          <li><a href="#lab01" class="tile jade">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-terminal"/></svg></span><span class="num">01</span></div>
+            <h3>Системный журнал</h3>
+            <p>Найдите запись в journalctl и сравните время одного события в МСК и UTC.</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>observation.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+          <li><a href="#lab02" class="tile blue">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-key"/></svg></span><span class="num">02</span></div>
+            <h3>Входы по SSH</h3>
+            <p>Найдите серии отказов и успешные входы. Учтите повторы в журнале.</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>series.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+          <li><a href="#lab03" class="tile purple">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-target"/></svg></span><span class="num">03</span></div>
+            <h3>Индикаторы угроз</h3>
+            <p>Сравните четыре правила на 24 тестовых эпизодах SSH. Какие входы они пропустили?</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>decisions.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+          <li><a href="#lab04" class="tile sky">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-globe"/></svg></span><span class="num">04</span></div>
+            <h3>Журналы Apache</h3>
+            <p>Сверьте ответы HTTP с метками AIT. Какие запросы пропустит фильтр по коду 404?</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>http.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+          <li><a href="#lab05" class="tile orange">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-user"/></svg></span><span class="num">05</span></div>
+            <h3>Смена пользователя</h3>
+            <p>Сопоставьте записи auth.log и Linux Audit, чтобы установить, кто открыл сеанс.</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>audit.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+          <li><a href="#lab06" class="tile mint">
+            <div class="tile-top"><span class="glyph"><svg><use href="#i-search"/></svg></span><span class="num">06</span></div>
+            <h3>Итоговое расследование</h3>
+            <p>Соберите хронологию и проверьте, связан ли веб-запрос со сменой пользователя.</p>
+            <div class="tile-end"><svg><use href="#i-doc"/></svg>timeline.csv<svg><use href="#i-arrow"/></svg></div>
+          </a></li>
+        </ol>
+      </section>
+      <footer class="note"><svg><use href="#i-school"/></svg><span>Результаты работ сохраняйте в <code>~/Workspace/reports/</code></span><span id="storage-note"></span></footer>
+    </main>
+  </div>
+  <dialog id="help-box" aria-labelledby="help-title">
+    <form method="dialog"><button class="dismiss" aria-label="Закрыть" autofocus><svg><use href="#i-x"/></svg></button></form>
+    <h2 id="help-title">Как работать с курсом</h2>
+    <h3>1. Откройте лабораторную</h3>
+    <p>Начните с первой работы или выберите нужную карточку. В каждой методичке восемь шагов. Снимки раскрываются по заголовку, а по щелчку открываются крупнее.</p>
+    <h3>2. Выполните команды в Xubuntu</h3>
+    <p>Откройте терминал через <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. Нажмите «Скопировать» над командой и вставьте её в терминал через <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>.</p>
+    <h3>3. Сохраните результат</h3>
+    <p>Положите таблицу CSV и <code>conclusion.txt</code> в папку своей работы, например <code>~/Workspace/reports/lab01/</code>. Проверьте таблицу по методичке и откройте разбор.</p>
+    <h3>4. Отметьте работу выполненной</h3>
+    <p>Кнопка вверху методички ставит или снимает отметку. Браузер запоминает отметки и последний шаг на этом устройстве. Портал не читает содержимое папки с результатами.</p>
+    <small>Все задания и иллюстрации открываются без сети. Интернет понадобится только для перехода к внешним источникам.</small>
+  </dialog>
+  <div id="workspace" hidden>
+    <div class="course-bar">
+      <a class="back-home" href="#home"><svg class="left"><use href="#i-arrow"/></svg>Все работы</a>
+      <span class="current-title"></span>
+      <button class="complete" type="button" aria-pressed="false"><svg><use href="#i-check"/></svg><span>Отметить выполненной</span></button>
+      <a class="prev" title="Предыдущая работа" aria-label="Предыдущая работа"><svg class="left"><use href="#i-arrow"/></svg></a>
+      <a class="next" title="Следующая работа" aria-label="Следующая работа"><span>Далее</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div id="reading"></div>
+  </div>
+  <noscript>Для навигации по курсу откройте этот файл в Firefox с включённым JavaScript.</noscript>
+  <!-- LESSONS -->
+  <script><!-- SCRIPT --></script>
+</body>
+</html>

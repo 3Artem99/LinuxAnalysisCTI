@@ -1,16 +1,22 @@
-# Практикум
+# Лабораторные работы в Xubuntu
 
-Начните с [подготовки среды](../environment/README.md) или откройте примеры без ВМ. Задания идут от одной строки к сопоставлению разных источников.
+[Главная](../README.md) · [Подготовка Xubuntu](../environment/virtualbox/README.md) · [Как открыть портал](../environment/virtualbox/portal/README.md)
 
-| Занятие | Выполнение | Самопроверка |
-|---|---|---|
-| [01. Регистрация событий](01-linux-logging/README.md) | [Задание](01-linux-logging/tasks/README.md) · [Бланк](01-linux-logging/data/) | [Разбор](01-linux-logging/solutions/README.md) |
-| [02. Аутентификация](02-authentication/README.md) | [Задание](02-authentication/tasks/README.md) · [Бланк](02-authentication/data/) | [Разбор](02-authentication/solutions/README.md) |
-| [03. Индикаторы компрометации](03-threat-intelligence/README.md) | [Задание](03-threat-intelligence/tasks/README.md) · [Бланк](03-threat-intelligence/data/) | [Разбор](03-threat-intelligence/solutions/README.md) |
-| [04. Веб-сервер](04-web-server/README.md) | [Задание](04-web-server/tasks/README.md) · [Бланк](04-web-server/data/) | [Разбор](04-web-server/solutions/README.md) |
-| [05. Системная активность](05-system-activity/README.md) | [Задание](05-system-activity/tasks/README.md) · [Бланк](05-system-activity/data/) | [Разбор](05-system-activity/solutions/README.md) |
-| [06. Расследование](06-investigation/README.md) | [Задание](06-investigation/tasks/README.md) · [Бланк](06-investigation/data/) | [Разбор](06-investigation/solutions/README.md) |
+Откройте методичку по названию работы. В каждом задании восемь шагов. Скопируйте бланк в свою рабочую папку и сохраните рядом короткий вывод. В портале вы можете отметить работу выполненной и продолжить с последнего шага.
 
-Общие журналы лежат в [datasets](../datasets/README.md). Локальные папки `data/` содержат бланки заданий. Каталоги `images/` оставлены для снимков экрана из проверенной учебной ВМ.
+| № | Методичка | Бланк | После выполнения |
+|:--|:--|:--|:--|
+| 01 | [Системный журнал](01-linux-logging/virtualbox/README.md) | [observation.csv](01-linux-logging/data/observation.csv) | [Разбор](01-linux-logging/solutions/README.md) |
+| 02 | [Входы по SSH](02-authentication/virtualbox/README.md) | [series.csv](02-authentication/data/series.csv) | [Разбор](02-authentication/solutions/README.md) |
+| 03 | [Индикаторы угроз](03-threat-intelligence/virtualbox/README.md) | [decisions.csv](03-threat-intelligence/data/decisions.csv) | [Разбор](03-threat-intelligence/solutions/README.md) |
+| 04 | [Журналы Apache](04-web-server/virtualbox/README.md) | [http.csv](04-web-server/data/http.csv) | [Разбор](04-web-server/solutions/README.md) |
+| 05 | [Смена пользователя](05-system-activity/virtualbox/README.md) | [audit.csv](05-system-activity/data/audit.csv) | [Разбор](05-system-activity/solutions/README.md) |
+| 06 | [Итоговое расследование](06-investigation/virtualbox/README.md) | [timeline.csv](06-investigation/data/timeline.csv) | [Разбор](06-investigation/solutions/README.md) |
 
-[Форма отчёта](../templates/report-template.md) · [К началу курса](../README.md)
+## Где лежат материалы
+
+- В папке каждой работы находятся её бланк, задание, разбор и иллюстрации.
+- Для всех работ используется общий [каталог данных](../datasets/README.md). Сохраняйте свои результаты в папке соответствующей работы внутри `~/Workspace/reports/`.
+- Если в задании требуется описать метод и ограничения, используйте [шаблон отчёта](../templates/report-template.md).
+
+[Исследование](../research/README.md) · [Скрипты](../tools/README.md)

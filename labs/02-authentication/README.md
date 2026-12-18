@@ -4,6 +4,8 @@
 
 [Курс](../../README.md) · [Назад](../01-linux-logging/README.md) · [Дальше](../03-threat-intelligence/README.md)
 
+**[Пройти работу в Xubuntu на VirtualBox](virtualbox/README.md)** · Восемь шагов, бланк в Calc и проверка по исходному журналу.
+
 ## Читаем запись
 
 Откройте [учебный журнал](../../datasets/synthetic/ssh-basic/ssh-sample.log). Вот его первая строка.

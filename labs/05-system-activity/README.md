@@ -4,6 +4,8 @@
 
 [Курс](../../README.md) · [Назад](../04-web-server/README.md) · [Дальше](../06-investigation/README.md)
 
+**[Пройти работу в Xubuntu на VirtualBox](virtualbox/README.md)** · Восемь шагов, сравнение времени двух журналов и самопроверка audit.csv.
+
 ## Исходные записи
 
 Используйте [журналы AIT](../../datasets/public/ait-v2/README.md) узла `intranet_server`. Внутри ZIP найдите `gather/intranet_server/logs/auth.log` и `gather/intranet_server/logs/audit/audit.log`. У учебной копии перед `gather` добавлен каталог `AIT-v2.0`.

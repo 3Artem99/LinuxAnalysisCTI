@@ -4,6 +4,8 @@
 
 [Курс](../../README.md) · [Назад](../03-threat-intelligence/README.md) · [Дальше](../05-system-activity/README.md)
 
+**[Пройти работу в Xubuntu на VirtualBox](virtualbox/README.md)** · Восемь шагов, сравнение двух запросов и проверка таблицы Calc по журналу AIT.
+
 ## Два разных журнала
 
 В [Loghub Apache](../../datasets/public/loghub/README.md) хранится диагностика веб-сервера. Посмотрите, сколько строк содержит сообщение об отсутствующем файле.
