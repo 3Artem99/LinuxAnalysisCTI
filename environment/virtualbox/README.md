@@ -2,41 +2,67 @@
 
 ## Готовая машина для занятия
 
-На компьютере с процессором Intel или AMD x86-64 установите [VirtualBox 7.2](https://www.virtualbox.org/wiki/Downloads). Для курса уже подготовлена Xubuntu с учебными данными и программами. Если вам выдали один файл `LinuxAnalysisCTI-Xubuntu-26.04.1.ova`, переходите сразу к проверке SHA-256 и импорту.
+На компьютере с процессором Intel или AMD x86-64 установите [VirtualBox 7.2](https://www.virtualbox.org/wiki/Downloads). Для курса уже подготовлена Xubuntu с учебными данными и программами. Если вам выдали один файл `LinuxAnalysisCTI-Xubuntu-26.04.1.ova`, переходите сразу к [проверке SHA-256 и импорту](#2-проверить-sha-256-и-импортировать-ova).
 
-### 1. Собрать файл из пяти частей
+### 1. Собрать файл из пяти частей в Windows
 
-В [выпуске v2026.12.19](https://github.com/3Artem99/LinuxAnalysisCTI/releases/tag/v2026.12.19) скачайте в одну пустую папку пять файлов с окончаниями `.ova.001` … `.ova.005`, [SHA256SUMS.txt](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/SHA256SUMS.txt) и [Assemble-OVA.ps1](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/Assemble-OVA.ps1). Сохраните имена файлов. Все части и собранный образ вместе займут около 9,2 ГиБ. Для импортированного диска понадобится отдельное место.
+В [выпуске v2026.12.19](https://github.com/3Artem99/LinuxAnalysisCTI/releases/tag/v2026.12.19) скачайте все пять частей в одну пустую папку. Для сборки в Windows достаточно этих файлов.
 
-Откройте PowerShell в этой папке. Скрипт проверит каждую часть, соберёт образ и сравнит его SHA-256 с эталоном.
+[.001](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Xubuntu-26.04.1.ova.001) · [.002](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Xubuntu-26.04.1.ova.002) · [.003](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Xubuntu-26.04.1.ova.003) · [.004](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Xubuntu-26.04.1.ova.004) · [.005](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Xubuntu-26.04.1.ova.005)
+
+Сохраните исходные имена файлов. Значок WinRAR у `.001` можно игнорировать. Распаковывать части не нужно. Части и собранный образ вместе займут около 9,2 ГиБ. Для импортированного диска понадобится отдельное место.
+
+Откройте в Проводнике папку с пятью частями. Нажмите **Alt+D**, введите `powershell` и нажмите **Enter**. В строке приглашения появится `PS` и путь к этой папке.
+
+Скопируйте **обе строки** кнопкой в правом верхнем углу блока, вставьте их в PowerShell и нажмите **Enter**. Вторая строка должна начинаться с `cmd.exe /d /c`. Запускать `Assemble-OVA.ps1` и менять настройки безопасности Windows не требуется.
 
 ```powershell
-.\Assemble-OVA.ps1
+$ova = 'LinuxAnalysisCTI-Xubuntu-26.04.1.ova'
+cmd.exe /d /c "copy /b ${ova}.001+${ova}.002+${ova}.003+${ova}.004+${ova}.005 $ova"
 ```
 
-Дождитесь `Verified OVA` или `Already verified`. Если в сообщении указана недостающая или повреждённая часть, скачайте её заново и повторите сборку.
-
-<details>
-<summary>Если на компьютере запрещён запуск скриптов PowerShell</summary>
-
-Откройте командную строку Windows (`cmd.exe`) в папке с пятью частями и выполните команду. После сборки проверьте контрольную сумму по инструкции ниже.
-
-```bat
-copy /b LinuxAnalysisCTI-Xubuntu-26.04.1.ova.001+LinuxAnalysisCTI-Xubuntu-26.04.1.ova.002+LinuxAnalysisCTI-Xubuntu-26.04.1.ova.003+LinuxAnalysisCTI-Xubuntu-26.04.1.ova.004+LinuxAnalysisCTI-Xubuntu-26.04.1.ova.005 LinuxAnalysisCTI-Xubuntu-26.04.1.ova
-```
-
-</details>
+Дождитесь сообщения о копировании одного файла. В папке появится `LinuxAnalysisCTI-Xubuntu-26.04.1.ova` размером 4,60 ГиБ.
 
 ### 2. Проверить SHA-256 и импортировать OVA
 
-В PowerShell из папки с готовым файлом выполните обе строки.
+Выполните весь блок в том же окне PowerShell. Если у вас уже был готовый файл `.ova`, откройте его папку в Проводнике, нажмите **Alt+D**, введите `powershell` и нажмите **Enter**.
 
 ```powershell
-$ova = '.\LinuxAnalysisCTI-Xubuntu-26.04.1.ova'
-(Get-FileHash -LiteralPath $ova -Algorithm SHA256).Hash -eq '916b0b4db272c159ad0cb5c470b747e01547606370d1e8b45da6cd5e33b6ecea'
+$ova = 'LinuxAnalysisCTI-Xubuntu-26.04.1.ova'
+$expected = '916b0b4db272c159ad0cb5c470b747e01547606370d1e8b45da6cd5e33b6ecea'
+(Get-FileHash -LiteralPath $ova -Algorithm SHA256).Hash -eq $expected
 ```
 
-При результате `True` файл совпадает с опубликованным. При `False` проверьте части по `SHA256SUMS.txt` и повторите сборку в новой папке.
+- **`True`** — контрольная сумма совпала. Переходите к импорту в VirtualBox.
+- **`False`** — остановитесь и проверьте части по инструкции ниже.
+
+<details>
+<summary>Что делать при ошибке сборки или результате False</summary>
+
+- **Выполнение сценариев отключено** (`PSSecurityException`). Пропустите файл `.ps1` и выполните две строки из шага 1.
+- **Ошибка `Copy-Item`.** В PowerShell команда `copy` вызывает `Copy-Item`. Повторите обе строки из шага 1, сохранив начало `cmd.exe /d /c` и кавычки.
+- **Файл не найден.** Проверьте путь после `PS` и имена всех пяти частей. Убедитесь, что браузер не добавил к имени `(1)`. Сначала дождитесь появления файла с окончанием `.ova`, затем проверяйте его SHA-256.
+
+Для проверки отдельных частей скачайте [SHA256SUMS.txt](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/SHA256SUMS.txt) из того же выпуска в папку с частями. Выполните в PowerShell весь блок.
+
+```powershell
+$checks = Get-Content -LiteralPath .\SHA256SUMS.txt
+1..5 | ForEach-Object {
+    $file = "LinuxAnalysisCTI-Xubuntu-26.04.1.ova.00$_"
+    $ok = Test-Path -LiteralPath $file -PathType Leaf
+    if ($ok) {
+        $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
+        $ok = $checks -contains "$hash  $file"
+    }
+    "$file  $ok"
+}
+```
+
+Для каждого файла должно появиться `True`. Если у части указано `False`, проверьте её имя и при необходимости скачайте эту часть заново. Перенесите пять проверенных частей в новую пустую папку и повторите шаги 1 и 2. Импортируйте образ только после получения `True` для целого файла.
+
+</details>
+
+#### Импорт в VirtualBox
 
 1. В главном окне VirtualBox нажмите **Ctrl+I** и выберите собранный файл `.ova`. Для файлов ВМ выберите локальную папку вне синхронизируемого каталога.
 2. Проверьте ресурсы машины — 4096 МБ памяти и один виртуальный процессор. Запустите импорт и дождитесь появления `LinuxAnalysisCTI-Xubuntu`.
