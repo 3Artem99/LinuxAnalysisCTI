@@ -4,11 +4,15 @@
 
 Откуда взялась запись о входе? Достаточно ли совпадения IP со списком индикаторов, чтобы начать проверку? В шести лабораторных вы разберёте события на учебных данных и восстановите хронологию по трём журналам одного сервера.
 
-[Подготовить Xubuntu](environment/virtualbox/README.md) · [Все лабораторные](labs/README.md) · [Данные](datasets/README.md) · [Исследование](research/README.md)
+[Скачать Xubuntu и методички](https://github.com/3Artem99/LinuxAnalysisCTI/releases/tag/v2026.12.19) · [Как импортировать OVA](environment/virtualbox/README.md) · [Все лабораторные](labs/README.md) · [Данные](datasets/README.md) · [Исследование](research/README.md)
 
 ## С чего начать
 
+**Готовая машина для VirtualBox 7.2.** Скачайте [пять частей образа, контрольные суммы и скрипт сборки](https://github.com/3Artem99/LinuxAnalysisCTI/releases/tag/v2026.12.19). [Соберите и импортируйте OVA](environment/virtualbox/README.md). Логин и пароль — `student`. Оставьте сетевой кабель ВМ отключённым. Проект, данные и программы уже внутри.
+
 **В учебной Xubuntu** откройте на рабочем столе **«Начать курс»**. Портал содержит шесть основных работ и [дополнительный практикум 07★](labs/07-research/virtualbox/README.md). Для каждой работы есть команды, иллюстрации и разбор. После подготовки среды все семь работ доступны без сети.
+
+**Только для чтения** можно скачать [весь портал](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI.html) или [практикум 07★](https://github.com/3Artem99/LinuxAnalysisCTI/releases/download/v2026.12.19/LinuxAnalysisCTI-Lab07.html) и открыть HTML в браузере.
 
 **При самостоятельной установке** следуйте [инструкции для Xubuntu в VirtualBox](environment/virtualbox/README.md). Войдите под именем `student`. Если Git уже установлен, откройте терминал и выполните команды по порядку.
 
