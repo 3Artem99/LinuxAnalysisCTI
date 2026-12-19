@@ -64,6 +64,6 @@ date '+%F %T %Z %:z'
 
 Если после установки Guest Additions вокруг рабочего стола остаются чёрные поля при изменении размера окна, проверьте [автоподстройку экрана Xubuntu](auto-resize/README.md).
 
-Когда проект и данные уже лежат в `~/LinuxAnalysisCTI`, [установите практикум и ярлык «Начать курс»](portal/README.md). С рабочего стола Xubuntu можно будет открыть все шесть методичек без сети.
+Когда проект и данные уже лежат в `~/LinuxAnalysisCTI`, [установите практикум и ярлык «Начать курс»](portal/README.md). С рабочего стола Xubuntu можно будет открыть шесть основных методичек и дополнительную работу 07★ без сети.
 
 [Параметры образа](specification.md) · [Сетевые режимы VirtualBox](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html) · [К началу курса](../../README.md)

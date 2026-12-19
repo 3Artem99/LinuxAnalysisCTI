@@ -8,7 +8,7 @@
 
 ## С чего начать
 
-**В учебной Xubuntu** откройте на рабочем столе **«Начать курс»**. Внутри портала есть команды, иллюстрации и разборы всех шести работ. После подготовки среды практикум работает без сети.
+**В учебной Xubuntu** откройте на рабочем столе **«Начать курс»**. Портал содержит шесть основных работ и [дополнительный практикум 07★](labs/07-research/virtualbox/README.md). Для каждой работы есть команды, иллюстрации и разбор. После подготовки среды все семь работ доступны без сети.
 
 **При самостоятельной установке** следуйте [инструкции для Xubuntu в VirtualBox](environment/virtualbox/README.md). Войдите под именем `student`. Если Git уже установлен, откройте терминал и выполните команды по порядку.
 
@@ -27,14 +27,20 @@ bash environment/virtualbox/portal/install.sh
 
 | № | Методичка для Xubuntu | Что предстоит выяснить | Бланк |
 |:--|:--|:--|:--|
-| 01 | [Системный журнал](labs/01-linux-logging/virtualbox/README.md) | Как узнать одно событие по двум отметкам времени в МСК и UTC? | [observation.csv](labs/01-linux-logging/data/observation.csv) |
+| 01 | [Основы Linux и системный журнал](labs/01-linux-logging/virtualbox/README.md) | Как найти свою запись в журнале, проверить время и объяснить, что скрыл фильтр? | [observation.csv](labs/01-linux-logging/data/observation.csv) |
 | 02 | [Входы по SSH](labs/02-authentication/virtualbox/README.md) | Как учесть отказы, успешные входы и сводки повторений? | [series.csv](labs/02-authentication/data/series.csv) |
-| 03 | [Индикаторы угроз](labs/03-threat-intelligence/virtualbox/README.md) | Как меняются ложные тревоги и пропуски при добавлении списка IP? | [decisions.csv](labs/03-threat-intelligence/data/decisions.csv) |
+| 03 | [OSINT и индикаторы угроз](labs/03-threat-intelligence/virtualbox/README.md) | Какие данные были доступны в момент решения и как меняются ошибки при добавлении списка IP? | [decisions.csv](labs/03-threat-intelligence/data/decisions.csv) |
 | 04 | [Журналы Apache](labs/04-web-server/virtualbox/README.md) | Какие запросы пропустит фильтр по коду HTTP 404? | [http.csv](labs/04-web-server/data/http.csv) |
 | 05 | [Смена пользователя](labs/05-system-activity/virtualbox/README.md) | Как сопоставить записи auth.log и Linux Audit? | [audit.csv](labs/05-system-activity/data/audit.csv) |
-| 06 | [Итоговое расследование](labs/06-investigation/virtualbox/README.md) | Что связывает веб-запрос со сменой пользователя? | [timeline.csv](labs/06-investigation/data/timeline.csv) |
+| 06 | [Расследование инцидента](labs/06-investigation/virtualbox/README.md) | Какие события связаны, чем это подтверждается и что проверить следующей смене? | [timeline.csv](labs/06-investigation/data/timeline.csv) |
+
+Шестая работа завершает семестровый мини-курс. В портале Xubuntu на каждом этапе доступны подсказки наставника. Блокнот хранит версии до и после разметки, а интерактивная хронология помогает проверить порядок событий и основания для их сопоставления.
 
 В каждой работе сохраните заполненный CSV и `conclusion.txt` в отдельную папку, например `~/Workspace/reports/lab01/`. Сначала запишите собственный вывод. Затем сравните его с разбором в конце работы.
+
+### 07★ · Дополнительное исследование
+
+После шести работ доступен [исследовательский практикум](labs/07-research/README.md) с отдельной отметкой. Проверьте пересечение двух источников, исследуйте чувствительность правил и зафиксируйте вариант для новых событий. [Результаты автора](research/results/practicum/README.md) и [рекомендации](research/recommendations/README.md) можно изучать отдельно.
 
 ## Как повторить исследование
 
@@ -42,6 +48,7 @@ bash environment/virtualbox/portal/install.sh
 
 ```bash
 python3 experiment.py check
+python3 -m tools.analysis.practicum --check
 python3 ait_http.py
 python3 -m unittest discover -s tests
 ```

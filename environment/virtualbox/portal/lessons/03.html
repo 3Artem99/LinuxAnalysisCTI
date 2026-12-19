@@ -50,17 +50,49 @@ tbody tr:hover td{background:#f4faf9}
 #answer .series td,#answer .series th{font-size:8pt;padding:4px} .reader{break-inside:avoid}
 }
 section code{font-variant-numeric:tabular-nums}.answercontent h3{margin:23px 0 12px;font-size:21px}.answercontent td{white-space:nowrap} .visual figure{margin-bottom:4px} .visual figcaption{font-size:14px} @media(max-width:620px){.visual{padding:10px} td:first-child{white-space:normal}} @media screen{.calc-import .zoom{display:block;width:100%;aspect-ratio:1080/569;overflow:hidden}.calc-import .zoom img{width:154.62963%;max-width:none;height:auto;border:0;border-radius:0}}
+
+/* PRACTICE */
 </style>
 <div class="page">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
-<nav aria-label="Содержание"><div class="group">Журнал SSH</div><a href="#step1"><span>01</span>Рабочая папка</a><a href="#step2"><span>02</span>Общий адрес</a><a href="#step3"><span>03</span>Граница окна</a><div class="group">До разметки</div><a href="#step4"><span>04</span>Четыре случая</a><a href="#step5"><span>05</span>Решение в Calc</a><div class="group">Проверка решений</div><a href="#step6"><span>06</span>Разметка</a><a href="#step7"><span>07</span>Сравнение правил</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+<nav aria-label="Содержание">
+<div class="group">Источники</div>
+<a href="#step1"><span>01</span>Источники OSINT</a>
+<a href="#step2"><span>02</span>Два снимка</a>
+<div class="group">События SSH</div>
+<a href="#step3"><span>03</span>Границы эпизода</a>
+<a href="#step4"><span>04</span>Четыре правила</a>
+<a href="#step5"><span>05</span>Свои решения</a>
+<div class="group">Проверка решений</div>
+<a href="#step6"><span>06</span>Сверка с метками</a>
+<a href="#step7"><span>07</span>Цена ошибок</a>
+<a href="#step8"><span>08</span>Вывод и проверка</a>
+</nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
 <main id="top">
-<header><div class="eyebrow">Лабораторная работа 03 <b>·</b> Xubuntu в VirtualBox</div><h1>Как выбрать эпизоды SSH для проверки</h1><p><strong>Пять отказов с одного IP за полминуты. Нужно ли поднимать тревогу?</strong> Разделите события по учётным записям, проверьте границы пяти минут и выясните, что даёт список индикаторов в дополнение к анализу поведения.</p>
-<p>Работайте в Xubuntu под именем <code>student</code>. Все события вымышлены. Для анализа достаточно локальных файлов. До шага 6 оставьте закрытыми разметку и разбор работы.</p>
-<p>Сохраните в <code>~/Workspace/reports/lab03/</code> два файла — таблицу <code>decisions.csv</code> и короткий вывод <code>conclusion.txt</code>.</p></header>
-<section id="step1"><h2><span>01</span>Подготовьте бланк и проверьте источник</h2><p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте в одном окне без <code>sudo</code>. Если открыли новое окно, начните с <code>cd ~/LinuxAnalysisCTI</code>.</p>
+<header><div class="eyebrow">Лабораторная работа 03 <b>·</b> Xubuntu в VirtualBox</div><h1>Открытые источники и решения по событиям SSH</h1>
+<p>Представьте, что вы проверяете вход в 09:00. Список с адресом клиента вы получили в 09:10. С другого адреса за пять минут пришло пять отказов, хотя его в списке нет. <strong>Какие входы вы бы проверили и что могли знать о них в момент решения?</strong> Сначала оцените источники, затем примените четыре правила к 32 учебным эпизодам.</p>
+<div class="schedule"><span><b>Часть 1</b> · Открытые источники · 65 мин</span><span><b>Часть 2</b> · Группировка и решения · 65 мин</span><span><b>Часть 3</b> · Сверка и ошибки · 65 мин</span></div>
+<p>В учебной Xubuntu понадобятся терминал, Mousepad и Calc. Интернет нужен только для сверки с текущими страницами поставщиков. Регистрация и ключи API не требуются. Сценарии SSH вымышлены. До шага 6 оставьте <code>labels.csv</code> и разбор закрытыми.</p>
+<p>В <code>~/Workspace/reports/lab03/</code> сохраните <code>decisions.csv</code> и <code>conclusion.txt</code>. В текстовый файл по ходу работы добавляйте наблюдения об источниках и карточку. Перерывы удобны после шагов 2 и 5.</p>
+</header>
+
+<section id="step1">
+<h2><span>01</span>Выясните, кто и что наблюдал<small>30 мин</small></h2>
+<p>В предыдущей работе вы проверили точное совпадение IP со списком. Теперь поставьте вопрос об источнике. Что произошло, когда сведения стали доступны и можно ли переносить их на текущий вход?</p>
+<div class="table-wrap"><table><thead><tr><th>Понятие</th><th>Что вы сделаете</th></tr></thead>
+<tbody><tr><td>Открытые источники</td><td>Найдёте публикацию с описанием наблюдений, форматом данных и условиями доступа. Открытая страница с описанием может вести к API, для которого нужен ключ.</td></tr>
+<tr><td>OSINT · разведка по открытым источникам</td><td>Сформулируете вопрос, найдёте открытые сведения, проверите происхождение и сопоставите данные. Сохраните путь от вывода к источнику.</td></tr>
+<tr><td>CTI · анализ сведений о киберугрозах</td><td>Соотнесёте сведения об угрозах с конкретной системой и примете решение. Для дежурного полезно знать, какой вход требует проверки, по какой причине и насколько надёжен сигнал.</td></tr>
+<tr><td>IoC · индикатор компрометации</td><td>Выберите наблюдаемый признак, который можно сопоставить с данными о потенциальной угрозе. Для SSH у нас есть IP. В веб-журнале могут быть домен и путь, при анализе файла — его хеш.</td></tr></tbody></table></div>
+<h3>Сначала выберите объект сравнения</h3>
+<p>Строка <code>from 192.0.2.10 port 51001</code> описывает адрес и порт. С чем сравнивать адрес? С полем IP в источнике. Домен обозначает имя, URL указывает ресурс и может включать путь, хеш идентифицирует содержимое файла в рамках выбранного алгоритма. Если журнал содержит только адрес клиента, из него нельзя восстановить URL скачивания или хеш файла.</p>
+<fieldset class="question"><legend>Имеется только IP клиента SSH. Что удастся проверить прямым сравнением?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="ioc-kind">Полный URL</label><p class="feedback" role="status">В записи не хватает как минимум схемы, имени или адреса веб-ресурса и его пути.</p>
+<label><input autocomplete="off" type="radio" name="ioc-kind">Адрес из списка SSH</label><p class="feedback good" role="status">Верно. Ещё проверьте период наблюдения и состав списка.</p>
+<label><input autocomplete="off" type="radio" name="ioc-kind">Хеш файла</label><p class="feedback" role="status">Хеш из адреса клиента ничего не скажет о содержимом файла.</p></div></fieldset>
+<h3>Подготовьте бланк и сохранённый снимок</h3>
+<p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте в одном окне без <code>sudo</code>. Если открыли новое окно, начните с <code>cd ~/LinuxAnalysisCTI</code>.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 mkdir -p ~/Workspace/reports/lab03
 if [ ! -e ~/Workspace/reports/lab03/decisions.csv ]; then
@@ -70,15 +102,139 @@ fi
 head -n 2 datasets/indicators/blocklist-de/ioc.csv
 </code></pre></div>
 <p>Если бланк уже есть в рабочей папке, его содержимое сохранится. Проверьте, что напротив <code>events.log</code>, <code>labels.csv</code> и <code>ioc.csv</code> стоит <strong>OK</strong>. Так вы убедитесь, что файлы целы, не открывая разметку.</p>
-<p>В <code>ioc.csv</code> сохранены десять адресов из списка blocklist.de для SSH. Запишите источник из <code>source</code> и время получения первой записи из <code>retrieved_utc</code>. Для сравнения используйте именно эту выборку. Состав списка на сайте может измениться.</p></section>
-<section id="step2"><h2><span>02</span>Разделите события с общего IP</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 experiment.py detect
+<p>В <code>ioc.csv</code> сохранены десять адресов из списка blocklist.de для SSH. Запишите источник из <code>source</code> и время получения первой записи из <code>retrieved_utc</code>. Для сравнения используйте именно эту выборку. Состав списка на сайте может измениться.</p><p>В команде подготовки <code>if [ ! -e … ]</code> проверяет, что таблицы ещё нет. <code>&amp;&amp;</code> запускает проверку только после успешного перехода в папку. <code>head -n 2</code> печатает заголовок и первое значение. Момент получения относится именно к выгрузке. Дату наблюдения у поставщика нужно устанавливать отдельно.</p>
+<h3>Четыре источника и четыре разных вопроса</h3>
+<div class="table-wrap"><table><thead><tr><th>Источник</th><th>Как получают сведения</th><th>На что обратить внимание</th></tr></thead>
+<tbody><tr><td><a href="https://www.blocklist.de/en/export.html">blocklist.de · раздел ssh</a></td><td>Открытый текстовый список. Один адрес в строке.</td><td>Поставщик описывает сообщения за последние 48 часов и формирование списков каждые 30 минут. У конкретной строки нет точного времени каждой жалобы.</td></tr>
+<tr><td><a href="https://docs.abuseipdb.com/api/v2">AbuseIPDB · CHECK</a></td><td>Карточка IP и API с ключом. Ответ в JSON.</td><td><code>maxAgeInDays</code> задаёт глубину выборки. <code>totalReports</code> считает сообщения, <code>lastReportedAt</code> датирует последнее. Проверьте категории. Общая сумма включает разные виды активности.</td></tr>
+<tr><td><a href="https://docs.virustotal.com/reference/ip-object">VirusTotal · IP addresses</a></td><td>Профиль IP в веб-интерфейсе и API. Для запросов API нужен ключ.</td><td><code>last_analysis_date</code> относится к анализу IP, <code>last_analysis_stats</code> содержит сводку результатов. Из этих чисел нельзя установить факт входа в вашу систему.</td></tr>
+<tr><td><a href="https://urlhaus.abuse.ch/api/">URLhaus · Community API</a></td><td>Данные об URL распространения вредоносных файлов. API и выгрузки требуют Auth-Key.</td><td>Здесь единицей сравнения может стать URL из веб-журнала. Связь со службой SSH пришлось бы подтверждать отдельно.</td></tr></tbody></table></div>
+<h3>Практика поиска · пройдите один из двух путей</h3>
+<p><strong>С интернетом.</strong> В Firefox откройте ссылку blocklist.de из таблицы. Введите <code>ssh</code> в поиске по странице, найдите описание, период и ссылку на выгрузку. На странице AbuseIPDB найдите <code>maxAgeInDays</code> и описание <code>lastReportedAt</code>. Определите, у кого можно проверить контекст отдельной жалобы и где список доступен целиком.</p>
+<details class="rescue"><summary>Проверить выгрузку вручную или сохранить свежий список</summary>
+<p>Вместе с описанием откройте текстовый список SSH у издателя. Скопируйте первый IP из локального <code>ioc.csv</code> без кавычек, через <strong>Ctrl+F</strong> найдите его на открытой странице. Сверьте всю строку. Поиск выполняется внутри страницы. Запишите дату проверки и результат. В момент нового скачивания состав мог измениться.</p>
+<p>При желании через <strong>Ctrl+S</strong> сохраните текстовый файл в отдельной папке <code>~/Workspace/downloads/lab03/</code> под именем <code>ssh-current.txt</code>. Создайте папку через Thunar. Проверьте, что загружен именно список, а не страница ошибки. Зафиксируйте время проверки в UTC, имя, адрес публикации и контрольную сумму.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/Workspace/downloads/lab03
+head -n 3 ssh-current.txt
+date -u -Is
+sha256sum ssh-current.txt
+cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<p>Если сайт вернул HTML, запросил вход или список не открылся, зафиксируйте ограничение. Для опыта SSH32 сохраните исходный <code>ioc.csv</code> без изменений. Не вводите секретов, не загружайте журналы и не переходите к адресам из них.</p>
+</details>
+<p><strong>Без интернета.</strong> Сопоставьте первые две строки таблицы выше с описанием локальной копии. Найдите способ отбора десяти адресов, период исходного наблюдения и время скачивания. Отметьте, какие поля доступны только в описании. Для второго источника используйте учебный ответ в шаге 2.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+cat datasets/indicators/blocklist-de/README.md
+cat datasets/indicators/blocklist-de/ioc.csv
+</code></pre></div>
+<p class="checkpoint"><strong>Промежуточный результат.</strong> В Mousepad начните <code>conclusion.txt</code> с двух коротких описаний источников. Для каждого укажите объект, способ получения, время, ограничения и один вопрос, который остаётся без ответа. Укажите, что смотрели лично. Для API достаточно изучить документацию или пример. Не приписывайте себе сетевой запрос, которого не было.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab03/conclusion.txt
+</code></pre></div>
+<p>Сохраните через <strong>Ctrl+S</strong>, затем закройте редактор, чтобы продолжить в терминале.</p>
+</section>
+<section id="step2">
+<h2><span>02</span>Сравните выгрузку и ответ API<small>35 мин</small></h2>
+<p>API — набор правил обмена между программами. Клиент указывает нужный объект и параметры запроса, служба возвращает ответ. В браузере человек читает карточку. В программе можно взять конкретное поле, например время получения, и сравнить его со временем события.</p>
+<h3>Прочитайте данные до запуска программы</h3>
+<p>Представьте вход 24 января в 09:00 UTC. Ниже два вымышленных источника A и B. Этот опыт показывает механизм сравнения. Все адреса учебные. Использовать эти значения в решениях по SSH32 не нужно.</p>
+<p><strong>A · CSV.</strong> Заголовок задаёт имена полей. Каждая строка представляет одно наблюдение. Найдите пробелы внутри кавычек, повтор и адрес с недопустимой частью.</p>
+<pre class="tree">ip,source,retrieved_utc
+192.0.2.10,A,2026-01-24T08:30:00Z
+" 192.0.2.20 ",A,2026-01-24T08:30:00Z
+192.0.2.20,A,2026-01-24T08:30:00Z
+192.0.2.999,A,2026-01-24T08:30:00Z</pre>
+<p><strong>B · JSON.</strong> Это упрощённый ответ учебного API. Фигурные скобки обозначают объект с именованными полями, квадратные — список. Поля у корня относятся к выгрузке целиком. Каждая запись в <code>items</code> описывает отдельный адрес.</p>
+<pre class="tree">{
+  "source": "B",
+  "retrieved_utc": "2026-01-24T09:10:00Z",
+  "items": [
+    {"ip": "192.0.2.20", "reason": "ssh"},
+    {"ip": "192.0.2.30", "reason": "ssh"}
+  ]
+}</pre>
+<div class="inspect"><div class="tokens"><small>Разбор поля JSON · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">items</button><button type="button" class="gap" data-field="k1" aria-pressed="false">[0]</button><button type="button" class="gap" data-field="k2" aria-pressed="false">ip</button><button type="button" class="gap" data-field="k3" aria-pressed="false">reason</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0"><strong>Массив.</strong> В нём два объекта. Их число ещё ничего не говорит об уникальности адресов.</p>
+<p data-explain="k1" hidden><strong>Первый элемент.</strong> В Python индексы начинаются с нуля. Для второго объекта нужен индекс 1.</p>
+<p data-explain="k2" hidden><strong>Значение поля.</strong> У первого объекта это 192.0.2.20. Имя поля повторяется в каждом объекте.</p>
+<p data-explain="k3" hidden><strong>Основание.</strong> В примере это ssh. Подробностей конкретного сеанса здесь нет.</p></div></div>
+<h3>Подготовьте сравнение</h3>
+<ol><li>Сначала запишите исходные номера строк. Уберите пробелы по краям значений в рабочей копии. В IPv4 четыре числа от 0 до 255. Сомнительную запись вынесите отдельно с причиной. Исправлять её догадкой нельзя.</li>
+<li>Оставьте каждый допустимый адрес источника один раз. В заметках сохраните, где он встретился повторно. Посчитайте размер выборки каждого источника.</li>
+<li>Выпишите пересечение, то есть адреса, имеющиеся у обоих. Затем объединение — все разные значения. Отдельно выпишите, что появилось только благодаря B.</li>
+<li>Повторите рассуждение для решения в 09:00 и для проверки в 09:15. Можно ли в первом случае знать, что содержится в B?</li></ol>
+<div class="exercise" data-exercise="sources"><p class="task">Какие данные видел дежурный в выбранный момент?</p>
+<div class="controls"><label>Набор<select autocomplete="off"><option value="either">A или B</option><option value="both">A и B</option><option value="a">Только источник A</option><option value="b">Только источник B</option></select></label>
+<label>Момент решения, UTC<select autocomplete="off"><option value="early">09:00</option><option value="late">09:15</option></select></label><button type="button" class="clear" data-reset-exercise>Сбросить</button></div>
+<div class="table-wrap"><table><thead><tr><th>№</th><th>IP в журнале</th><th>Отбор</th></tr></thead>
+<tbody><tr data-row="1" data-a="1" data-b="0"><td>1</td><td>192.0.2.10</td><td>·</td></tr>
+<tr data-row="2" data-a="1" data-b="1"><td>2</td><td>192.0.2.20</td><td>·</td></tr>
+<tr data-row="3" data-a="0" data-b="1"><td>3</td><td>192.0.2.30</td><td>·</td></tr>
+<tr data-row="4" data-a="0" data-b="0"><td>4</td><td>192.0.2.40</td><td>·</td></tr></tbody></table></div>
+<output aria-live="polite">Сначала сделайте прогноз. Измените условие или нажмите «Сбросить» для проверки исходного варианта.</output></div>
+<p>В тренажёре столбец «Отбор» показывает, какие адреса можно отобрать с имеющимися сведениями. Прочерк при недоступном источнике означает, что подтверждения пока получить нельзя. Запишите это как «нет данных».</p>
+<h3>Сверьте свой расчёт с программой</h3>
+<p>Откройте блок после своего подсчёта. В нём уже есть оба фрагмента с этой страницы. Код обрабатывает их локально. Он не обращается к сервисам и не изменяет файлы. Сравнение выполняется для второго момента, когда доступны обе копии.</p>
+<details class="rescue"><summary>Как устроена программа и как её запустить</summary>
+<p>Скопируйте блок целиком, включая последнюю строку <code>PY</code>. Оболочка передаст весь текст до этой границы интерпретатору <code>python3</code>. Если видите приглашение <code>&gt;</code>, проверьте, что последняя строка содержит только две заглавные буквы <code>PY</code>. Прервать ввод можно через <strong>Ctrl+C</strong>.</p>
+<div class="cmd"><div class="cap"><span>Сверка CSV и JSON · один блок</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 - &lt;&lt;'PY'
+import csv, io, json
+from ipaddress import IPv4Address
+a = list(csv.DictReader(io.StringIO("""ip,source,retrieved_utc
+192.0.2.10,A,2026-01-24T08:30:00Z
+" 192.0.2.20 ",A,2026-01-24T08:30:00Z
+192.0.2.20,A,2026-01-24T08:30:00Z
+192.0.2.999,A,2026-01-24T08:30:00Z""")))
+b = json.loads("""{
+  "source": "B",
+  "retrieved_utc": "2026-01-24T09:10:00Z",
+  "items": [
+    {"ip": "192.0.2.20", "reason": "ssh"},
+    {"ip": "192.0.2.30", "reason": "ssh"}
+  ]
+}""")
+def clean(rows):
+    result = set()
+    for row in rows:
+        try:
+            ip = IPv4Address(row['ip'].strip())
+        except ValueError:
+            print("Пропуск", row['ip'])
+            continue
+        if ip in result:
+            print("Повтор", ip)
+        result.add(ip)
+    return result
+x, y = clean(a), clean(b['items'])
+print("Общие", *sorted(x &amp; y))
+print("Все", *sorted(x | y))
+print("Добавил B", *sorted(y - x))
+PY
+</code></pre></div>
+<ol><li><code>DictReader</code> читает поля по заголовкам CSV. <code>io.StringIO</code> позволяет обработать текст в памяти как файл. <code>json.loads</code> преобразует текст JSON в объекты Python.</li>
+<li><code>clean</code> идёт по строкам. <code>strip</code> снимает пробелы с краёв. <code>IPv4Address</code> проверяет формат. При ошибке печатается исходное значение, затем <code>continue</code> переводит цикл к следующей строке.</li>
+<li><code>set</code> хранит разные значения. <code>add</code> добавляет адрес. Оператор <code>&amp;</code> выбирает общие элементы, <code>|</code> собирает объединение, <code>y - x</code> оставляет только добавленные вторым источником. <code>sorted</code> сортирует ответ для чтения.</li></ol>
+</details>
+<fieldset class="question"><legend>В ответе B появилась запись о вчерашнем событии. Сам ответ получен в 09:10. Можно ли использовать его для воспроизведения решения в 09:00?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="fresh">Можно, событие вчерашнее</label><p class="feedback" role="status">Нам нужен момент, когда информация стала доступна аналитику.</p>
+<label><input autocomplete="off" type="radio" name="fresh">Только для последующей сверки</label><p class="feedback good" role="status">Верно. На момент первого решения у нас ещё не было этой копии.</p></div></fieldset>
+<p class="checkpoint"><strong>Сохраните промежуточный вывод.</strong> Приведите одно значение, появившееся только благодаря B, и объясните, почему два источника могут ссылаться на одну жалобу. На следующем шаге мы вернёмся к десяти адресам из рабочей копии blocklist.de.</p>
+</section>
+<section id="step3">
+<h2><span>03</span>Разделите пользователей и проверьте окно<small>25 мин</small></h2>
+<h3>Сначала отделите пользователей</h3>
+<p>После перерыва перейдите в рабочую папку. <code>detect</code> собирает события из журнала в эпизоды. Разметка — сохранённые отдельно ответы по сценарию. Пока их не читаем, чтобы получить собственное решение.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 experiment.py detect
 nl -ba -w2 -s '  ' datasets/synthetic/ssh-32-episodes/events.log | sed -n '31,37p'
 </code></pre></div>
 <p>Команда <code>detect</code> заново строит <code>research/results/ssh32/episodes.csv</code> по журналу и выборке адресов. Ожидается <strong>32 эпизода</strong>. На этом шаге программа не использует ответы из <code>labels.csv</code>. Номера слева добавила команда <code>nl</code>.</p>
 <details class="visual shot0"><summary>Сверить строки 31–37 в терминале</summary><figure style="max-width:994px"><button class="zoom" type="button" aria-label="Увеличить строки 31–37"><img alt="Расчёт дал 32 эпизода. Строки 31–37 на app-01 показывают общий адрес 203.0.113.15 у elena и boris." src="images/ssh-shared-ip.svg" /></button><figcaption>Обратите внимание на имя после for. В строках 36 и 37 оба пользователя успешно прошли аутентификацию.</figcaption></figure></details>
 <p>Для каждого имени после <code>for</code> выпишите номера строк с отказами и успешным входом. Сколько отказов вы насчитали бы, если бы смотрели только на IP?</p>
-<p><strong>Эпизод</strong> объединяет события с одинаковыми узлом, IP клиента и пользователем. Если с предыдущего события этой тройки прошло больше 600 секунд, начинается новый эпизод. Ровно 600 секунд ещё входят в прежний. Успешный вход сохраняется в истории, счётчик отказов от него не растёт.</p></section>
-<section id="step3"><h2><span>03</span>Проверьте границу в пять минут</h2><p>Посмотрите, куда попали строки 31–37. Сравните E09 и E10 с двумя эпизодами, в каждом из которых у одного пользователя было пять отказов.</p>
+<p><strong>Эпизод</strong> объединяет события с одинаковыми узлом, IP клиента и пользователем. Если с предыдущего события этой тройки прошло больше 600 секунд, начинается новый эпизод. Ровно 600 секунд ещё входят в прежний. Успешный вход сохраняется в истории, счётчик отказов от него не растёт.</p><fieldset class="question"><legend>С одного адреса пришли два отказа у Елены и три у Бориса за полминуты. На кого сработает порог пяти при раздельном подсчёте?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="same-ip">На обоих</label><p class="feedback" role="status">Вы сложили события двух учётных записей. Сравните с ключом эпизода.</p>
+<label><input autocomplete="off" type="radio" name="same-ip">Ни на кого</label><p class="feedback good" role="status">Верно. Сам адрес всё ещё стоит проверить по контексту, но ни у одной учётной записи нет пяти отказов.</p>
+<label><input autocomplete="off" type="radio" name="same-ip">На Бориса</label><p class="feedback" role="status">У Бориса больше отказов, однако порог ещё не достигнут.</p></div></fieldset>
+<h3>Затем измерьте плотность отказов</h3>
+<p>В этом опыте важны два интервала. Пауза между соседними событиями определяет границы эпизода. Интервал между отказами внутри него определяет, сработает ли правило. Сначала найдите длинную паузу, затем в каждом эпизоде ищите самое плотное окно.</p>
+<p>Посмотрите, куда попали строки 31–37. Сравните E09 и E10 с двумя эпизодами, в каждом из которых у одного пользователя было пять отказов.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">f=research/results/ssh32/episodes.csv
 cut -d, -f1,2,5-9,12-14 &quot;$f&quot; | grep -E '^(episode|E07|E09|E10|E15),' | column -s, -t
 </code></pre></div>
@@ -88,8 +244,16 @@ cut -d, -f1,2,5-9,12-14 &quot;$f&quot; | grep -E '^(episode|E07|E09|E10|E15),' |
 </code></pre></div>
 <details class="visual shot2"><summary>Сверить время первого и пятого отказов</summary><figure style="max-width:1034px"><button class="zoom" type="button" aria-label="Увеличить время отказов"><img alt="Для trainer отказы с 10:30:00 до 10:35:00 UTC. Для duty отказы с 09:50:00 до 09:55:01 UTC и успешный вход в 09:55:14 UTC." src="images/ssh-window.svg" /></button><figcaption>Сопоставьте строки 21 и 25, затем 58 и 62. Успешный вход в строке 63 завершает эпизод E15, но в подсчёт отказов не входит.</figcaption></figure></details>
 <p>Для E07 и E15 вычтите время первого отказа из времени пятого. Затем отступите от пятого отказа на 300 секунд назад. В каком эпизоде первый отказ оказался за границей окна?</p>
-<p>Буква <code>Z</code> в журнале означает UTC. Для записи в московском времени в этих примерах прибавьте три часа и укажите <code>+03:00</code>. При вычислении интервалов оставьте обе отметки в одной временной зоне.</p></section>
-<section id="step4"><h2><span>04</span>Выберите четыре разных случая</h2><p>В файле решений каждая строка представляет один эпизод. Единица означает, что правило предлагает проверить его. Ноль означает, что правило не сработало.</p>
+<p>Буква <code>Z</code> в журнале означает UTC. Для записи в московском времени в этих примерах прибавьте три часа и укажите <code>+03:00</code>. При вычислении интервалов оставьте обе отметки в одной временной зоне.</p><details class="rescue"><summary>Разберите команду, которая выбирает эпизоды</summary>
+<p><code>cut -d,</code> делит строку по запятой, <code>-f</code> оставляет указанные номера полей с единицы. В этой таблице внутри значений нет запятых. Проверьте заголовок через <code>head -n 1 "$f"</code>. В <code>grep -E</code> знак <code>^</code> означает начало строки, скобки объединяют варианты, вертикальная черта означает «или». Запятая после скобки завершает поле. <code>column -s, -t</code> выравнивает колонки для чтения.</p>
+<p><code>sed -n</code> выводит выбранные диапазоны исходных строк. Вычитайте время первого отказа из пятого. Если справа есть успешный вход, остановитесь на последней строке <code>Failed</code>. Если в группе больше пяти отказов, попробуйте сдвинуть начало окна на один отказ.</p>
+</details>
+<p class="checkpoint"><strong>Проверьте границу.</strong> Представьте, что пятый отказ E15 случился на одну секунду раньше. Какие поля из <code>failed</code>, <code>peak_300s</code> и <code>burst</code> изменятся? Проверьте вычисление на бумаге, сохранив исходный журнал.</p>
+</section>
+<section id="step4">
+<h2><span>04</span>Составьте карточку индикатора и выберите случаи<small>25 мин</small></h2>
+<p>Теперь у вас есть два условия правила. Первое — совпадение адреса. Второе — плотная серия отказов. Разберите, что значат четыре комбинации, и для каждой подберите реальные номера из таблицы эксперимента.</p>
+<p>В файле решений каждая строка представляет один эпизод. Единица означает, что правило предлагает проверить его. Ноль означает, что правило не сработало.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -120,8 +284,33 @@ cut -d, -f1,2,5-9,12-14 &quot;$f&quot; | grep -E '^(episode|E07|E09|E10|E15),' |
 cut -d, -f1,2,7-9,12-16 &quot;$f&quot; | sed -n '1p;10,33p' | column -s, -t
 </code></pre></div>
 <p>Первая строка содержит заголовки. Остальные строки показывают E09–E32. Выберите по одному эпизоду для каждой пары <code>ioc</code> и <code>burst</code> — <code>0 0</code>, <code>0 1</code>, <code>1 0</code> и <code>1 1</code>. Для первого прохода подойдут <strong>E09, E11, E12 и E13</strong>.</p>
-<p>Решите для каждого случая, нужна ли дополнительная проверка. Если правила разошлись, укажите, какие сведения могли бы изменить ваше решение. Например, как выяснить, кто инициировал успешный вход?</p></section>
-<section id="step5"><h2><span>05</span>Запишите свои решения в Calc</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab03/decisions.csv
+<p>Решите для каждого случая, нужна ли дополнительная проверка. Если правила разошлись, укажите, какие сведения могли бы изменить ваше решение. Например, как выяснить, кто инициировал успешный вход?</p><h3>Заполните карточку одного индикатора</h3>
+<p>Для первой попытки возьмите E11 или другой эпизод с <code>ioc=1</code>. Следующие команды показывают строки E11. Для своего варианта замените диапазон и IP. В первой команде найдите <code>from</code>. Во второй проверьте точное совпадение первого значения CSV вместе с окружающими кавычками.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">nl -ba datasets/synthetic/ssh-32-episodes/events.log | sed -n '38,43p'
+grep -nF '"1.14.240.247",' datasets/indicators/blocklist-de/ioc.csv
+</code></pre></div>
+<p>В Mousepad откройте начатый текстовый файл. Приведите короткие ответы в следующем порядке. Слова «нет данных» допустимы, если вы укажете, что и где проверяли.</p>
+<div class="table-wrap"><table><thead><tr><th>Поле карточки</th><th>Как обосновать</th></tr></thead>
+<tbody><tr><td>1. Объект</td><td>Укажите тип и полное значение.</td></tr>
+<tr><td>2. Наблюдение</td><td>Запишите эпизод, путь к журналу, строки, узел и учётную запись.</td></tr>
+<tr><td>3. Время события</td><td>Момент первой записи и её смещение.</td></tr>
+<tr><td>4. Источник</td><td>Имя поставщика, раздел и строка в сохранённой выборке.</td></tr>
+<tr><td>5. Получение</td><td>Время именно для этого IP из <code>retrieved_utc</code>. Что было раньше?</td></tr>
+<tr><td>6. Основание</td><td>С какой активностью связан список и что сообщается об одной строке?</td></tr>
+<tr><td>7. Подтверждение</td><td>Есть ли ещё один независимый источник? Что видно в самом журнале?</td></tr>
+<tr><td>8. Уверенность</td><td>Раздельно оцените совпадение значения и объяснение поведения.</td></tr>
+<tr><td>9. Решение</td><td>Нужна ли проверка? У кого или в каком журнале запросить недостающие данные?</td></tr></tbody></table></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab03/conclusion.txt
+</code></pre></div>
+<p>Сохраните файл и закройте редактор. Ещё до сверки попробуйте противоположную версию. Какое обстоятельство могло бы её поддержать? Например, серия могла возникнуть при плановой смене учётных данных. Ищите время изменения и запись о задаче, которая использовала старые данные.</p>
+<details class="rescue"><summary>Что делать, если данные получены позднее</summary>
+<p>Сохраните оба времени целиком. Отдельно укажите решение, которое было возможно по журналу в момент события, и решение по данным более позднего расследования. Для честной оценки правила нельзя переносить новый контекст в прошлое.</p>
+</details>
+</section>
+<section id="step5">
+<h2><span>05</span>Сохраните решения до разметки<small>15 мин</small></h2>
+<p>Столбцы <code>ioc</code> и <code>burst</code> описывают два сигнала. Ваша задача — решить, нужен ли дополнительный разбор. Два аналитика могут выбрать разные решения. До сверки важны воспроизводимые основания каждого выбора.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab03/decisions.csv
 </code></pre></div>
 <p>Проверьте название в заголовке окна <strong>Text Import</strong>. Для этой работы нужен <code>decisions.csv</code>. В первой строке бланка восемь заголовков от <code>episode</code> до <code>extra_evidence</code>.</p>
 <p>Выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → Comma</strong>. Оставьте только запятую. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Для столбцов A, B и H выберите <strong>Column type → Text</strong>, для остальных оставьте <strong>Standard</strong>. Нажмите <strong>OK</strong>. Если открыли чистый бланк, в нём будет только строка заголовков.</p>
@@ -165,8 +354,14 @@ cut -d, -f1,2,7-9,12-16 &quot;$f&quot; | sed -n '1p;10,33p' | column -s, -t
 <p>Нажмите <strong>Ctrl+S</strong> и подтвердите <strong>Use Text CSV Format</strong>. При запросе параметров выберите UTF-8 и запятую. Закройте Calc и проверьте четыре строки данных.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat ~/Workspace/reports/lab03/decisions.csv
 </code></pre></div>
-<p>Проверьте, что в файле есть заголовок и четыре строки с вашими решениями. При пустых F и G между решением и пояснением обычно видны три запятые подряд. После открытия разметки оставьте свои решения в E без изменений.</p></section>
-<section id="step6"><h2><span>06</span>Сравните решение с разметкой</h2><p>Переходите к этому шагу после заполнения столбцов A–E и H. Команда <code>score</code> проверит таблицу эпизодов повторным расчётом, затем прочитает разметку и обновит результаты сравнения. Если программа сообщает об устаревшем <code>episodes.csv</code>, повторите <code>python3 experiment.py detect</code> и убедитесь, что номера строк в вашем бланке по-прежнему совпадают.</p>
+<p>Проверьте, что в файле есть заголовок и четыре строки с вашими решениями. При пустых F и G между решением и пояснением обычно видны три запятые подряд. После открытия разметки оставьте свои решения в E без изменений.</p><p class="checkpoint"><strong>Перед перерывом.</strong> Проверьте A–E и H. Оставьте F и G пустыми. Если вы повторяете работу, сохраните первую версию таблицы под другим именем перед новым решением. Сравнивать её с разметкой будем только после фиксации четырёх исходных решений.</p>
+</section>
+<section id="step6">
+<h2><span>06</span>Найдите первое расхождение<small>20 мин</small></h2>
+<p>Вернитесь в корень проекта. Сохраните первоначальные решения без исправлений. Даже если после чтения обстоятельств ответ очевиден, именно расхождение покажет, каких сведений у вас не было.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<p>Переходите к этому шагу после заполнения столбцов A–E и H. Команда <code>score</code> проверит таблицу эпизодов повторным расчётом, затем прочитает разметку и обновит результаты сравнения. Если программа сообщает об устаревшем <code>episodes.csv</code>, повторите <code>python3 experiment.py detect</code> и убедитесь, что номера строк в вашем бланке по-прежнему совпадают.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 experiment.py score
 </code></pre></div>
 <p>Таблица в терминале показывает, как сработали четыре правила на 24 эпизодах E09–E32. Свои решения из <code>decisions.csv</code> вы сравните с разметкой вручную.</p>
@@ -185,8 +380,24 @@ cut -d, -f1,2,7-9,12-16 &quot;$f&quot; | sed -n '1p;10,33p' | column -s, -t
 <li>В <strong>G</strong> поставьте <code>1</code> при расхождении E и F или <code>0</code> при совпадении. Эта отметка относится к вашему решению. Для правил программа ведёт отдельный подсчёт.</li>
 </ul>
 <details class="visual calc-result"><summary>Сверить заполненные столбцы review и error</summary><figure class="cells"><button class="zoom" type="button" aria-label="Увеличить таблицу decisions.csv после сверки"><img alt="Для E09, E11, E12 и E13 в столбце review стоят 0, 1, 0, 0. В столбце error единица только у E12." src="images/calc-reviewed.svg" /></button><figcaption>В примере только у E12 исходное решение (<code>E4 = 1</code>) расходится с разметкой (<code>F4 = 0</code>). Поэтому в <code>G4</code> стоит <code>1</code>.</figcaption></figure></details>
-<p>Сохраните CSV и закройте Calc. Выберите один случай и объясните, как сведения из <code>basis</code> влияют на вывод.</p></section>
-<section id="step7"><h2><span>07</span>Сравните правила и длительность окна</h2><p>Восемь эпизодов E01–E08 служат для контроля логики. В результатах ниже участвуют только <strong>24 эпизода E09–E32</strong>. В половине из них по сценарию требуется проверка.</p>
+<p>Сохраните CSV и закройте Calc. Выберите один случай и объясните, как сведения из <code>basis</code> влияют на вывод.</p><h3>Разберите один спорный случай</h3>
+<p>Выберите строку с ошибкой. Если все решения совпали, возьмите эпизод, в котором два правила разошлись. Запишите исходный факт, свою интерпретацию и новую деталь из <code>basis</code>. Уточните, был ли источник этой детали доступен в момент первого решения.</p>
+<fieldset class="question"><legend>Аналитик выбрал проверку, а по сценарию это согласованная работа. Какие два значения добавить в F и G?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="false-positive">1 и 0</label><p class="feedback" role="status">Вы сохранили исходное решение в роли эталона. В F нужна метка сценария.</p>
+<label><input autocomplete="off" type="radio" name="false-positive">0 и 0</label><p class="feedback" role="status">При разных решениях в G ставится единица.</p>
+<label><input autocomplete="off" type="radio" name="false-positive">0 и 1</label><p class="feedback good" role="status">Верно. Это лишняя проверка. Исходная единица в E сохраняется.</p></div></fieldset>
+</section>
+<section id="step7">
+<h2><span>07</span>Измерьте цену дополнительной проверки<small>30 мин</small></h2>
+<h3>На маленьком примере</h3>
+<p>Представьте очередь из десяти эпизодов. Из четырёх требующих проверки правило выявило три. Оно также выбрало два штатных. Обведите пять отправленных на проверку. Сколько из них выбрано по делу? Теперь обведите четыре случая, где проверка нужна по сценарию. Сколько нашлось?</p>
+<fieldset class="question"><legend>Три верные тревоги из пяти. Из четырёх нужных проверок три найдены. Какой знаменатель у полноты?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="precision">5 тревог</label><p class="feedback" role="status">Так получают точность. Полнота учитывает и пропущенные случаи.</p>
+<label><input autocomplete="off" type="radio" name="precision">4 нужных проверки</label><p class="feedback good" role="status">Верно. Полнота равна 3/4, точность — 3/5. В оставшихся пяти эпизодах один пропуск и четыре верных отклонения.</p>
+<label><input autocomplete="off" type="radio" name="precision">10 эпизодов</label><p class="feedback" role="status">Это размер всей выборки. В неё входят также случаи без необходимости проверки.</p></div></fieldset>
+<details class="rescue"><summary>Как считать, если делить не на что</summary>
+<p>Если тревог не было, долю верных среди тревог вычислить нельзя. Если нет ни одного случая, требующего проверки, аналогично не определена полнота. В таком опыте напишите, почему показатель недоступен.</p>
+</details>
+<h3>Примените расчёт к SSH32</h3>
+<p>Восемь эпизодов E01–E08 служат для контроля логики. В результатах ниже участвуют только <strong>24 эпизода E09–E32</strong>. В половине из них по сценарию требуется проверка.</p>
 <h3>Какие тревоги добавляет список IP</h3>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 r=research/results/ssh32
@@ -229,8 +440,18 @@ column -s, -t &quot;$r/windows.csv&quot;
 <p>Сверьте свой расчёт с <code>metrics.csv</code>. Столбец <code>alerts</code> показывает число тревог, <code>precision</code> — точность, <code>recall</code> — полноту. Мера F1 объединяет точность и полноту по формуле <code>2TP / (2TP + FP + FN)</code>.</p>
 <details class="visual metrics"><summary>Сверить показатели правил и трёх окон</summary><figure style="max-width:596px"><button class="zoom" type="button" aria-label="Увеличить таблицы metrics.csv и windows.csv"><img style="border:0" alt="Показатели четырёх правил и трёх окон. У burst и окна 300 секунд одинаковые результаты. Из 11 тревог обоснованы 8, пропущены 4 случая." src="images/ssh-metrics.svg" /></button><figcaption>Сопоставьте строку <code>burst</code> в первой таблице со строкой <code>300</code> во второй. Обе строки описывают окно 300 секунд, поэтому все показатели совпадают.</figcaption></figure></details>
 <p>В <code>windows.csv</code> сравните окна 60, 100 и 300 секунд при одном пороге в пять отказов. Сколько эпизодов каждое окно обнаружило и сколько пропустило? Почему высокая точность может сочетаться с низкой полнотой?</p>
-<p>Выберите правило для этого набора. Сколько тревог придётся проверить? Сколько из 12 эпизодов, требующих проверки, правило пропустит? Обоснуйте свой выбор с учётом обоих чисел.</p></section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод и проверьте файлы</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab03/conclusion.txt
+<p>Выберите правило для этого набора. Сколько тревог придётся проверить? Сколько из 12 эпизодов, требующих проверки, правило пропустит? Обоснуйте свой выбор с учётом обоих чисел.</p><p class="checkpoint"><strong>Повторите выбор с ограничением.</strong> В первом варианте дежурный может обработать 11 тревог. Во втором — 15. Сравните <code>burst</code> и <code>either</code> для обоих вариантов. Укажите номера эпизодов, ради которых пришлось расширить очередь.</p>
+<h3>Проверьте, на кого распространяется результат</h3>
+<p>У трёх диапазонов есть специальное назначение. Адреса, начинающиеся с <code>192.0.2.</code>, <code>198.51.100.</code> и <code>203.0.113.</code>, выделены для примеров в документации. Проверьте, сколько тестовых эпизодов с <code>ioc=0</code> используют их. Откройте заголовок, отберите эти эпизоды и посмотрите на шестое поле.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">head -n 1 "$r/episodes.csv"
+sed -n '10,33p' "$r/episodes.csv" | awk -F, '$13==0 {print $1, $6}'
+</code></pre></div>
+<p>Строка 1 — заголовок, строки 2–9 содержат контрольные эпизоды. <code>$13</code> читает поле ioc. <code>$1</code> и <code>$6</code> дают пару эпизод и адрес. Посчитайте строки, затем разные IP. Почему количество может различаться? Что означают такие адреса для оценки реального охвата поставщика?</p>
+</section>
+<section id="step8">
+<h2><span>08</span>Обоснуйте правило и границы вывода<small>15 мин</small></h2>
+<p>Вернитесь к заметкам и карточке. Добавьте к ним сравнение двух ограничений на очередь и поясните, какую долю пропусков допустимо принять в этой учебной ситуации. Перечислите, что нельзя узнать о поставщиках на таком наборе.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab03/conclusion.txt
 </code></pre></div>
 <p>Составьте короткий вывод. Укажите источник и время получения выборки. Объясните, что изменилось бы при объединении E09 и E10 по адресу и почему для E07 и E15 получились разные максимумы.</p>
 <p>Сравните затраты на дополнительные проверки с числом обнаруженных эпизодов. Приведите примеры ложных тревог и пропусков, свой расчёт точности и полноты и результат сравнения трёх окон. Укажите, какое правило вы бы выбрали и почему.</p>
@@ -240,9 +461,20 @@ python3 experiment.py check
 cat ~/Workspace/reports/lab03/decisions.csv
 cat ~/Workspace/reports/lab03/conclusion.txt
 </code></pre></div>
-<p>Команда <code>check</code> сверяет четыре файла эксперимента. Отдельно убедитесь, что в <code>decisions.csv</code> есть заголовок и четыре заполненные строки с разными парами признаков, а в <code>conclusion.txt</code> сохранён ваш вывод.</p></section>
+<p>Команда <code>check</code> сверяет четыре файла эксперимента. Отдельно убедитесь, что в <code>decisions.csv</code> есть заголовок и четыре заполненные строки с разными парами признаков, а в <code>conclusion.txt</code> сохранён ваш вывод.</p><p class="checkpoint"><strong>Критерий готовности.</strong> Сохранены две краткие характеристики источников, результат опыта с A и B, карточка одного индикатора, четыре исходных решения и разбор ошибок. Любую цифру в выводе можно восстановить по исходному файлу и номеру строки.</p>
+</section>
 <details id="answer"><summary>Разбор работы</summary>
-<div class="answercontent"><h3>Почему важны имя и время</h3>
+<div class="answercontent">
+<h3>Разбираем источники и время</h3>
+<p>Снимок A содержит четыре строки с данными. Уберите пробелы по краям. Второе и третье значения совпадут. Последний октет 999 превышает разрешённый максимум 255. Для счёта остаются адреса с окончаниями .10 и .20. У B два значения — .20 и .30. До 09:10 копии B у нас нет. После получения B в пересечении один адрес, в объединении три, добавился .30. Адрес .40 отсутствует в обеих копиях.</p>
+<p>Для проверки события в 09:00 доступна только A. Если вы узнали об адресе из B в 09:15, зафиксируйте более позднюю проверку отдельно. Обосновать автоматическое решение в 09:00 этим ответом нельзя. Две записи, перепечатанные из одного первичного наблюдения, дают одну независимую причину.</p>
+<h3>Как проверить карточку на примере E11</h3>
+<p>В <code>events.log</code> строки 38–43 относятся к <code>ops</code> на <code>db-01</code>. Начало 24 ноября в 08:20 UTC. Адрес <code>1.14.240.247</code> есть в выборке SSH от 22 ноября. Список сообщает, что адрес встречался в жалобах по службе SSH. Причина конкретного входа на db-01 в списке не указана. В журнале шесть отказов, все попали в окно. Второго независимого подтверждения из открытого источника в этом опыте нет. Разумно проверить план работ и связаться с ответственным за учётную запись.</p>
+<p>Снимок получен раньше события. К моменту входа он мог устареть. Точное совпадение адреса воспроизводится уверенно. Вывод о человеке за клавиатурой требует дополнительных данных. Сценарии составлены для обучения, их нельзя приписывать реальным владельцам адресов.</p>
+<h3>Как выбрать при разных ограничениях</h3>
+<p>При лимите в 11 тревог между <code>burst</code> и <code>either</code> помещается только <code>burst</code>. Если допустимы ещё четыре проверки, <code>either</code> сокращает пропуски с четырёх до двух, ценой двух дополнительных ложных тревог. У <code>both</code> выше доля обоснованных тревог, но восемь из двенадцати нужных проверок потеряны. Отдельно укажите, чем рискуете при своём выборе.</p>
+<p>При переносе пятого отказа E15 на секунду раньше <code>failed</code> останется равным пяти, максимум в окне вырастет с четырёх до пяти и <code>burst</code> станет единицей. Отдельно проверьте состав выборки. Во всех 15 тестовых эпизодах без совпадения фигурируют адреса для документации. Повторные IP в разных эпизодах объясняют разницу между числом эпизодов и адресов. Доля совпадений отражает замысел сценариев.</p>
+<h3>Почему важны имя и время</h3>
 <p>На <code>app-01</code> у <code>elena</code> два отказа и один успешный вход в строках 31, 34, 36. У <code>boris</code> три отказа и один успешный вход в строках 32, 33, 35, 37. При объединении только по IP получится пять отказов за 29 секунд. По отдельности ни одна учётная запись порога не достигла.</p>
 <p>У E07 между первым и пятым отказами прошло ровно 300 секунд. Обе границы входят в окно, поэтому максимум равен пяти. У E15 отказы пришлись на секунды 0, 80, 160, 240 и 301. К пятому отказу окно начинается с секунды 1. Первый отказ уже за границей, максимум равен четырём.</p>
 <h3>Что дала проверка по списку</h3>
@@ -308,6 +540,9 @@ cat ~/Workspace/reports/lab03/conclusion.txt
 <p>За 60, 100 и 300 секунд правило обнаруживает соответственно 3, 4 и 8 из 12 эпизодов, требующих проверки. Окно 60 секунд даёт три обоснованные тревоги и ни одной ложной. При точности 100 % остаются девять пропусков.</p>
 <p>Эти значения описывают учебный набор. Сценарии и совпадения с выборкой заданы заранее. Чтобы оценить правила на другом журнале, нужны независимые наблюдения, подтверждённый контекст и список адресов, доступный на момент событий.</p></div></details>
 <footer><h3>Материалы курса</h3>
-<p>Исходный журнал и разметка находятся в <code>~/LinuxAnalysisCTI/datasets/synthetic/ssh-32-episodes/</code>. Описание выборки находится в <code>~/LinuxAnalysisCTI/datasets/indicators/blocklist-de/README.md</code>. Результаты эксперимента сохраняются в <code>~/LinuxAnalysisCTI/research/results/ssh32/</code>.</p></footer>
+<p>Исходный журнал и разметка находятся в <code>~/LinuxAnalysisCTI/datasets/synthetic/ssh-32-episodes/</code>. Описание выборки находится в <code>~/LinuxAnalysisCTI/datasets/indicators/blocklist-de/README.md</code>. Результаты эксперимента сохраняются в <code>~/LinuxAnalysisCTI/research/results/ssh32/</code>.</p><h3>Хочу разобраться глубже</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2">RFC 9424, раздел 3.2 · жизненный цикл индикатора</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737.html#section-3">RFC 5737 · адреса для документации</a> · <a href="https://docs.python.org/3/library/ipaddress.html">Проверка адресов в Python</a></p>
+<p>В расширенной копии проекта каталог <code>research/sources/</code> содержит обзор, файлы опыта A и B и автономную проверку. Для выполнения шагов достаточно данных на этой странице.</p>
+</footer>
 </main></div>
 <dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

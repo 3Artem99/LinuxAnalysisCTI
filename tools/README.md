@@ -7,6 +7,10 @@
 | Посчитать решения на SSH32 без эталона | `python3 experiment.py detect` |
 | Сопоставить результаты с разметкой | `python3 experiment.py score` |
 | Воспроизвести результаты без изменения CSV | `python3 experiment.py check` |
+| Проверить таблицы №7★, включая SSH16 | `python3 -m tools.analysis.practicum --check` |
+| Изменить порог и окно, показать решения | `python3 -m tools.analysis.practicum --threshold 4 --window 300` |
+| Сравнить grep, awk и Python | [Протокол измерения](../research/methodology/tools.md) |
+| Проверить два локальных снимка SSH | `python3 research/sources/snapshot.py ~/Workspace/downloads/ssh-fa698388` |
 | Посчитать сообщения и сводки повторений | `python3 -m tools.analysis.loghub SSH` |
 | Посчитать диагностические записи Apache | `python3 -m tools.analysis.loghub Apache` |
 | Сопоставить статусы HTTP с метками AIT | `python3 ait_http.py` |

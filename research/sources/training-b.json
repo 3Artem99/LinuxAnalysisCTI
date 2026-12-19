@@ -1,0 +1,8 @@
+{
+  "source": "B",
+  "retrieved_utc": "2026-01-24T09:10:00Z",
+  "items": [
+    {"ip": "192.0.2.20", "reason": "ssh"},
+    {"ip": "192.0.2.30", "reason": "ssh"}
+  ]
+}

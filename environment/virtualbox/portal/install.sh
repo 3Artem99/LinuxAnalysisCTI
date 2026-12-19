@@ -31,7 +31,7 @@ cat > "$tmp" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Начать курс
-Comment=LinuxAnalysisCTI · Шесть лабораторных работ по анализу журналов Linux
+Comment=LinuxAnalysisCTI · Шесть работ и исследовательский практикум
 Icon=$here/course.svg
 Exec=gio open "$uri"
 Terminal=false

@@ -1,0 +1,30 @@
+{
+  "revision": "fa698388d8da40a616409b39fb4e7a908121408a",
+  "sources": [
+    {
+      "file": "blocklist_de_ssh.ipset",
+      "source_utc": "2026-12-18T07:06:03Z",
+      "author_retrieved_utc": "2026-12-18T19:49:51Z",
+      "sha256": "27caf07f474e6c590d233718b06c87330a8b4817dc2826880a7bdb8d23b4ae7d",
+      "rows": 4777,
+      "invalid": 0,
+      "duplicates": 0,
+      "unique": 4777
+    },
+    {
+      "file": "bruteforceblocker.ipset",
+      "source_utc": "2026-12-18T07:20:33Z",
+      "author_retrieved_utc": "2026-12-18T19:49:52Z",
+      "sha256": "58b52a02e7d728f61a273533058a9852ddcc218eca4c068b87164d6b0c3f418d",
+      "rows": 1842,
+      "invalid": 0,
+      "duplicates": 0,
+      "unique": 1842
+    }
+  ],
+  "only_a": 3802,
+  "only_b": 867,
+  "shared": 975,
+  "union": 5644,
+  "jaccard": 0.17275
+}

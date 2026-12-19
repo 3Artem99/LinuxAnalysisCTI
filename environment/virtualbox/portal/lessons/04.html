@@ -62,22 +62,54 @@ section code{font-variant-numeric:tabular-nums}.answercontent h3{margin:23px 0 1
 #answer summary{display:list-item}#answer summary small{display:block;font-weight:400;margin:2px 0 0 20px}
 @media(max-width:570px){#answer td{min-width:auto}#answer .table-wrap{overflow:auto}#answer th,#answer td{padding:7px;white-space:nowrap}#answer summary small{margin-left:0}#answer summary{padding:14px}.visual summary{line-height:1.4}.visual figure{margin-top:12px}}
 @media print{.visual{break-inside:avoid}.visual .zoom img{width:auto;max-height:105mm}#answer .table-wrap{overflow:visible}}
+
+/* PRACTICE */
 </style>
 <div class="page">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
 
-<nav aria-label="Содержание"><div class="group">Два журнала</div><a href="#step1"><span>01</span>Рабочая папка</a><a href="#step2"><span>02</span>Ошибки Apache</a><div class="group">Журнал доступа AIT</div><a href="#step3"><span>03</span>Два ответа 200</a><a href="#step4"><span>04</span>Группы статусов</a><div class="group">LibreOffice Calc</div><a href="#step5"><span>05</span>Открытие CSV</a><a href="#step6"><span>06</span>Проверка сумм</a><div class="group">Результат</div><a href="#step7"><span>07</span>Фильтр 404</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+<nav aria-label="Содержание">
+<div class="group">Запрос и ответ</div>
+<a href="#step1"><span>01</span>Клиент и HTTP</a>
+<a href="#step2"><span>02</span>Свой сервер</a>
+<a href="#step3"><span>03</span>Ошибки Apache</a>
+<div class="group">Запросы AIT</div>
+<a href="#step4"><span>04</span>Журнал доступа</a>
+<a href="#step5"><span>05</span>Таблица в Calc</a>
+<a href="#step6"><span>06</span>Две проверки</a>
+<div class="group">Выбор правила</div>
+<a href="#step7"><span>07</span>Выбор фильтра</a>
+<a href="#step8"><span>08</span>Решение по данным</a>
+</nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
 <main id="top">
 <header><div class="eyebrow">Лабораторная работа 04 <b>·</b> Xubuntu в VirtualBox</div>
-<h1>Какие запросы пропустит фильтр HTTP 404</h1>
-<p><strong>Два запроса получили ответ 200. Стоит ли исключить оба из проверки?</strong> Сравните журнал доступа с разметкой учебной сети AIT. Сколько размеченных запросов останется за пределами выборки по коду 404?</p>
-<p>Работайте в Xubuntu под именем <code>student</code>. Оба архива уже есть в виртуальной машине. Для анализа достаточно локальных файлов.</p>
-<p>Сохраните в <code>~/Workspace/reports/lab04/</code> таблицу <code>http.csv</code> и короткий вывод <code>conclusion.txt</code>. Откройте разбор после самостоятельной проверки.</p>
-
+<h1>Что видно в журналах веб-сервера</h1>
+<p>Посетитель открыл ссылку и увидел ошибку 404. Через минуту сервер вернул 200. <strong>Что на самом деле подтвердил сервер и какие обращения ещё стоит проверить?</strong> Воспроизведите оба ответа в своей Xubuntu и проверьте правило отбора на журнале с разметкой.</p>
+<div class="schedule"><span><b>Часть 1</b> · Свой запрос и Apache · 75 мин</span><span><b>Часть 2</b> · Запросы AIT и проверка · 75 мин</span></div>
+<p>Работайте под именем <code>student</code>. Нужны терминал, Firefox, Calc и Mousepad. Опыт с браузером проходит внутри виртуальной машины. Интернет пригодится только для самостоятельной загрузки и дополнительного чтения.</p>
+<p>В <code>~/Workspace/reports/lab04/</code> сохраните <code>http.csv</code> и <code>conclusion.txt</code>. После шага 3 удобно сделать перерыв. Перед ним запишите свои URL, коды и происхождение архива.</p>
 </header>
-<section id="step1"><h2><span>01</span>Подготовьте рабочую папку</h2><p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>. Если откроете новый терминал, начните с <code>cd ~/LinuxAnalysisCTI</code>.</p>
+
+<section id="step1">
+<h2><span>01</span>Прочитайте HTTP-запрос и подготовьте файлы<small>20 мин</small></h2>
+<p>При открытии веб-страницы браузер выступает клиентом. Он обращается к серверу за ресурсом, например за документом. <strong>HTTP</strong> задаёт формат запроса и ответа. У запроса есть метод и цель. В ответе сервер передаёт код результата и может вернуть содержимое.</p>
+<div class="inspect"><div class="tokens"><small>Строка запроса и код из журнала доступа · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">GET</button><button type="button" class="gap" data-field="k1" aria-pressed="false">/ready.txt</button><button type="button" class="gap" data-field="k2" aria-pressed="false">?note=404</button><button type="button" class="gap" data-field="k3" aria-pressed="false">HTTP/1.1</button><button type="button" class="gap" data-field="k4" aria-pressed="false">200</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0"><strong>Метод.</strong> Клиент попросил передать представление ресурса.</p>
+<p data-explain="k1" hidden><strong>Путь.</strong> На нашем сервере он соответствует файлу в учебной папке. На сайте путь может обрабатываться программой.</p>
+<p data-explain="k2" hidden><strong>Параметр запроса.</strong> Число здесь передал клиент. Прежде чем считать ошибки, найдите поле результата.</p>
+<p data-explain="k3" hidden><strong>Версия.</strong> Последняя часть строки запроса в этом примере. В журнале за ней заканчиваются кавычки.</p>
+<p data-explain="k4" hidden><strong>Статус ответа.</strong> Сервер сообщил об успехе. Из этого поля нельзя узнать, кто сидел за компьютером или с какой целью обратился клиент.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Первая цифра</th><th>Как читать</th><th>Пример</th></tr></thead>
+<tbody><tr><td>1xx</td><td>Промежуточный ответ</td><td>100 · продолжить передачу</td></tr>
+<tr><td>2xx</td><td>Запрос успешно обработан</td><td>200 · получен запрошенный документ в нашем опыте</td></tr>
+<tr><td>3xx</td><td>Для завершения нужны дополнительные действия или используется кэш</td><td>304 · можно использовать имеющуюся копию</td></tr>
+<tr><td>4xx</td><td>Проблема на стороне запроса с точки зрения сервера</td><td>404 · ресурс не найден или сервер не раскрывает его наличие</td></tr>
+<tr><td>5xx</td><td>Сервер не смог обработать запрос</td><td>500 · внутренняя ошибка</td></tr></tbody></table></div>
+<p>В <strong>журнале доступа</strong> ищут сведения об отдельных обращениях и ответах. В <strong>журнале ошибок</strong> программы объясняют, что происходило на сервере. Там возможны сообщения о запуске без какого-либо клиента. Перед подсчётом уточните, что именно представляет одна строка.</p>
+<h3>Разделите три источника</h3>
+<p>Сначала создадим свои события на маленьком сервере Python. Затем отдельно изучим настоящий журнал ошибок Apache из Loghub. Наконец, сравним обращения и метки одного учебного узла AIT. Связывать записи между этими тремя опытами по времени нельзя.</p>
+<p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>. Если откроете новый терминал, начните с <code>cd ~/LinuxAnalysisCTI</code>.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 mkdir -p ~/Workspace/reports/lab04
 if [ ! -e ~/Workspace/reports/lab04/http.csv ]; then
@@ -107,12 +139,72 @@ fi
 </tr>
 </tbody>
 </table></div>
-<p>Это разные системы и периоды наблюдения. Данные Loghub помогут разобраться с форматом журнала. Для таблицы используйте только AIT.</p>
+<p>Это разные системы и периоды наблюдения. Данные Loghub помогут разобраться с форматом журнала. Для таблицы используйте только AIT.</p><details class="rescue"><summary>Как работает проверка двух архивов</summary>
+<p>В круглых скобках оболочка временно переходит в <code>datasets</code>. При ошибке <code>|| exit 1</code> завершает этот отдельный блок. У <code>grep</code> параметр <code>-F</code> включает буквальное сравнение, каждый <code>-e</code> добавляет ещё один образец. <code>sha256sum -c -</code> получает нужные строки через конвейер. Последний дефис означает чтение из этого потока. Требуется по одному совпадению на архив.</p>
+</details>
+<fieldset class="question"><legend>Как выяснить, какой ответ увидел клиент для конкретного пути?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="http-target">Сосчитать упоминания error</label><p class="feedback" role="status">В диагностике встречаются сообщения самого сервера и повторения.</p>
+<label><input autocomplete="off" type="radio" name="http-target">Найти запрос и поле статуса в журнале доступа</label><p class="feedback good" role="status">Верно. Сверьте также время, адрес и метод. Если нужно узнать, что показал браузер, пригодится подтверждение со стороны клиента.</p></div></fieldset>
 </section>
-<section id="step2"><h2><span>02</span>Прочитайте журнал ошибок Apache</h2><p>Сначала посчитайте сообщения во всём файле. Затем выведите четыре строки. Команда <code>nl</code> нумерует строки до отбора, поэтому номера совпадают с исходным журналом.</p>
+<section id="step2">
+<h2><span>02</span>Отправьте три запроса и сравните коды ответов<small>25 мин</small></h2>
+<p>В этом опыте создайте один новый текстовый файл и дважды измените адрес в браузере. В терминале увидите, какие обращения получил сервер. Адрес <code>127.0.0.1</code> указывает на ту же машину. И терминал, и браузер должны быть внутри Xubuntu.</p>
+<h3>Запустите сервер для пустой временной папки</h3>
+<p>Проверьте назначение каждой части до запуска. <code>mktemp -d</code> создаёт новую отдельную папку, путь к ней сохраняется в <code>web</code>. <code>printf</code> запишет короткий текст. Команды, соединённые <code>&amp;&amp;</code>, выполняются только после успеха предыдущей. <code>python3 -m http.server</code> запускает встроенный учебный сервер. Порт 8765 выбран для опыта, <code>--bind</code> ограничивает прослушивание этой машиной, <code>--directory</code> задаёт папку с нашим единственным файлом.</p>
+<div class="cmd"><div class="cap"><span>Оставьте терминал открытым</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">web=$(mktemp -d) &amp;&amp;
+printf 'lab04 ready\n' &gt; "$web/ready.txt" &amp;&amp;
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$web"
+</code></pre></div>
+<p>Вы увидите строку <code>Serving HTTP on 127.0.0.1</code> с номером порта. Приглашение Bash исчезло, потому что процесс ждёт обращений. Оставьте его работающим до конца этого шага. Если адрес или папка указаны неверно, остановите процесс через <strong>Ctrl+C</strong> и выполните блок заново.</p>
+<h3>Создайте свои записи</h3>
+<p>Оставьте сервер работающим и откройте <strong>Firefox внутри Xubuntu</strong>. Нажмите <strong>Ctrl+T</strong>. Перед каждым запросом запишите ожидаемый результат. В Firefox нажмите <strong>Ctrl+L</strong>, вставьте адрес целиком с <code>http://</code> и нажмите <strong>Enter</strong>. Через <strong>Alt+Tab</strong> посмотрите, какие строки появились в терминале. Ещё раз нажмите <strong>Alt+Tab</strong>, чтобы вернуться в браузер для следующего запроса.</p>
+<ol><li><code>http://127.0.0.1:8765/ready.txt</code> — проверьте, что в окне виден ваш текст. Найдите в терминале строку с этим путём и методом <code>GET</code>.</li>
+<li><code>http://127.0.0.1:8765/missing.txt</code> — такого файла вы не создавали. Запишите код и число строк, которые сервер напечатал при этом обращении.</li>
+<li><code>http://127.0.0.1:8765/ready.txt?note=404</code> — сравните путь, параметр и код. Что произойдёт, если отбирать все строки, содержащие цифры 404 в любом месте?</li></ol>
+<details class="visual"><summary>Сверить журнал сервера · почему строк больше трёх</summary>
+<figure style="max-width:646px"><button type="button" class="zoom" aria-label="Увеличить снимок терминала с запросами к локальному серверу"><img width="646" height="210" alt="В терминале пять строк GET. Для ready.txt получен 200, для favicon.ico и missing.txt — 404. Оба запроса ready.txt?note=404 вернули 200." src="images/local-http.svg"></button><figcaption>Найдите все строки с <code>GET</code>. Прочитайте число сразу после закрывающей кавычки. Сколько запросов получили ответ 404, если учитывать и значок вкладки?</figcaption></figure>
+<fieldset class="question"><legend>Сколько ответов 404 видно на снимке?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="local-status">Один</label><p class="feedback" role="status">Из трёх адресов задания такой ответ получил только <code>/missing.txt</code>. Найдите ещё один путь, который Firefox запросил автоматически.</p>
+<label><input autocomplete="off" type="radio" name="local-status">Два</label><p class="feedback good" role="status">Верно. В 22:16:40 сервер не нашёл значок <code>/favicon.ico</code>, а в 22:19:10 — файл <code>/missing.txt</code>. В обоих случаях одна строка объясняет ошибку, а следующая фиксирует запрос и код ответа.</p>
+<label><input autocomplete="off" type="radio" name="local-status">Шесть</label><p class="feedback" role="status">Цифры 404 встречаются в шести строках. Две строки <code>code 404, message File not found</code> поясняют ошибки. Ещё в двух строках 404 входит в параметр <code>note</code>. Проверьте код после кавычки.</p></div></fieldset>
+<p>Для заметок возьмите первое обращение к каждому из трёх адресов задания. В 22:19:20 и 22:21:38 сервер дважды ответил <code>200</code> на <code>/ready.txt?note=404</code>. В вашем журнале время, число повторов и наличие запроса значка могут отличаться.</p>
+</details>
+<details class="rescue"><summary>Что искать при неожиданном результате</summary>
+<p>Если в терминале появились только адреса с <code>http://</code> без времени и <code>GET</code>, вы вставили их в окно сервера. Перейдите в Firefox и откройте адреса в его адресной строке. Сервер можно оставить запущенным.</p>
+<p>При <code>Address already in use</code> порт занят. Повторите блок с портом 8766 и замените порт во всех трёх адресах. Не останавливайте чужой процесс. Если браузер не подключается, сверьте окно Xubuntu, префикс <code>http://</code>, запущенный сервер и порт. Запрос <code>/favicon.ico</code> учитывайте отдельно. При повторном запросе браузер может обратиться к кэшу, поэтому для сравнения используйте первые обращения с разными адресами.</p>
+</details>
+<p class="checkpoint"><strong>Завершите опыт.</strong> Сохраните три пары «путь и код» в заметках. Вернитесь в терминал с сервером и нажмите <strong>Ctrl+C</strong>. Дождитесь приглашения Bash. Закройте вкладку с учебным файлом. В следующих шагах сервер не нужен.</p>
+<fieldset class="question"><legend>Что доказало ваше обращение к отсутствующему файлу?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="access">Любой 404 означает атаку</label><p class="feedback" role="status">Вы сами создали такой ответ, проверяя учебный пример. Намерение из одного статуса неизвестно.</p>
+<label><input autocomplete="off" type="radio" name="access">Обычное действие тоже может дать 404</label><p class="feedback good" role="status">Верно. Вы знаете причину именно этого запроса, потому что создали его сами.</p>
+<label><input autocomplete="off" type="radio" name="access">Все 404 следует игнорировать</label><p class="feedback" role="status">Одно известное объяснение не покрывает остальные случаи.</p></div></fieldset>
+</section>
+<section id="step3">
+<h2><span>03</span>Найдите архив Apache и прочитайте ошибки<small>30 мин</small></h2>
+<h3>Второй открытый журнал · самостоятельная загрузка</h3>
+<p>В работе №2 мы вместе получили архив SSH. Теперь найдите на <a href="https://github.com/logpai/loghub">странице Loghub</a> набор Apache. Сначала по описанию определите вид журнала. Найдите соответствующий файл в <a href="https://zenodo.org/records/8196385">выпуске v8 на Zenodo</a>. Выпишите имя, размер, MD5 и версию. При наличии сети скачайте только архив Apache.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
-python3 -m tools.analysis.loghub Apache
-a=datasets/public/loghub/Apache.tar.gz
+mkdir -p ~/Workspace/downloads/lab04
+</code></pre></div>
+<p>В Thunar скопируйте загрузку в папку <code>~/Workspace/downloads/lab04/</code>. Без сети откройте <code>datasets/public/loghub/README.md</code> и выберите указанный там файл в составе курса. Отметьте источник своей копии. В зависимости от маршрута выполните <strong>один</strong> из блоков.</p>
+<div class="cmd"><div class="cap"><span>Своя загрузка</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">a=~/Workspace/downloads/lab04/Apache.tar.gz
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Копия в Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">a=~/LinuxAnalysisCTI/datasets/public/loghub/Apache.tar.gz
+</code></pre></div>
+<p>До чтения сравните контрольные суммы с одноимёнными значениями из публикации и реестра. Повторите подсчёт записей из работы №2. Будет ли у Apache такое же расхождение?</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">ls -l "$a"
+md5sum "$a"
+sha256sum "$a"
+grep -F Apache.tar.gz datasets/checksums.sha256
+</code></pre></div>
+<details class="rescue"><summary>Помощь при проверке версии</summary>
+<p>В архиве v8 ожидайте 262 905 байт и MD5 <code>de9a42d12f9b60612631c67a5a9f8628</code>. SHA-256 в реестре относится к сжатому архиву. Если файлы отличаются, отложите загрузку, выберите локальную копию и повторите сверку. Проверьте, что переменная <code>a</code> не пустая. В новом окне её нужно назначить повторно.</p>
+</details>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -tzf "$a"
+tar -xOzf "$a" Apache.log | wc -l
+tar -xOzf "$a" Apache.log | awk 'END {print NR}'
+</code></pre></div>
+<h3>Прочитайте диагностику Apache</h3>
+<p>Сначала посчитайте сообщения во всём файле. Затем выведите четыре строки. Команда <code>nl</code> нумерует строки до отбора, поэтому номера совпадают с исходным журналом.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+python3 -m tools.analysis.loghub Apache "$a"
 tar -xOzf &quot;$a&quot; Apache.log | nl -ba -w2 -s '  ' | sed -n '5p;11p;48,49p'
 </code></pre></div>
 <div class="table-wrap"><table>
@@ -139,9 +231,30 @@ tar -xOzf &quot;$a&quot; Apache.log | nl -ba -w2 -s '  ' | sed -n '5p;11p;48,49p
 </table></div>
 <p>Чем отличается строка 5 от строки 11? Почему строка 48 увеличивает сразу два счётчика помимо общего числа строк?</p>
 <details class="visual"><summary>Сверить счётчики и строки 5, 11, 48 и 49</summary><figure style="max-width:899px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить счётчики и строки 5, 11, 48 и 49"><img alt="Вывод Apache с тремя счётчиками и четырьмя строками. В строках 48 и 49 уровень error и сообщение File does not exist." src="images/apache-errors.svg"></button><figcaption>Сравните уровень в квадратных скобках и текст сообщения. В строке 11 есть только один из двух признаков, а в 48 и 49 есть оба.</figcaption></figure></details>
-<p>Виден ли здесь код ответа, который получил клиент? Можно ли по числу сообщений об отсутствующих файлах вычислить долю ответов 404 среди всех обращений?</p>
+<p>Виден ли здесь код ответа, который получил клиент? Можно ли по числу сообщений об отсутствующих файлах вычислить долю ответов 404 среди всех обращений?</p><p>На снимке показана исходная копия v8. В вашем варианте последним аргументом модулю передаётся выбранный архив. <code>sed</code> оставляет строки 5, 11 и диапазон 48–49 включительно. У 48 и 49 совпадают несколько признаков. Сколько строк вы точно видите и можно ли из этого вывести число разных браузеров?</p>
+<details class="rescue"><summary>Проверьте пересечение двух счётчиков</summary>
+<p>Первый фильтр выбирает сообщения об отсутствующих файлах. Второй отбирает среди них записи без уровня error. <code>-v</code> обращает условие отбора и <code>-c</code> оставляет количество. Отдельно убедитесь, что исходный архив успешно прочитан.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf "$a" Apache.log | grep -F 'File does not exist:' | grep -Fvc '[error]'
+</code></pre></div>
+<p>Нулевой результат у последнего <code>grep</code> означает отсутствие подходящих строк при успешном чтении. Сверьте с примерами выше. Для другого файла проверку нужно повторить.</p>
+</details>
+<p class="checkpoint"><strong>Перед перерывом.</strong> Сохраните в заметках сведения об архиве, оба подсчёта строк и одну запись, попадающую сразу в две категории. В дальнейшем будем читать только AIT.</p>
 </section>
-<section id="step3"><h2><span>03</span>Сравните два ответа с одинаковым статусом</h2><p>Перейдите к журналу доступа AIT. Команда выводит исходные номера строк, время и статус HTTP. Адреса и параметры запросов для сравнения не нужны.</p>
+<section id="step4">
+<h2><span>04</span>Свяжите запрос с меткой по номеру строки<small>20 мин</small></h2>
+<p>AIT — учебная сеть, в которой исследователи воспроизвели разные сценарии и разметили связанные с ними записи. Рассматриваем один веб-сервер. Его журнал обращений лежит в части архива <code>gather</code>, сведения авторов — отдельно в <code>labels</code>. Отметка говорит об участии строки в размеченном сценарии.</p>
+<h3>Найдите файл и прочитайте два запроса</h3>
+<p>В новом терминале снова перейдите в каталог проекта. <code>unzip -Z1</code> показывает пути внутри архива по одному в строке. Отберите пути из <code>gather</code>, содержащие <code>access.log</code>. Последнее число в имени файла является частью имени при ротации журналов.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+z=datasets/public/ait-v2/samples/intranet-server.zip
+unzip -Z1 "$z" | grep -F 'gather/' | grep -F 'access.log'
+</code></pre></div>
+<p>Найдите такой же путь в команде ниже. <code>unzip -p</code> печатает содержимое выбранного файла. У <code>awk</code> запись <code>NR&gt;=8529</code> выбирает две последние строки этого набора. Программа выведет номер, адрес, время, метод, версию HTTP, код и размер. Сам путь запроса опустим. Счёт полей здесь проверен для этих двух строк.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">web=AIT-v2.0/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2
+unzip -p "$z" "$web" | awk 'NR&gt;=8529 {print NR,$1,$4,$5,$6,$8,$9,$10}'
+</code></pre></div>
+<p>Сверьте число после закрывающей кавычки. Почему 506902 в одной строке и 506741 в другой не могут быть кодами ответа? Придумайте две причины, по которым выдача могла измениться между обращениями. Для вывода о конкретной причине понадобятся дополнительные сведения.</p>
+<p>Перейдите к журналу доступа AIT. Команда выводит исходные номера строк, время и статус HTTP. Адреса и параметры запросов для сравнения не нужны.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity | grep -E '^(8529|8530) '
 </code></pre></div>
 <p>Какие из двух строк попадут в выборку, если отбирать исключительно 404? Отметка <code>+0000</code> означает UTC. Для московского времени прибавьте три часа, сохранив исходное время для сверки.</p>
@@ -149,15 +262,28 @@ tar -xOzf &quot;$a&quot; Apache.log | nl -ba -w2 -s '  ' | sed -n '5p;11p;48,49p
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity --labels | grep -E '^(8529|8530) '
 </code></pre></div>
 <p><code>marked=1</code> означает, что авторы присвоили строке хотя бы одну метку. При <code>marked=0</code> её номера в разметке нет. Что можно сказать, если статус совпал, а метка есть только у одной строки?</p>
-<details class="visual"><summary>Сравнить строки до и после добавления меток</summary><figure style="max-width:899px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить строки до и после добавления меток"><img alt="В строках 8529 и 8530 статус HTTP 200. После добавления разметки у первой строки marked=1, у второй marked=0." src="images/ait-pair.svg"></button><figcaption>Проверьте номера и время в обеих парах. После добавления параметра <code>--labels</code> в конце каждой строки появляется признак наличия метки.</figcaption></figure></details></section>
-<section id="step4"><h2><span>04</span>Сопоставьте весь журнал с разметкой</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 ait_http.py
+<details class="visual"><summary>Сравнить строки до и после добавления меток</summary><figure style="max-width:899px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить строки до и после добавления меток"><img alt="В строках 8529 и 8530 статус HTTP 200. После добавления разметки у первой строки marked=1, у второй marked=0." src="images/ait-pair.svg"></button><figcaption>Проверьте номера и время в обеих парах. После добавления параметра <code>--labels</code> в конце каждой строки появляется признак наличия метки.</figcaption></figure></details><h3>Перейдите от двух запросов ко всей выборке</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 ait_http.py
 </code></pre></div>
 <p>Программа читает журнал доступа и файл меток из одного архива. Код ответа стоит после запроса в кавычках. Следующее число обозначает размер ответа. Цифры <code>404</code> в другом поле не влияют на отбор.</p>
 <p>Номер <code>line</code> в разметке отсчитывается от единицы в исходном журнале. Если у одной строки несколько меток, программа учитывает её один раз. В группу <code>other</code> попадают все статусы, кроме 404 и 200.</p>
 <details class="visual"><summary>Сверить три группы ответов в терминале</summary><figure style="max-width:610px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить три группы ответов в терминале"><img alt="Вывод ait_http.py для 8530 строк. Для каждой группы 404, 200 и other показаны два числа." src="images/ait-counts.svg"></button><figcaption>Слева от чисел указана группа. Для каждой группы сначала идёт число строк с меткой, затем число строк без метки.</figcaption></figure></details>
-<p>Выпишите по два числа для каждой группы. Последнюю строку вывода оставьте для самопроверки.</p>
+<p>Выпишите по два числа для каждой группы. Последнюю строку вывода оставьте для самопроверки.</p><details class="rescue"><summary>Как исключить ошибку на одну строку</summary>
+<p>Внутри архива найдите путь разметки с тем же окончанием. Команда ниже меняет часть имени в переменной Bash с <code>gather</code> на <code>labels</code> и выводит только искомое значение поля line. Пустая выдача имеет смысл, только если файл прочитан без ошибок.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">marks=${web/gather/labels}
+echo "$marks"
+unzip -p "$z" "$marks" | grep -oE '"line": *(8529|8530),'
+</code></pre></div>
+<p>Сравните ответ с <code>marked</code>. В полном коде проверяющей программы JSON читается по полям. Короткий поиск в этом примере рассчитан на запись поля в учебном архиве.</p>
+</details>
+<fieldset class="question"><legend>К одной строке журнала привязаны две разные метки. Сколько запросов добавить к группе marked?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="ait-line">Один</label><p class="feedback good" role="status">Верно. Единица подсчёта — исходная строка доступа.</p>
+<label><input autocomplete="off" type="radio" name="ait-line">Два</label><p class="feedback" role="status">Так вы посчитаете метки. Вернитесь к исходному номеру строки.</p>
+<label><input autocomplete="off" type="radio" name="ait-line">Ноль</label><p class="feedback" role="status">Наличие хотя бы одной метки уже достаточно для включения.</p></div></fieldset>
 </section>
-<section id="step5"><h2><span>05</span>Заполните бланк в LibreOffice Calc</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab04/http.csv
+<section id="step5">
+<h2><span>05</span>Постройте таблицу сопряжённости<small>10 мин</small></h2>
+<p>Таблица сопряжённости показывает, как часто встречаются сочетания двух признаков. В этой задаче пересекаются группа HTTP-статуса и наличие метки. Сначала найдите ячейку для строки 8529, затем для 8530. Два одинаковых статуса могут оказаться в соседних столбцах.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab04/http.csv
 </code></pre></div>
 <p>В окне <strong>Text Import</strong> проверьте имя <code>http.csv</code>. Выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → Comma</strong>. Оставьте только запятую. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. В бланке есть пустые ячейки, их важно сохранить.</p>
 <p>Задайте тип <strong>Text</strong> столбцу A (<code>status</code>). Для B–D оставьте <strong>Standard</strong>. Внизу должны быть четыре столбца. Нажмите <strong>OK</strong>.</p>
@@ -188,9 +314,12 @@ tar -xOzf &quot;$a&quot; Apache.log | nl -ba -w2 -s '  ' | sed -n '5p;11p;48,49p
 </tr>
 </tbody>
 </table></div>
-<p>Сначала перенесите шесть значений из терминала в <strong>B2:C4</strong>. Вводите числа без пробелов. Если вставляете две колонки из буфера, начните с <strong>B2</strong>. Выберите <strong>Ctrl+Shift+V → Use text import dialog</strong> и оставьте только <strong>Tab</strong> для полей, разделённых табуляцией. Проверьте, что заголовки и столбец A остались на месте.</p>
+<p>Сначала перенесите шесть значений из терминала в <strong>B2:C4</strong>. Вводите числа без пробелов. Если вставляете две колонки из буфера, начните с <strong>B2</strong>. Выберите <strong>Ctrl+Shift+V → Use text import dialog</strong> и оставьте только <strong>Tab</strong> для полей, разделённых табуляцией. Проверьте, что заголовки и столбец A остались на месте.</p><p class="checkpoint"><strong>Проверка направления.</strong> Соотнесите столбец B с выражением «с меткой», C — с «без метки». В какой строке окажется ответ 301? Объясните, почему нельзя автоматически прибавить его к 200.</p>
 </section>
-<section id="step6"><h2><span>06</span>Проверьте суммы по строкам и столбцам</h2><ol>
+<section id="step6">
+<h2><span>06</span>Проверьте строки и столбцы независимо<small>15 мин</small></h2>
+<p>Для каждой группы все запросы делятся на две части. Поэтому итог можно получить двумя путями. Сначала сложите столбцы, затем строки. Независимая сверка с общим числом из терминала поможет заметить пропущенную ячейку.</p>
+<ol>
 <li>В <strong>D2</strong> введите <code>=B2+C2</code>, в <strong>D3</strong> — <code>=B3+C3</code>, в <strong>D4</strong> — <code>=B4+C4</code>. В каждой из трёх строк должен появиться итог.</li>
 <li>В <strong>B5</strong> введите <code>=B2+B3+B4</code>. В <strong>C5</strong> введите <code>=C2+C3+C4</code>.</li>
 <li>В <strong>D5</strong> введите <code>=B5+C5</code>. Теперь выделите <strong>D2:D4</strong> и посмотрите на сумму в строке состояния Calc. Она должна совпасть с D5 и числом строк журнала из шага 4.</li>
@@ -203,26 +332,60 @@ cat ~/Workspace/reports/lab04/http.csv
 python3 -m tools.analysis.check_http
 </code></pre></div>
 <p>При совпадении всех чисел появится <strong>OK</strong>. Если найдётся расхождение, программа укажет первую ячейку с ошибкой. Например, при сообщении <code>D3 (total)</code> проверьте сумму B3 и C3 в строке для кода 200.</p>
-<p>Программа читает сохранённый CSV. Если в Calc всё верно, а в терминале видны старые числа, сохраните изменения и повторите проверку. После повторного открытия CSV в ячейках останутся значения. Для пересчёта формулы придётся ввести заново.</p>
+<p>Программа читает сохранённый CSV. Если в Calc всё верно, а в терминале видны старые числа, сохраните изменения и повторите проверку. После повторного открытия CSV в ячейках останутся значения. Для пересчёта формулы придётся ввести заново.</p><fieldset class="question"><legend>В D5 верное число 8530, но D3 пустая. Какая проверка это покажет?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="sum">Ещё раз сложить B5 и C5</label><p class="feedback" role="status">Этот расчёт снова обойдёт D3.</p>
+<label><input autocomplete="off" type="radio" name="sum">Сравнить сумму D2:D4 с D5</label><p class="feedback good" role="status">Верно. Первая сумма потеряет вклад группы 200.</p>
+<label><input autocomplete="off" type="radio" name="sum">Проверить только формат D5</label><p class="feedback" role="status">Формат изменяет отображение. Он не укажет на пустую ячейку выше.</p></div></fieldset>
+<details class="rescue"><summary>Проверьте ошибку на бумаге</summary>
+<p>Мысленно поменяйте местами B3 и C3. Итог по этой строке и общий итог сохранятся. Какие два частных итога изменятся? Поэтому сверяйте выбранную строку с выводом <code>ait_http.py</code>, даже если итоговая сумма правильная.</p>
+</details>
 </section>
-<section id="step7"><h2><span>07</span>Оцените отбор только по коду 404</h2><p>Представьте, что на проверку попали все строки с ответом 404. Используйте заполненную таблицу, чтобы ответить на три вопроса.</p>
+<section id="step7">
+<h2><span>07</span>Измените отбор и оцените последствия<small>20 мин</small></h2>
+<p>Представьте, что на проверку попали все строки с ответом 404. Используйте заполненную таблицу, чтобы ответить на три вопроса.</p>
 <ul>
 <li><strong>Что пропустили?</strong> Сложите B3 и B4. Найдите тот же результат вычитанием B2 из B5. Какая из строк 8529 и 8530 служит примером такого пропуска?</li>
 <li><strong>Что попало в отбор без метки?</strong> Посмотрите на C2. Почему эти строки нельзя автоматически считать безопасными?</li>
 <li><strong>Что именно посчитали?</strong> Сколько запросов мог породить один сценарий? Какие сведения об источнике, времени и действиях потребуются, чтобы связать строки между собой?</li>
 </ul>
-<p>Сверьте первые два числа с последней строкой вывода <code>python3 ait_http.py</code>.</p>
+<p>Сверьте первые два числа с последней строкой вывода <code>python3 ait_http.py</code>.</p><h3>Тренажёр · как изменится очередь</h3>
+<p>Используем тот же архив. В этом опыте зелёной полосой и словом «Да» отмечаются группы, которые вы отправляете на проверку. Сначала посчитайте на бумаге результат для всех обращений, кроме 404. Сверьте результат в тренажёре. Попробуйте затем оставить только 200.</p>
+<div class="exercise" data-exercise="http"><p class="task">Какие запросы получит дежурный?</p>
+<div class="controls"><label>Критерий включения<select autocomplete="off"><option value="404">Только 404</option><option value="rest">Всё, кроме 404</option><option value="200">Только 200</option><option value="other">Другие коды</option><option value="all">Все обращения</option></select></label><button type="button" class="clear" data-reset-exercise>Сбросить</button></div>
+<div class="table-wrap"><table><thead><tr><th>Статус</th><th>С меткой</th><th>Без метки</th><th>Отбор</th></tr></thead>
+<tbody><tr data-row="404" data-code="404" data-marked="7619" data-other="22"><td>404</td><td>7619</td><td>22</td><td>·</td></tr>
+<tr data-row="200" data-code="200" data-marked="58" data-other="799"><td>200</td><td>58</td><td>799</td><td>·</td></tr>
+<tr data-row="other" data-code="other" data-marked="18" data-other="14"><td>other</td><td>18</td><td>14</td><td>·</td></tr></tbody></table></div>
+<output aria-live="polite">Сначала сделайте прогноз. Измените условие или нажмите «Сбросить» для проверки исходного варианта.</output></div>
+<h3>Самостоятельно · измените одно условие</h3>
+<p>Допустим, команда может посмотреть 7 700 запросов. Первый вариант — отправлять ей все 404. Второй — добавить все 200. Сравните число проверок, новых строк с меткой, новых строк без метки и оставшихся пропусков. Какой вариант помещается в лимит?</p>
+<details class="rescue"><summary>Подсказка к расчёту</summary>
+<p>Дополнительная нагрузка равна <code>D3</code>. Новые строки с меткой уже стоят в <code>B3</code>, без метки — в <code>C3</code>. Единственная оставшаяся вне очереди группа — <code>other</code>. Если хочется проверить себя через тренажёр, вычтите её из всех обращений.</p>
+</details>
+<p>Вспомните точность и полноту из работы №3. Для группы 404 разделите B2 на D2 и отдельно B2 на B5. Запишите, что означает знаменатель каждой дроби. Здесь мы сравниваем попадания строк в разметку. Вывод о числе отдельных инцидентов потребовал бы группировки по сценарию.</p>
+<p class="checkpoint"><strong>Проверка переноса.</strong> Представьте, что на другом сайте перестали работать ссылки на старые картинки и появились тысячи дополнительных обычных ответов 404. Как изменится нагрузка того же правила? Чего ещё не хватает для прогноза доли полезных проверок?</p>
 </section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab04/conclusion.txt
+<section id="step8">
+<h2><span>08</span>Составьте рекомендацию дежурному<small>10 мин</small></h2>
+<p>Вернитесь к своему опыту. Запишите три пары «путь и код» и объясните, как избежать ошибки поиска по цифрам. Отдельно укажите выбранный архив, контрольную сумму и единицу счёта. Завершите рекомендацией при лимите 7 700 и предложите, какие поля использовать для следующей проверки.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab04/conclusion.txt
 </code></pre></div>
 <p>Объясните, чем отличается назначение двух журналов и почему их нельзя соединить в хронологию одного инцидента. Приведите оба результата из шага 7. Сравните строки 8529 и 8530, назовите ограничение разметки и решите, достаточно ли одного статуса 404 для отбора.</p>
 <p>Сохраните текст сочетанием <strong>Ctrl+S</strong> и закройте редактор. Проверьте таблицу и прочитайте свой вывод.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 python3 -m tools.analysis.check_http
 cat ~/Workspace/reports/lab04/conclusion.txt
-</code></pre></div>
+</code></pre></div><p class="checkpoint"><strong>Готово, если</strong> вы можете найти исходную строку для каждого из двух запросов, объяснить обе доли и показать хотя бы один недостаток своего правила. В следующей работе выясним, почему одно действие пользователя отражается сразу в нескольких записях.</p>
 </section>
-<details id="answer"><summary>Разбор работы<small>Откройте после проверки таблицы и сохранения своего вывода</small></summary><div class="answercontent"><h3>Почему счётчики Apache пересекаются</h3>
+<details id="answer"><summary>Разбор работы<small>Откройте после проверки таблицы и сохранения своего вывода</small></summary><div class="answercontent">
+<h3>Три запроса и два разных кода ответа</h3>
+<p>Временная папка содержала только созданный вами файл. Запрос к <code>/ready.txt</code> вернул 200. При обращении к <code>/missing.txt</code> сервер не нашёл ресурса и вернул 404. В пути <code>/ready.txt?note=404</code> число 404 оказалось в параметре запроса. Для чтения статического файла сервер использовал прежний путь. В итоге статус остался 200.</p>
+<p>Считать строки, в которых встречается текст 404, рискованно. В нашем опыте такое совпадение возможно в адресе запроса, сообщении об ошибке и строке ответа. Выделите сначала нужную строку обращения и в ней поле статуса. Один браузер иногда запрашивает также значок сайта. Это отдельное обращение.</p>
+<h3>Что изменил другой фильтр</h3>
+<p>К 7 641 обращению с ответом 404 при добавлении группы 200 прибавятся 857. Среди добавленных 58 с меткой и 799 без неё. Итого 8 498 запросов, 7 677 с меткой, 821 без неё. За пределами отбора остаются 18 размеченных запросов других статусов. При ограничении в 7 700 запросов из этих двух правил помещается первое. Выбор зависит от того, как дежурный оценит цену пропусков.</p>
+<p>Для 404 доля строк с меткой среди отобранных равна 7 619 / 7 641, около 99,71 %. Доля найденных среди всех размеченных равна 7 619 / 7 695, около 99,01 %. В этом наборе много запросов с метками. При другом составе трафика доли могут отличаться. Единица анализа здесь — запрос.</p>
+<p>В Apache.log выпуск v8 содержит 56 482 записи и 56 481 перевод строки. Все 20 861 сообщения об отсутствующих файлах в этой копии имеют уровень error. В строках 48 и 49 видны два одинаковых сообщения. Вычислить по ним количество посетителей нельзя. Для проверки понадобятся журнал доступа этого сервера и признаки отдельных запросов.</p>
+<p>Код 301 попадёт в строку other. При перестановке B3 и C3 изменятся B5 и C5. На сайте с устаревшими ссылками нагрузка вырастет. Для прогноза доли полезных проверок нужны данные о составе нового трафика и принципе разметки.</p>
+<h3>Почему счётчики Apache пересекаются</h3>
 <p>В Loghub Apache 56 482 строки. Уровень <code>[error]</code> указан в 38 081 строке, а фраза <code>File does not exist:</code> встречается в 20 861 строке. В строке 5 уровень <code>[notice]</code>. В строке 11 есть <code>[error]</code> без упоминания отсутствующего файла. Строки 48 и 49 учитываются и в <code>errors</code>, и в <code>missing</code>. Журнал диагностики не содержит полного перечня запросов и ответов.</p>
 <h3>Что показала сверка с AIT</h3>
 <div class="table-wrap http-total"><table>
@@ -294,6 +457,9 @@ cat ~/Workspace/reports/lab04/conclusion.txt
 <p>Один сценарий может породить множество похожих обращений. Для оценки числа инцидентов нужно связать запросы по времени, источнику и другим событиям на узле. В следующей работе вы сопоставите события входа и системного аудита.</p>
 </div></details>
 <footer><h3>Материалы курса</h3><p>Локальные описания архивов лежат в <code>~/LinuxAnalysisCTI/datasets/public/loghub/README.md</code> и <code>~/LinuxAnalysisCTI/datasets/public/ait-v2/README.md</code>. Условия использования выборки AIT и сведения об авторах приведены в <code>ait-v2/LICENSE.md</code>.</p>
+<h3>Хочу разобраться глубже</h3>
+<p><a href="https://developer.mozilla.org/ru/docs/Web/HTTP/Guides/Overview">MDN · как устроены запросы и ответы</a> · <a href="https://developer.mozilla.org/ru/docs/Web/HTTP/Reference/Status/200">Код 200</a> · <a href="https://developer.mozilla.org/ru/docs/Web/HTTP/Reference/Status/404">Код 404</a></p>
+<p><a href="https://httpd.apache.org/docs/2.4/logs.html">Apache · журналы доступа и ошибок</a> · <a href="https://docs.python.org/3/library/http.server.html">Справка по учебному серверу Python</a>. В справке найдите назначение параметров <code>--bind</code> и <code>--directory</code>.</p>
 </footer>
 </main></div>
 <dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

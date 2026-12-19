@@ -13,6 +13,8 @@
   const valid = n => Number.isInteger(n) && n > 0 && n <= cards.length;
   const storageKey = 'linuxanalysiscti.virtualbox.v1';
   const done = new Set();
+  const bonusKey = 'linuxanalysiscti.virtualbox.research.progress.v1';
+  let bonus = {done: false, step: 0};
   let last = null;
   let lab = 0;
   let steps = [];
@@ -23,6 +25,11 @@
   }
   function readProgress() {
     let saved;
+    try {
+      const state = JSON.parse(localStorage.getItem(bonusKey));
+      bonus = {done: state?.done === true,
+        step: Number.isInteger(state?.step) && state.step >= 1 && state.step <= 10 ? state.step : 0};
+    } catch { storageWarning(); }
     try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; }
     catch { storageWarning(); return; }
     done.clear();
@@ -34,17 +41,25 @@
   }
   readProgress();
   addEventListener('storage', event => {
-    if (event.key !== storageKey && event.key !== null) return;
+    if (![storageKey, bonusKey, null].includes(event.key)) return;
     readProgress();
     if (lab) updateButton();
     else updateHome();
   });
   function save() {
+    if (lab === 7) {
+      try { localStorage.setItem(bonusKey, JSON.stringify(bonus)); }
+      catch { storageWarning(); }
+      return;
+    }
     try {
       localStorage.setItem(storageKey, JSON.stringify({done: Array.from(done), last}));
     } catch { storageWarning(); }
   }
   function updateHome() {
+    $('#bonus-state').textContent = bonus.done ? '★ Исследование выполнено' :
+      bonus.step ? 'Продолжить · шаг ' + bonus.step + ' из 10' : 'Начать исследование';
+    $('#bonus').href = '#lab07' + (bonus.step && !bonus.done ? '/step' + bonus.step : '');
     const resume = last && !done.has(last.lab);
     const first = cards.findIndex((_, i) => !done.has(i + 1)) + 1;
     const target = resume ? last.lab : first || 1;
@@ -67,13 +82,14 @@
     });
   }
   function updateButton() {
-    const finished = done.has(lab);
+    const finished = lab === 7 ? bonus.done : done.has(lab);
     complete.setAttribute('aria-pressed', String(finished));
     $('span', complete).textContent = finished ? 'Выполнена' : 'Отметить выполненной';
     complete.title = finished ? 'Снять отметку о выполнении' : 'Отметить работу выполненной';
   }
   complete.onclick = () => {
-    if (done.has(lab)) done.delete(lab);
+    if (lab === 7) bonus.done = !bonus.done;
+    else if (done.has(lab)) done.delete(lab);
     else done.add(lab);
     updateButton();
     save();
@@ -115,6 +131,8 @@
   }
 
   function wireLesson() {
+    if (lab === 7) mountResearch(reading);
+    if (lab === 6) mountInvestigation(reading);
     steps = all('section[id^=step]', reading);
     links = all('nav a', reading);
     all('a[href^="#"]', reading).forEach(a => {
@@ -131,48 +149,28 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
     });
+    mountViewer(reading);
+    if (lab === 7) return;
     all('.copy', reading).forEach(b => { b.onclick = () => copyCommand(b); });
     $('.print', reading).onclick = () => window.print();
-    const viewer = $('#viewer', reading);
-    const canvas = $('.canvas', viewer);
-    const magnify = $('.magnify', viewer);
-    magnify.onclick = () => {
-      const enlarged = viewer.classList.toggle('enlarged');
-      magnify.textContent = enlarged ? 'Вписать в окно' : 'Увеличить';
-      canvas.scrollTo(0, 0);
-    };
-    all('.zoom', reading).forEach(button => {
-      button.onclick = () => {
-        const source = $('img', button);
-        const image = $('img', viewer);
-        image.src = source.src;
-        image.alt = source.alt;
-        const size = () => image.style.setProperty('--expanded', Math.round(image.naturalWidth * 1.5) + 'px');
-        image.onload = size;
-        if (image.complete) size();
-        viewer.classList.remove('enlarged');
-        magnify.textContent = 'Увеличить';
-        viewer.showModal();
-        canvas.scrollTo(0, 0);
-      };
-    });
-    $('.close', viewer).onclick = () => viewer.close();
-    viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
   }
 
   function track() {
-    if (!lab) return;
+    // При уходе с урока прокрутка к новому якорю может опередить hashchange.
+    if (!lab || !location.hash.startsWith('#lab' + number(lab))) return;
     let step = 0;
     steps.forEach((section, i) => {
       if (section.getBoundingClientRect().top <= 148) step = i + 1;
     });
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) step = steps.length;
-    if (last && last.lab === lab && last.step === step && $('nav [aria-current]', reading)) return;
+    const position = lab === 7 ? bonus.step : last?.lab === lab ? last.step : -1;
+    if (position === step && $('nav [aria-current]', reading)) return;
     links.forEach((link, i) => {
       if (i === Math.max(0, step - 1)) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    last = {lab, step};
+    if (lab === 7) bonus.step = step;
+    else last = {lab, step};
     save();
   }
   function goTo(anchor) {
@@ -191,9 +189,11 @@
     }
   }
   function route() {
-    const match = /^#lab0([1-6])(?:\/(step[1-8]|answer|top))?$/.exec(location.hash);
+    const match = /^#lab0([1-7])(?:\/(step(?:[1-9]|10)|answer|top))?$/.exec(location.hash);
     const n = match ? Number(match[1]) : 0;
+    if (n < 7 && ['step9', 'step10'].includes(match?.[2])) match[2] = 'top';
     if (help.open) help.close();
+    $('#iv-drawer[open]', reading)?.close();
     $('#viewer[open]', reading)?.close();
     home.hidden = Boolean(n);
     workspace.hidden = !n;
@@ -209,7 +209,8 @@
     }
     if (lab !== n) {
       lab = n;
-      const title = number(n) + ' / ' + number(cards.length) + ' · ' + $('h3', cards[n - 1]).textContent;
+      const title = n === 7 ? '07 ★ · Исследовательский практикум' :
+        number(n) + ' / ' + number(cards.length) + ' · ' + $('h3', cards[n - 1]).textContent;
       document.title = title + ' · LinuxAnalysisCTI';
       $('.current-title').textContent = title;
       neighbor('.prev', n - 1, 'Предыдущая работа');

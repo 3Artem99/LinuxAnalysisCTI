@@ -68,67 +68,281 @@ footer{overflow-wrap:anywhere}
   section h2{align-items:flex-start} h1{font-size:32px} .eyebrow{display:block}
   .visual{padding:10px} nav a{padding-left:4px;padding-right:2px}}
 @media print{.cmd pre,.cmd pre code{font-size:8.5pt}#step5 td:first-child{width:auto}.visual{padding:8px}#answer .evidence td{white-space:normal}}
+
+/* PRACTICE */
+/* INVESTIGATION */
 </style>
-<div class="page">
+<div class="page case06">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
 
 
-<nav aria-label="Содержание"><div class="group">События узла</div><a href="#step1"><span>01</span>Архив и бланк</a><a href="#step2"><span>02</span>Три журнала</a><a href="#step3"><span>03</span>Общие поля</a><div class="group">Хронология</div><a href="#step4"><span>04</span>Два интервала</a><a href="#step5"><span>05</span>Таблица Calc</a><a href="#step6"><span>06</span>Проверка CSV</a><div class="group">Проверка версии</div><a href="#step7"><span>07</span>Метки AIT</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+<nav aria-label="Содержание">
+<div class="group">Постановка задачи</div>
+<a href="#step1"><span>01</span>Версии</a>
+<a href="#step2"><span>02</span>Три журнала</a>
+<a href="#step3"><span>03</span>Веб-запросы</a>
+<div class="group">Действия на узле</div>
+<a href="#step4"><span>04</span>Смена пользователя</a>
+<a href="#step5"><span>05</span>Процессы и sudo</a>
+<div class="group">Проверка версии</div>
+<a href="#step6"><span>06</span>Хронология</a>
+<a href="#step7"><span>07</span>Разметка AIT</a>
+<a href="#step8"><span>08</span>Передача смены</a>
+</nav><button class="iv-book" type="button" data-iv-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="2" width="13" height="16" rx="2"/><path d="M2 6h4M2 10h4M2 14h4M9 7h5M9 10h4"/></svg>Мои заметки <small data-iv-progress>0 из 8</small></button><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
-<main id="top">
-<header><div class="eyebrow">Лабораторная работа 06 <b>·</b> Xubuntu в VirtualBox</div>
+<main id="top"><button type="button" class="iv-btn iv-mobile" data-iv-open aria-haspopup="dialog">Мои заметки <span data-iv-progress>0 из 8</span></button>
+<header><div class="eyebrow">Лабораторная работа 06 <b>·</b> Финал мини-курса · Xubuntu</div>
 
-<h1>Связан ли веб‑запрос со сменой пользователя?</h1>
-<p><strong>Дежурный предполагает, что последний запрос к Apache привёл к открытию сеанса <code>jhall</code>.</strong> Проверьте эту версию по трём журналам узла <code>intranet_server</code>. В конце работы решите, какое событие стоит проверить первым и каких данных для этого не хватает.</p>
-<p>В четвёртой работе вы сравнивали HTTP-ответы с метками AIT. В пятой восстановили смену пользователя по системным журналам. Теперь совместите эти наблюдения на одной шкале времени.</p>
-<p>Сохраните хронологию <code>timeline.csv</code> и краткий вывод для дежурного аналитика <code>conclusion.txt</code> в папке <code>~/Workspace/reports/lab06/</code>.</p>
-
+<h1>Связан ли веб-запрос со сменой пользователя?</h1>
+<p>Сегодня вы принимаете смену. Выясните, какие части сообщения дежурного подтверждают журналы. Решите, какие данные запросить, пока они ещё доступны.</p>
+<div class="schedule"><span><b>Часть 1</b> · Обращение и журналы · 80 мин</span><span><b>Часть 2</b> · Пользователи и процессы · 75 мин</span><span><b>Часть 3</b> · Хронология и вывод · 105 мин</span></div>
+<div class="iv-alert">
+<div class="iv-ticket"><span>INC-2022-0124</span><span>24 января 2022</span><span class="iv-flag">Высокий приоритет</span></div>
+<p><strong>Сообщение дежурного</strong></p><p>В журнале intranet-server я вижу переход от служебной учётной записи веб-сервера к учётной записи сотрудника jhall. Вскоре журнал зарегистрировал использование sudo. Я подозреваю, что всё началось с последнего запроса к Apache. Проверьте мою версию и скажите, с чего начать следующей смене.</p>
+<div class="iv-sub">Учебное обращение · журналы AIT v2.0 · три источника · семь событий</div></div><p><strong>Как работать.</strong> Задания займут около 4 ч 20 мин. Сделайте перерывы после шагов 3 и 5. В каждом шаге есть четыре уровня помощи. Начните с вопроса, при необходимости откройте теорию, команды или разбор. Подсказки доступны до конца и не влияют на результат.</p>
+<div class="iv-tools iv-start"><button type="button" class="iv-btn" data-iv-open>Мои заметки</button><span data-iv-status class="iv-status"></span></div><p><strong>Что передать.</strong> Сохраните <code>timeline.csv</code> и <code>conclusion.txt</code> в <code>~/Workspace/reports/lab06/</code>. В браузере можно собрать оба файла из своих ответов. Для работы без браузерных форм предусмотрены Calc и Mousepad. Данные и разборы доступны без сети.</p>
 </header>
-<section id="step1"><h2><span>01</span>Проверьте архив и подготовьте бланк</h2><p>В учебной Xubuntu войдите под именем <code>student</code>. Откройте терминал через <strong>Ctrl+Alt+T</strong> и разверните окно. Команды вставляйте через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>. Все данные уже лежат в учебном архиве.</p>
+
+<section id="step1">
+<h2><span>01</span>Что именно предстоит доказать<small>20 мин</small></h2>
+<p>Прочитайте обращение ещё раз. Какую часть можно проверить по сообщениям программ, а для какой нужны сведения о людях и их полномочиях? Даже высокий приоритет описывает срочность проверки. Он не подтверждает, что сервер взломан.</p>
+<h3>Оставьте место для другого объяснения</h3>
+<p>Гипотеза — проверяемое объяснение. Спросите себя, какое наблюдение вы ожидали бы увидеть, если версия верна. Затем придумайте результат, который заставит вас изменить мнение. Если оба результата подходят вашей версии одинаково хорошо, уточните вопрос.</p>
+<div class="table-wrap"><table><thead><tr><th>Версия</th><th>Какой след искать</th><th>Что поставит версию под сомнение</th></tr></thead>
+<tbody><tr><td>H1 · Через сайт</td><td>Связь конкретного запроса с процессом, от которого запущен переход.</td><td>Цепочка запуска ведёт к другому сеансу.</td></tr>
+<tr><td>H2 · Работы по заявке</td><td>Идентификатор заявки, время, узел, исполнитель и согласованное действие.</td><td>Исполнитель подтверждает другую задачу или другой узел.</td></tr>
+<tr><td>H3 · Старый сеанс</td><td>Сеанс уже существовал до выбранного запроса. Из него запущен переход.</td><td>Родительский процесс связан с новым сеансом.</td></tr>
+<tr><td>H4 · Совпадение</td><td>Раздельные цепочки действий веб-приложения и пользователя.</td><td>Идентификатор запроса удалось проследить до запуска перехода.</td></tr></tbody></table></div>
+<p>Эти версии могут сочетаться. Например, согласованная работа могла идти в ранее открытом сеансе. Выберите оценку для каждой по одному обращению. Где пока нет сведений, подойдёт «Остаётся открытой». В блокноте обоснуйте одну оценку и добавьте собственную версию, если она есть.</p>
+<div class="iv-grid" data-iv-versions="before"></div>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Выпишите из обращения отдельно два действия и предполагаемую причину. Подчеркните слова дежурного, которые выражают предположение.</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>На шагах 1–6 используем записи программ. Факт отвечает на вопрос «Что записала программа?». Связь отвечает на вопрос «Какие записи относятся к одному действию?». Причина требует объяснить, как одно действие привело к другому. Для установления личности нужны дополнительные сведения.</p>
+<p>Пример вне расследования. В 10:00 открыли документ, в 10:01 запустилась печать. Для связи найдите задание печати с названием документа, именем пользователя и временем. Затем установите, кто работал в этом сеансе.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<ol><li>Нажмите <strong>Мои заметки</strong>. Найдите поле «Первое предположение». Напишите два предложения по образцу «Если верна H…, я ожидаю увидеть … . Я пересмотрю её, если …».</li>
+<li>Закройте панель. Тот же текст появится под заданием. Галочка отмечает ваш шаг в блокноте. Кнопка в верхней полосе портала относится ко всей работе.</li>
+<li>Скачайте копию JSON перед перерывом. Для чтения в Mousepad выберите TXT. Не вносите личные данные и пароли. Используйте один экземпляр методички.</li></ol>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<p>Обращение содержит утверждение о переходе и предположение о его причине. Сначала найдите подтверждение перехода в другом журнале. Даже если переход подтвердится, отдельно придётся выяснить обстоятельства веб-запроса и разрешение на действие.</p>
+</details>
+</div>
+<fieldset class="question"><legend>Какой результат заставит пересмотреть версию о последнем запросе?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="six-status">Тот же HTTP-статус у двух запросов</label><p class="feedback" role="status">Статус не определяет, какая программа открыла сеанс.</p>
+<label><input autocomplete="off" type="radio" name="six-status">Установленный источник запуска su в другом сеансе</label><p class="feedback good" role="status">Верно. Теперь у вас есть конкурирующая цепочка событий, которую можно проверить.</p>
+<label><input autocomplete="off" type="radio" name="six-status">Высокий приоритет обращения</label><p class="feedback" role="status">Приоритет задаёт порядок обработки обращений.</p></div></fieldset>
+<p class="checkpoint">Оставьте разметку и общий разбор закрытыми до шага 7. Если вы помните метки из предыдущих занятий, укажите это в заметках. На первом проходе обоснуйте вывод только полями журналов.</p>
+<div class="iv-noteline"><div data-iv-note="early"></div><div data-iv-finish="1"></div></div>
+</section>
+<section id="step2">
+<h2><span>02</span>Проверьте границы наблюдения<small>25 мин</small></h2>
+<p>Работайте в учебной Xubuntu под именем <code>student</code>, без <code>sudo</code>. Наши исходные записи лежат внутри архива. Подготовьте папку для результатов и узнайте, какой период доступен в каждом файле. Время вашего компьютера сегодня не относится к делу.</p>
+<h3>Подготовьте копию бланка</h3>
+<p>Откройте <strong>Ctrl+Alt+T</strong>, разверните терминал. Вставляйте цельные блоки через <strong>Ctrl+Shift+V</strong>, запускайте клавишей <strong>Enter</strong>. Оставьте это окно открытым до конца. Если команда завершилась ошибкой, сначала прочитайте первую строку ошибки.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 mkdir -p ~/Workspace/reports/lab06
 if [ ! -e ~/Workspace/reports/lab06/timeline.csv ]; then
     cp labs/06-investigation/data/timeline.csv ~/Workspace/reports/lab06/
 fi
 (cd datasets &amp;&amp; grep -F intranet-server.zip checksums.sha256 | sha256sum -c -)
+</code></pre></div><p><code>cd</code> выбирает каталог проекта. <code>mkdir -p</code> создаёт недостающие папки. Условие <code>[ ! -e … ]</code> разрешает копирование бланка только при отсутствии файла. В круглых скобках смена каталога временная. <code>grep -F</code> ищет имя архива как текст. <code>sha256sum -c -</code> получает из канала строку с ожидаемой суммой, вычисляет сумму архива и сравнивает значения.</p>
+<details class="rescue"><summary>Проверка не вывела OK</summary>
+<p>Проверьте текущий путь и наличие файла. Если <code>pwd</code> показывает другую папку, начните с <code>cd ~/LinuxAnalysisCTI</code>. Если каталог верный, но проверка даёт <code>FAILED</code>, не используйте эту копию для выводов. Восстановите согласованный архив из учебного комплекта и повторите проверку.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">pwd
+ls -l datasets/public/ait-v2/samples/intranet-server.zip
 </code></pre></div>
-<p>Убедитесь, что напротив <code>intranet-server.zip</code> стоит <strong>OK</strong>. Повторный запуск оставит уже заполненный бланк на месте. Если проверка архива не прошла, сверьте название и путь к учебной копии.</p>
-<p>До шага 7 используйте только записи из <code>gather</code>. Даже если вы помните метки из предыдущих работ, сначала запишите, что удаётся установить без них.</p>
-</section>
-<section id="step2"><h2><span>02</span>Найдите события в трёх журналах</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</details>
+<h3>Отделите выборку от целого файла</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 python3 -m tools.analysis.ait_activity
-</code></pre></div>
-<p>Программа показывает три фрагмента по отдельности. Число слева обозначает номер строки внутри конкретного файла. Сравнивать события из разных файлов по этим номерам нельзя.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Журнал</th>
-<th>Что найти</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Apache, <code>…-access.log.2</code></td>
-<td>Два последних запроса, их время, смещение и код ответа</td>
-</tr>
-<tr>
-<td><code>auth.log</code></td>
-<td>Первое сообщение <code>su</code>, регистрацию сеанса и первое сообщение <code>sudo</code></td>
-</tr>
-<tr>
-<td><code>audit/audit.log</code></td>
-<td>Открытие сеанса <code>USER_START</code>, затем <code>USER_CMD</code> и номера обоих процессов</td>
-</tr>
-</tbody>
-</table></div>
-<details class="visual"><summary>Сверить три фрагмента без разметки</summary><figure style="max-width:643px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить три фрагмента без разметки"><img width="643" height="493" alt="Сначала показаны строки Apache 8528–8530, затем строки auth.log 145–152 и Audit 1860–1868." src="images/ait-logs.svg"></button><figcaption>У события <code>USER_START</code> найдите поля <code>id</code> и <code>pid</code>. Первое отличает событие Audit от соседних событий, второе указывает на процесс. В выводе для <code>sudo</code> запись <code>pid=-</code> означает, что в этом сообщении <code>auth.log</code> программа не нашла PID.</figcaption></figure></details></section>
-<section id="step3"><h2><span>03</span>Сопоставьте адрес, пользователя и терминал</h2><p>Задайте путь к архиву, каталог журналов и имя файла Apache. Оставьте этот терминал открытым. Если откроете новое окно, перейдите в <code>~/LinuxAnalysisCTI</code> и снова задайте эти три переменные.</p>
+</code></pre></div><p><code>python3 -m</code> запускает модуль проекта. Здесь он выводит небольшой фрагмент каждого журнала. Найдите три пути в выводе. Назовите первое и последнее события каждого фрагмента. Запишите прогноз, в каком файле события продолжатся после последнего HTTP-ответа.</p>
+<div class="table-wrap"><table><thead><tr><th>Источник</th><th>Вопрос для него</th><th>Чего в нём может не быть</th></tr></thead>
+<tbody><tr><td>Apache · access.log.2</td><td>Какой запрос принял веб-сервер и что ответил?</td><td>Кто сидел за устройством и какой процесс затем запустился.</td></tr>
+<tr><td>auth.log</td><td>От чьего имени программа открыла сеанс?</td><td>Год, часовой пояс, иногда PID.</td></tr>
+<tr><td>audit/audit.log</td><td>Какой процесс зарегистрировал действие и с каким результатом?</td><td>Контекст конкретного HTTP-запроса и согласование действия.</td></tr></tbody></table></div>
+<p><code>intranet_server</code> в пути — имя каталога в наборе. В сообщениях узел подписан <code>intranet-server</code>. Используйте точное написание из соответствующего источника. Номер строки имеет смысл только вместе с файлом.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
 logs=AIT-v2.0/gather/intranet_server/logs
 web=apache2/intranet.smith.russellmitchell.com-access.log.2
+</code></pre></div><p>Присваивание без пробелов сохраняет строку в переменной. <code>z</code> хранит путь к ZIP, <code>logs</code> — общую часть пути внутри ZIP, <code>web</code> — имя журнала доступа вместе с его каталогом. Для проверки границ файлов откройте «3 · Пройти по шагам» ниже. При запуске команд оболочка заменяет <code>"$z"</code> его значением. Если после присваивания терминал сразу показал приглашение, это нормально.</p>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Сравните последнюю показанную программой строку с последней физической строкой файла. Для двух журналов эти числа различаются.</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>В ЛР №2 вы считали строки архива до фильтрации. Здесь тот же принцип. Номера присваивает программа чтения. Даже очень большое число в одном файле ничего не говорит о времени относительно другого файла.</p>
+<p>Архив содержит каталог <code>gather</code> с журналами и отдельный каталог разметки. <code>unzip -Z1</code> показывает пути, <code>unzip -p</code> направляет содержимое выбранного файла в поток. Вы можете изучать данные без распаковки в папку проекта.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -Z1 "$z" | grep -F "$logs/"
 </code></pre></div>
-<p>Выведите из исходных строк только поля, нужные для сравнения. <code>unzip -p</code> читает файл внутри ZIP. Для двух последних строк Apache достаточно показать номер, адрес, время и HTTP-статус. В сообщениях <code>sudo</code> оставьте часть до первой точки с запятой.</p>
+<p>Сверьте имена путей. Помимо журнала доступа может встретиться журнал ошибок Apache. У этого файла другая задача. Для сравнения HTTP-ответов берите именно <code>access.log.2</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p &quot;$z&quot; &quot;$logs/$web&quot; | awk 'NR==1 {print NR,$4,$5} END {print NR,$4,$5}'
+unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | awk 'NR==1 {print NR,$1,$2,$3} END {print NR,$1,$2,$3}'
+unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | awk 'NR==1 {print NR,$2} END {print NR,$2}'
+</code></pre></div><p>В <code>awk</code> счётчик <code>NR</code> начинается с единицы. <code>NR==1</code> выбирает первую запись, <code>END</code> обращается к последней после прочтения. <code>$1</code>, <code>$2</code> и далее обозначают поля, разделённые пробелами. У Apache время занимает поля 4 и 5. В Audit во втором поле берите число между скобкой и двоеточием.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">date -u -d @1642723741.072 '+%FT%T.%3N%:z'
+date -u -d @1643067553.266 '+%FT%T.%3N%:z'
+</code></pre></div>
+<p>Сначала сверьте свои числа. <code>@</code> указывает секунды от начала эпохи Unix, <code>-d</code> задаёт время для преобразования, <code>-u</code> выбирает UTC. Формат даёт дату, часы, минуты, секунды, три цифры миллисекунд и смещение. Часы машины остаются прежними.</p>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<details class="visual"><summary>Сверить три фрагмента без разметки</summary><figure style="max-width:643px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить три фрагмента без разметки"><img width="643" height="493" alt="Сначала показаны строки Apache 8528–8530, затем строки auth.log 145–152 и Audit 1860–1868." src="images/ait-logs.svg"></button><figcaption>У события <code>USER_START</code> найдите поля <code>id</code> и <code>pid</code>. Первое отличает событие Audit от соседних событий, второе указывает на процесс. В выводе для <code>sudo</code> запись <code>pid=-</code> означает, что в этом сообщении <code>auth.log</code> программа не нашла PID.</figcaption></figure></details><p>Последние строки имеют номера 8530, 272 и 2316. Последний запрос приходится на 24 января в 04:37:25 UTC. Оба системных журнала содержат и более поздние события. Из этого можно заключить, где обрывается наша видимость запросов. Причину окончания файла по одному этому признаку установить нельзя. Проверьте ещё, упорядочены ли интересующие вас записи. Границы файла сами по себе не гарантируют отсутствие пропусков.</p>
+</details>
+</div>
+<p class="checkpoint">Сохраните по одному ориентиру из каждого журнала. Отдельно пометьте, где часовой пояс ещё требуется установить. К этой записи вернитесь после шага 4.</p>
+<div class="iv-noteline"><div data-iv-note="inventory"></div><div data-iv-finish="2"></div></div>
+</section>
+<section id="step3">
+<h2><span>03</span>Проследите два обращения к Apache<small>35 мин</small></h2>
+<p>Дежурный выбрал последний запрос. Проверьте, почему он кажется убедительным кандидатом. Сравните с предыдущим обращением, а затем решите, какие сведения о клиенте здесь допустимо использовать.</p>
+<details class="rescue"><summary>Вернулся после перерыва · восстановить пути в терминале</summary>
+<p>Откройте терминал через <strong>Ctrl+Alt+T</strong>. Скопируйте оба блока по очереди. Вставляйте через <strong>Ctrl+Shift+V</strong>. Переменные хранятся до закрытия окна терминала. В другом окне их нужно задать снова.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+logs=AIT-v2.0/gather/intranet_server/logs
+web=apache2/intranet.smith.russellmitchell.com-access.log.2
+</code></pre></div></details>
+<h3>Восстановите смысл полей</h3>
+<p>Получите две последние записи с номерами, временем и статусом. Если не помните поля, откройте третий уровень помощи. Для каждой выпишите IP, время со смещением, метод, код ответа и число в следующем поле. Назовите хотя бы одно различие помимо времени.</p>
+<div class="inspect"><div class="tokens"><small>Как читать фрагмент на учебном примере · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">192.0.2.7</button><button type="button" class="gap" data-field="k1" aria-pressed="false">[24/Jan/2022:03:00:00 +0000]</button><button type="button" class="gap" data-field="k2" aria-pressed="false">"GET … HTTP/1.1"</button><button type="button" class="gap" data-field="k3" aria-pressed="false">200</button><button type="button" class="gap" data-field="k4" aria-pressed="false">410</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0">Первое поле — адрес, который журнал связывает с клиентом. Посредники и настройки сервера влияют на то, чей адрес окажется в записи.</p>
+<p data-explain="k1" hidden>Смещение <code>+0000</code> уже соответствует UTC. При разборе по пробелам дата и смещение окажутся в двух полях.</p>
+<p data-explain="k2" hidden>GET запрашивает представление ресурса. Многоточие заменяет путь в этом примере. Метод и путь описывают разные вещи.</p>
+<p data-explain="k3" hidden>Код ответа HTTP. Сам по себе не подтверждает ни личность клиента, ни безопасность дальнейших действий.</p>
+<p data-explain="k4" hidden>В этом формате последнее показанное число указывает размер тела ответа в байтах. Сравните его у двух запросов.</p></div></div>
+<h3>Имеет ли смысл проверять этот IP в интернете?</h3>
+<p>Сначала определите тип адреса. Сеть может пользоваться внутренними адресами, которые повторяются в разных организациях. Две учебные машины могут независимо иметь один и тот же частный IP. Используйте границы из <a href="https://www.rfc-editor.org/rfc/rfc1918.html#section-3">RFC 1918, раздел 3</a>. Таблица ниже доступна и без сети.</p>
+<div class="table-wrap"><table><thead><tr><th>Частная сеть</th><th>Первый адрес</th><th>Последний адрес</th></tr></thead>
+<tbody><tr><td>10.0.0.0/8</td><td>10.0.0.0</td><td>10.255.255.255</td></tr>
+<tr><td>172.16.0.0/12</td><td>172.16.0.0</td><td>172.31.255.255</td></tr>
+<tr><td>192.168.0.0/16</td><td>192.168.0.0</td><td>192.168.255.255</td></tr></tbody></table></div>
+<p>Сравнивайте числовые части слева направо. Для диапазона 172 сначала проверьте вторую часть. Отдельно решите, попадают ли в него 172.15.8.4 и 172.31.8.4. Адрес вне этих трёх диапазонов ещё может относиться к другой специальной сети.</p>
+<fieldset class="question"><legend>Что запросить, если Apache видит адрес внутреннего прокси?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="six-ip">Отправить журнал в сервис репутации</label><p class="feedback" role="status">В журнале могут быть внутренние адреса и сведения о пользователях. За пределы стенда его отправлять не нужно.</p>
+<label><input autocomplete="off" type="radio" name="six-ip">Журнал прокси с отметкой времени и идентификатором запроса</label><p class="feedback good" role="status">Верно. Сначала установите, действительно ли прокси принимал запрос, и сравните сведения на обеих сторонах.</p>
+<label><input autocomplete="off" type="radio" name="six-ip">Считать все внутренние запросы штатными</label><p class="feedback" role="status">Диапазон сообщает о назначении адреса. Правомерность действий проверяют отдельно.</p></div></fieldset>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Вспомните ЛР №4. Для сравнения возьмите одинаковые поля в двух строках. Начните со второго числа в адресе. Устанавливает ли совпадение адреса, кто именно обратился к приложению?</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>При трансляции адресов (NAT) сетевое устройство может заменить адрес или порт. В журнале трансляций полезны время, протокол, адреса и порты до и после. Прокси принимает запрос и передаёт его дальше. Здесь пригодится общий ID запроса в журналах прокси и приложения.</p>
+<p>Одна запись Apache не доказывает присутствие любого из этих посредников. Для проверки уточните схему сети, источник поля IP и настройки доверенных узлов. Если это адрес рабочей станции, можно запросить историю назначения адресов на нужную минуту.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p "$z" "$logs/$web" |
+  awk 'NR&gt;=8529 {print NR,$1,$4,$5,$6,$8,$9,$10}'
+</code></pre></div>
+<p><code>NR&gt;=8529</code> сохраняет исходные номера. <code>$1</code> — адрес, <code>$4</code> и <code>$5</code> — время, <code>$6</code> и <code>$8</code> — метод и версия HTTP с частями кавычек, <code>$9</code> — статус, <code>$10</code> — байты. Путь опущен при выводе. Такая нумерация верна для этих строк. Для нового формата сначала разберите одну запись.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 - &lt;&lt;'PY'
+from ipaddress import ip_address, ip_network
+net = ip_network('172.16.0.0/12')
+for value in ['172.15.8.4', '172.31.8.4', '172.19.131.174']:
+    print(value, ip_address(value) in net)
+PY
+</code></pre></div>
+<p>Текст между маркерами <code>PY</code> выполняется локально. Функция <code>ip_network</code> создаёт сеть из её записи, <code>ip_address</code> проверяет синтаксис адреса. Операция <code>in</code> проверяет попадание в указанную сеть. <code>True</code> означает попадание, <code>False</code> — выход за границы. Последнее <code>PY</code> введите без пробелов.</p>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<p>У 8529 и 8530 один адрес <code>172.19.131.174</code>, метод GET и код 200. Объём тела ответа различается, 506902 и 506741 байт. Это основание проверить, к каким ресурсам обращались. По размеру установить содержание ответа нельзя.</p>
+<p>У адреса из журнала вторая часть равна 19 и лежит между 16 и 31. Три результата проверки по порядку — False, True, True. Внешний список IP из ЛР №3 не позволит установить репутацию конкретного внутреннего устройства. Опишите, где искать соответствие адреса и узла внутри организации.</p>
+</details>
+</div>
+<p class="checkpoint">Оставьте в заметках оба времени UTC. Назовите один источник для проверки происхождения запроса и один для связи запроса с процессом. Если делаете перерыв, скачайте JSON из блокнота.</p>
+<div class="iv-noteline"><div data-iv-note="web"></div><div data-iv-finish="3"></div></div>
+</section>
+<section id="step4">
+<h2><span>04</span>Кто открыл сеанс jhall<small>35 мин</small></h2>
+<p>Вернитесь к сообщению дежурного. Он сообщил о смене пользователя. Найдите записи одного действия в двух журналах. Установите исходную учётную запись, целевую, процесс, терминал и результат.</p>
+<details class="rescue"><summary>Вернулся после перерыва · восстановить пути в терминале</summary>
+<p>Откройте терминал через <strong>Ctrl+Alt+T</strong>. Скопируйте оба блока по очереди. Вставляйте через <strong>Ctrl+Shift+V</strong>. Переменные хранятся до закрытия окна терминала. В другом окне их нужно задать снова.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+logs=AIT-v2.0/gather/intranet_server/logs
+web=apache2/intranet.smith.russellmitchell.com-access.log.2
+</code></pre></div></details>
+<h3>Почему важна исходная учётная запись</h3>
+<p>Веб-сервер обрабатывает запросы с правами определённой учётной записи. В таких системах часто используют служебную запись <code>www-data</code>. Разделение прав ограничивает доступ программы к файлам других служб. Имя записи обозначает контекст выполнения программы. По одному имени установить личность оператора нельзя.</p>
+<p>Если из этого контекста открывается сеанс пользователя, у него могут оказаться другие права и доступ к другим файлам. Узнайте, предусмотрено ли это рабочим процессом. Согласованный сценарий обслуживания и посторонняя активность требуют разных действий. Для проверки пригодятся утверждённая процедура, время работ и подтверждение исполнителя.</p>
+<h3>Прочитайте каждое сообщение от начала до конца</h3>
+<p>Получите строки 145–148 из <code>auth.log</code> и 1863 из Audit. Сначала ответьте по одной строке, затем дополните ответ соседними. Пример ниже использует другие имена. Нажмите на отдельные части записи.</p>
+<div class="inspect"><div class="tokens"><small>Учебный пример · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">su[4082]</button><button type="button" class="gap" data-field="k1" aria-pressed="false">Successful</button><button type="button" class="gap" data-field="k2" aria-pressed="false">su for alex</button><button type="button" class="gap" data-field="k3" aria-pressed="false">by student</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0">Имя программы и PID в квадратных скобках. При поиске добавьте узел и небольшой интервал, поскольку номера процессов со временем используются повторно.</p>
+<p data-explain="k1" hidden>Так программа характеризует исход операции. Это ещё не оценка правомерности.</p>
+<p data-explain="k2" hidden>Сеанс открыт для <code>alex</code>. Запомните целевое имя.</p>
+<p data-explain="k3" hidden>Инициатором в сообщении указан <code>student</code>. Чтобы установить человека, понадобятся дополнительные сведения.</p></div></div>
+<p>Готовые команды для поиска есть на третьем уровне помощи. Найдите запись об открытии сеанса в Audit. Для уверенного сопоставления сравните хотя бы три свойства из разных полей. Какая из строк <code>auth.log</code> добавляет терминал? В какой строке сменился автор сообщения?</p>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Прочитайте строку 145 по-русски, подставляя имена в предложение «Для … по инициативе …». Сравните число в квадратных скобках с <code>pid</code> в Audit. Номер после двоеточия внутри <code>audit(…)</code> выполняет другую роль.</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p><code>su</code> позволяет запустить сеанс под другой учётной записью. PAM помогает программам проверять учётные записи и открывать сеансы. Отдельная служба <code>systemd-logind</code> регистрирует сеансы. Поэтому несколько программ могут писать про один переход.</p>
+<p>В Audit <code>USER_START</code> отмечает открытие сеанса. <code>acct</code> называет учётную запись, <code>exe</code> — исполняемый файл, <code>terminal</code> — терминал, <code>res</code> — результат операции. <code>uid</code> в этой записи относится к числовому идентификатору пользователя процесса. Сопоставление UID и имени берут с исследуемого узла.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p "$z" "$logs/auth.log" | nl -ba -w3 -s '  ' | sed -n '145,148p'
+unzip -p "$z" "$logs/audit/audit.log" | nl -ba -w4 -s '  ' | sed -n '1863p'
+</code></pre></div>
+<p><code>nl -ba</code> считает все строки до отбора. <code>-w3</code> или <code>-w4</code> задаёт минимальную ширину номера. После <code>-s</code> в кавычках два пробела. В <code>sed -n</code> буква <code>p</code> просит вывести указанную строку или диапазон. Если длинное сообщение переносится на экране, прочитайте его до конца. У продолжения нет нового номера.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">date -u -d @1642999060.627 '+%FT%T.%3N%:z'
+</code></pre></div>
+<p>Сверьте число до двоеточия со своей строкой 1863. Запишите преобразованное время полностью. В <code>auth.log</code> сохраните исходную точность до секунд.</p>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<p>Строка 145 сообщает об успешном переходе <code>www-data → jhall</code>. В 146 у того же <code>su[27950]</code> виден <code>/dev/pts/1</code>. В 147 модуль PAM сообщает об открытии сеанса. В 148 службу <code>systemd-logind[957]</code> интересует регистрация сеанса c1. Этот PID нельзя приписать программе <code>su</code>.</p>
+<p>В 1863 событие 2229 содержит <code>pid=27950</code>, <code>acct="jhall"</code>, <code>exe="/bin/su"</code>, <code>terminal=/dev/pts/1</code> и <code>res=success</code>. Совпадение полей и секунды связывает сообщения. Время Audit — 24 января 2022 года, 04:37:40.627 UTC. Для фрагмента <code>auth.log</code> принимаем 2022 год и UTC по совпадению с Audit. В исходнике <code>Jan 24 04:37:40</code> эти два значения отсутствуют.</p>
+</details>
+</div>
+<fieldset class="question"><legend>Что означает 04:37:40 рядом с 04:37:40.627?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="six-time">Между действиями точно 627 мс</label><p class="feedback" role="status">В первом источнике нет долей секунды. Нулевые миллисекунды добавил бы сам читатель.</p>
+<label><input autocomplete="off" type="radio" name="six-time">Обе записи попали в одну секунду</label><p class="feedback good" role="status">Верно. Установить их строгий порядок по этим отметкам нельзя.</p>
+<label><input autocomplete="off" type="radio" name="six-time">Действия совершены разными людьми</label><p class="feedback" role="status">Отметки времени не устанавливают личность оператора.</p></div></fieldset>
+<p class="checkpoint">Вернитесь в блокнот и дополните запись о времени. В текущем поле запишите два отдельных утверждения. Первое — об открытии сеанса. Второе — о том, что нужно узнать для проверки правомерности.</p>
+<div class="iv-noteline"><div data-iv-note="su"></div><div data-iv-finish="4"></div></div>
+</section>
+<section id="step5">
+<h2><span>05</span>Что произошло после перехода<small>40 мин</small></h2>
+<p>После открытия сеанса журнал упоминает <code>sudo</code>. Сначала разберитесь на своём компьютере, как один процесс запускает другой. Затем проверьте, хватает ли в архиве данных, чтобы так же связать <code>su</code> и <code>sudo</code>.</p>
+<h3>Опыт в Xubuntu · одно окно, несколько процессов</h3>
+<p>Без изменения прав понаблюдайте за своей оболочкой Bash. <code>$$</code> в ней обозначает её PID. При запуске обычной программы появляется новый процесс со своим PID. Поле PPID указывает на родительский процесс в момент наблюдения. Предскажите, что произойдёт с PID и терминалом дочерней оболочки.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">printf 'PID текущей оболочки — %s\n' "$$"
+bash -c 'ps -o pid,ppid,user,tty,comm -p "$PPID,$$"; echo "PID дочерней оболочки — $$"'
+ps -p "$$" -o pid,ppid,user,tty,comm
+</code></pre></div>
+<p><code>printf</code> подставит значение вместо <code>%s</code>, а <code>\n</code> завершит строку. <code>bash -c</code> открывает дочернюю оболочку. Одинарные кавычки откладывают подстановку переменных до её запуска. Изнутри <code>$PPID</code> указывает на внешнюю оболочку, <code>$$</code> — на дочернюю. <code>ps -p</code> получает список PID через запятую. После <code>-o</code> перечислены нужные столбцы, включая пользователя, терминал и имя программы. <code>echo</code> выполняется после <code>ps</code>, поэтому дочерняя оболочка ещё существует, пока мы читаем список.</p>
+<p>Сравните PID первой оболочки с PPID второй. Найдите имя пользователя и TTY. После возврата команды проверьте, какой PID сохранился. Свой результат запишите отдельно от доказательств из AIT.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">if command -v pstree &gt;/dev/null; then
+  bash -c 'pstree -sp "$$"; echo "PID — $$"'
+else
+  echo "Используйте таблицу ps из предыдущего опыта"
+fi
+</code></pre></div>
+<p><code>command -v</code> проверяет наличие программы. Перенаправление прячет её путь. Если программа доступна, <code>pstree -s</code> показывает предков процесса, <code>-p</code> добавляет номера. Найдите две соседние оболочки. В этом опыте дочерняя оболочка запущена заново и её номер может отличаться. Если <code>pstree</code> отсутствует, достаточно таблицы <code>ps</code>.</p>
+<h3>Проверка по журналам узла</h3>
+<details class="rescue"><summary>Вернулся после перерыва · восстановить пути в терминале</summary>
+<p>Откройте терминал через <strong>Ctrl+Alt+T</strong>. Скопируйте оба блока по очереди. Вставляйте через <strong>Ctrl+Shift+V</strong>. Переменные хранятся до закрытия окна терминала. В другом окне их нужно задать снова.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+logs=AIT-v2.0/gather/intranet_server/logs
+web=apache2/intranet.smith.russellmitchell.com-access.log.2
+</code></pre></div></details>
+<p>Изучите сообщения <code>sudo</code> в строках 149 и 150, затем события 1863–1865. Сравните пользователя, программу, TTY, секунду и PID. Какие значения видны прямо в записи, а какие вы добавили из соседней строки? Не запускайте команды из чужих журналов.</p>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Найдите путь <code>/usr/bin/sudo</code>. Проверьте его номер строки. Сопоставьте с предшествующим <code>USER_CMD</code> по PID и времени. Теперь попробуйте найти в том же выводе PPID.</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p><code>su</code> открывает контекст другой учётной записи. <code>sudo</code> проверяет политику разрешений и позволяет запустить разрешённую команду от имени выбранного пользователя. Для этого могут появиться отдельные сообщения о проверке полномочий, начале и окончании сеанса.</p>
+<p><code>USER_CMD</code> относится к регистрации команды. <code>CRED_REFR</code> отражает обновление учётных данных. <code>res=success</code> характеризует конкретный зарегистрированный этап. По нему нельзя судить обо всех последствиях команды. Не приписывайте ей действия, которых в отобранных полях нет.</p>
+<p><code>TTY=pts/1</code> и <code>terminal=/dev/pts/1</code> относятся к одному обозначению терминала. Этот терминал мог использоваться в ряде последовательных действий. Для родства нужны события запуска, идентификаторы родителей и время существования процессов.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p &quot;$z&quot; &quot;$logs/$web&quot; | awk 'NR&gt;=8529 {print NR,$1,$4,$5,$9}'
 unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | nl -ba | sed -n '145,146p;149,150p' | cut -d';' -f1
 unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | awk 'NR&gt;=1863 &amp;&amp; NR&lt;=1865 {
@@ -136,29 +350,115 @@ unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | awk 'NR&gt;=1863 &am
   for(i=4;i&lt;=NF;i++) if($i~/^(acct|exe|terminal|res)=/) printf &quot; %s&quot;,$i
   print &quot;&quot;
 }'
-</code></pre></div>
-<ol>
-<li><strong>Запросы.</strong> Сравните адрес и код ответа в 8529 и 8530. Какое поле показало бы, какой процесс на сервере обработал каждый запрос?</li>
-<li><strong>Переход.</strong> В строке 145 после <code>for</code> стоит целевая учётная запись, после <code>by</code> — исходная. Сопоставьте строки 145–146 с <code>USER_START</code> в 1863 по PID, учётной записи, программе и терминалу.</li>
-<li><strong>Следующее действие.</strong> Сверьте <code>TTY</code> в 149–150 и <code>terminal</code> в 1864–1865. Записи <code>pts/1</code> и <code>/dev/pts/1</code> обозначают один терминал. В какой строке виден путь к <code>sudo</code>? Как связать эту строку с <code>USER_CMD</code>?</li>
-</ol>
-<details class="visual"><summary>Сравнить поля из архива</summary><figure style="max-width:786px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить поля из архива"><img width="786" height="339" alt="У двух запросов один IP. В строках 1863 и 1864 совпадает терминал, PID меняется с 27950 на 27966." src="images/ait-fields.svg"></button><figcaption>В строке 1864 видны PID и терминал. Путь <code>/usr/bin/sudo</code> появляется в следующей строке с тем же PID. Сохраните ссылку на неё, если используете имя программы в обосновании.</figcaption></figure></details></section>
-<section id="step4"><h2><span>04</span>Проверьте границы файлов и посчитайте интервалы</h2><p>В выводе шага 2 видна лишь часть каждого файла. Прочитайте первую и последнюю физические строки каждого журнала. <code>NR</code> считает строки с единицы, а блок <code>END</code> срабатывает после чтения файла.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p &quot;$z&quot; &quot;$logs/$web&quot; | awk 'NR==1 {print NR,$4,$5} END {print NR,$4,$5}'
-unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | awk 'NR==1 {print NR,$1,$2,$3} END {print NR,$1,$2,$3}'
-unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | awk 'NR==1 {print NR,$2} END {print NR,$2}'
-</code></pre></div>
-<p>Запишите, где заканчивается каждый файл. Время Apache уже имеет смещение <code>+0000</code>. В Audit число до двоеточия внутри <code>audit(…)</code> задаёт время Unix. Программа на шаге 2 показала его в UTC.</p>
-<p>В <code>auth.log</code> есть только <code>Jan 24 04:37:40</code>. Сопоставьте <code>su</code> с открытием сеанса в Audit по полям из шага 3. Если день и время до секунды согласуются, примите для этой записи 2022 год и UTC. Подпишите это допущение. Миллисекунды оставьте только у событий Audit.</p>
-<p>Вычислите, сколько секунд отделяет <strong>каждый</strong> запрос от сообщения <code>su</code> в строке 145. Сверьте время в командах с журналами. Ключ <code>-u</code> позволяет считать в UTC при московском времени в Xubuntu.</p>
+</code></pre></div><p>Первая команда возвращает две веб-строки для контекста. Вторая сохраняет номера в <code>auth.log</code>, выбирает две пары строк и через <code>cut</code> оставляет часть до первого разделителя. Поэтому здесь нет текста команды после точки с запятой.</p>
+<p>В третьем блоке <code>NR&gt;=1863 &amp;&amp; NR&lt;=1865</code> ограничивает диапазон. Сначала <code>printf</code> печатает номер, тип и PID. Цикл от четвёртого поля до <code>NF</code> перебирает остальные слова. Условие <code>~</code> оставляет слова с нужными именами полей в начале. <code>print ""</code> завершает строку. Если для выяснения времени нужен полный заголовок, вызовите сводку ещё раз.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+python3 -m tools.analysis.ait_activity
+</code></pre></div></details>
+<details><summary>4 · Разобрать результат</summary>
+<details class="visual"><summary>Сравнить поля из архива</summary><figure style="max-width:786px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить поля из архива"><img width="786" height="339" alt="У двух запросов один IP. В строках 1863 и 1864 совпадает терминал, PID меняется с 27950 на 27966." src="images/ait-fields.svg"></button><figcaption>В строке 1864 видны PID и терминал. Путь <code>/usr/bin/sudo</code> появляется в следующей строке с тем же PID. Сохраните ссылку на неё, если используете имя программы в обосновании.</figcaption></figure></details><p>В 149 и 150 видны <code>jhall</code> и <code>pts/1</code>. По времени к <code>USER_CMD</code> подходит 150. Строка 1864 относится к PID 27966 и времени 04:38:06.239. Рядом в 1865 у того же PID и времени указан <code>/usr/bin/sudo</code>. Название программы обоснуйте обеими строками.</p>
+<p>Для <code>su</code> в 1863 PID равен 27950. Равный терминал поддерживает версию о продолжении сеанса. Два разных PID вполне возможны и при связанных действиях. Цепочки запуска между этими процессами в отобранных полях нет. Запросите события создания процессов на этом узле с PID, PPID и временем. Проверьте возможную промежуточную оболочку.</p>
+</details>
+</div>
+<fieldset class="question"><legend>Что можно перенести из собственного опыта в расследование?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="six-pid">Номер родительского процесса из моей Xubuntu</label><p class="feedback" role="status">Это данные другого компьютера. Числа могут совпасть случайно.</p>
+<label><input autocomplete="off" type="radio" name="six-pid">Способ проверить родство по PID, PPID и времени</label><p class="feedback good" role="status">Верно. На исследуемом узле ещё предстоит получить подходящие записи.</p>
+<label><input autocomplete="off" type="radio" name="six-pid">Предположение, что все процессы терминала запускают друг друга</label><p class="feedback" role="status">Один терминал обслуживает много программ и сам по себе не задаёт дерево процессов.</p></div></fieldset>
+<p class="checkpoint">Запишите, какой паре строк вы доверяете больше всего. Добавьте пример связи, которой для уверенного вывода не хватает одного поля. Перед перерывом скачайте копию JSON.</p>
+<div class="iv-noteline"><div data-iv-note="sudo"></div><div data-iv-finish="5"></div></div>
+</section>
+<section id="step6">
+<h2><span>06</span>Соберите и сопоставьте события<small>40 мин</small></h2>
+<p>Проверим две разные вещи. Упорядочивание показывает, что произошло раньше. Сопоставление помогает понять, какие записи описывают одно действие. Прежде чем двигать карточки, выпишите в заметки два интервала до <code>su</code> по собственным расчётам.</p>
+<h3>6.1. Приведите часы к UTC</h3>
+<p>У Apache уже стоит <code>+0000</code>. Для Audit программа перевела число секунд в UTC. Для <code>auth.log</code> вы приняли год и пояс по событию открытия сеанса. Время с окончанием <code>Z</code> обозначает UTC. Сравнивайте записи одного узла за одну дату. Сначала прикиньте разность в минутах и секундах, затем проверьте себя в терминале.</p>
+<details class="rescue"><summary>Вместе вычислить оба интервала</summary>
+<p>Сверьте значения с первыми тремя строками вашей будущей таблицы. В примере берём за точку отсчёта <code>su</code> из 145. Если берёте <code>USER_START</code>, получите другую разность отметок из-за долей секунды.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">t=$(date -u -d '2022-01-24 04:37:40' +%s)
 for h in 03:59:48 04:37:25; do
   d=$((t - $(date -u -d &quot;2022-01-24 $h&quot; +%s)))
   printf '%s  %4d s  (%02d:%02d)\n' &quot;$h&quot; &quot;$d&quot; &quot;$((d/60))&quot; &quot;$((d%60))&quot;
 done
-</code></pre></div>
-<details class="visual"><summary>Сверить границы файлов и два расчёта</summary><figure style="max-width:1025px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить границы файлов и два расчёта"><img width="1025" height="287" alt="Последние строки файлов имеют номера 8530, 272 и 2316. Интервалы до su составляют 2272 и 15 секунд." src="images/ait-intervals.svg"></button><figcaption>Число перед <code>s</code> показывает длительность в секундах. В скобках указаны минуты и секунды. Конец файла доступа задаёт границу наблюдения. По нему нельзя определить, когда завершил работу Apache.</figcaption></figure></details></section>
-<section id="step5"><h2><span>05</span>Соберите хронологию в Calc</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab06/timeline.csv
+</code></pre></div><p><code>date -u -d</code> разбирает дату в UTC. <code>+%s</code> переводит её в секунды с начала эпохи Unix. <code>$(…)</code> подставляет результат команды, <code>$((…))</code> выполняет арифметику. В цикле <code>h</code> получает по очереди время каждого запроса. Из <code>t</code> вычитается время обращения. Деление на 60 даёт целые минуты, остаток — секунды. <code>%02d</code> добавляет ведущий ноль. Если терминал показывает <code>&gt;</code>, убедитесь, что вставили и последнюю строку <code>done</code>.</p>
+<details class="visual"><summary>Сверить границы файлов и два расчёта</summary><figure style="max-width:1025px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить границы файлов и два расчёта"><img width="1025" height="287" alt="Последние строки файлов имеют номера 8530, 272 и 2316. Интервалы до su составляют 2272 и 15 секунд." src="images/ait-intervals.svg"></button><figcaption>Число перед <code>s</code> показывает длительность в секундах. В скобках указаны минуты и секунды. Конец файла доступа задаёт границу наблюдения. По нему нельзя определить, когда завершил работу Apache.</figcaption></figure></details></details>
+<h3>6.2. Расположите карточки</h3>
+<ol><li>Стрелками <strong>↑</strong> и <strong>↓</strong> справа от карточки поставьте раньше случившиеся события выше. Для клавиатуры используйте <strong>Tab</strong> и <strong>Enter</strong>. Кнопка проверки подскажет первую перепутанную пару. Порядок внутри одной секунды может остаться спорным.</li>
+<li>Нажмите на запись 145. Под лентой появятся фрагмент исходной строки и пояснение. Многоточие обозначает пропущенные части. Уточнения из соседних сообщений подписаны отдельно.</li>
+<li>В поле подсветки выберите PID. Вернитесь к ленте и сравните выделенные строки. Повторите с терминалом, затем с IP на одной из веб-строк. Какое поле объединяет больше событий? Какое полезнее для доказательства связи?</li></ol>
+<div class="iv-box">
+<div class="iv-title">24 января 2022 · UTC <span class="iv-badge" data-iv-count></span></div>
+<div data-iv-filter></div><div class="iv-status" data-iv-highlight-note role="status"></div>
+<ol class="iv-tape" data-iv-tape aria-label="Расположите события по времени"></ol>
+<div class="iv-tools"><button type="button" class="iv-btn iv-primary" data-iv-check-order>Проверить порядок</button><button type="button" class="iv-btn" data-iv-restart>Перемешать как в начале</button></div>
+<div class="iv-status" role="status" data-iv-order></div></div><h3>6.3. Соберите свою таблицу</h3>
+<p>Счётчик <code>0/5</code> в ленте показывает, сколько из пяти полей вы уже заполнили. Первые три столбца уже получены из журнала. Сверьте их с исходной строкой. Поля D–H заполните своими словами. Кнопки «Далее» и «Назад» переходят между карточками в вашем порядке. Зелёная полоса указывает на выбранную запись, цвет фона — на совпадение поля.</p>
+<details class="rescue"><summary>Что писать в каждом из восьми столбцов</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Столбец</th>
+<th>Что записать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · <code>time_utc</code></td>
+<td>Время UTC в формате <code>ГГГГ-ММ-ДДTчч:мм:ссZ</code>. Для Audit перед <code>Z</code> сохраните точку и три цифры миллисекунд. Допустимо окончание <code>+00:00</code></td>
+</tr>
+<tr>
+<td>B · <code>source_file</code></td>
+<td>Путь от каталога <code>intranet_server/logs/</code>. Для Apache скопируйте всё значение переменной <code>web</code>, включая <code>apache2/</code>. Для двух других файлов укажите <code>auth.log</code> и <code>audit/audit.log</code></td>
+</tr>
+<tr>
+<td>C · <code>line</code></td>
+<td>Номер строки до фильтрации исходного файла</td>
+</tr>
+<tr>
+<td>D · <code>observation</code></td>
+<td>Наблюдаемый факт. Укажите код HTTP, направление перехода или тип события Audit</td>
+</tr>
+<tr>
+<td>E · <code>link_key</code></td>
+<td>Что можно сопоставить с другой записью. Подойдут IP, PID, имя пользователя или терминал</td>
+</tr>
+<tr>
+<td>F · <code>confidence</code></td>
+<td>Насколько уверенно вы относите запись к эпизоду смены пользователя. Выберите высокую, среднюю или низкую уверенность и обоснуйте оценку в выводе</td>
+</tr>
+<tr>
+<td>G · <code>alternative</code></td>
+<td>Как ещё можно объяснить запись</td>
+</tr>
+<tr>
+<td>H · <code>missing_evidence</code></td>
+<td>Какой журнал, идентификатор или документ поможет различить версии</td>
+</tr>
+</tbody>
+</table></div><p>Например, для учебного события «Программа backup открыла файл» в D можно перенести действие, в E — номер процесса, в F — степень связи с исследуемым сеансом, в G — возможность запуска по расписанию, в H — запись планировщика на эту минуту. Обоснуйте оценку в заключении. Если связь установить нельзя, так и укажите.</p>
+</details>
+<div class="iv-box" data-iv-card tabindex="-1" aria-label="Выбранная запись и поля хронологии"></div><div class="iv-tools iv-start"><button class="iv-btn iv-primary" type="button" data-iv-csv>Скачать timeline.csv</button><span class="iv-sub">Семь строк · UTF-8 · запятая</span></div><div class="iv-status" data-iv-csv-note role="status"></div>
+<p>После заполнения скачайте CSV. В Firefox откройте загрузки значком стрелки или <strong>Ctrl+Shift+Y</strong>. Нажмите значок папки у файла. В Thunar выделите скачанный файл, нажмите <strong>Ctrl+C</strong>. Через <strong>Ctrl+L</strong> перейдите в <code>/home/student/Workspace/reports/lab06/</code>. Проверьте старую таблицу. Если там ваши ответы, сохраните их под другим именем. Пустой бланк можно переименовать в <code>timeline-blank.csv</code> клавишей <strong>F2</strong>. Вставьте через <strong>Ctrl+V</strong>. Проверьте, что имя именно <code>timeline.csv</code> без добавленного номера.</p>
+<p>Если проходите работу в браузере Windows, загрузка останется на компьютере с Windows. Для проверки файла в Xubuntu откройте портал внутри учебной машины и перенесите записи через копию JSON либо заполните бланк в Calc. Файлы в папке отчёта и записи браузера обновляются раздельно.</p>
+<h3>6.4. Сравните пары и обоснуйте связь</h3>
+<p>В карточке вы оценивали отношение одной строки ко всему эпизоду. Здесь вопрос уже. Относятся ли именно эти две записи к одному действию или связанной последовательности? Сравните 145 и 1863, затем 8530 и 145, наконец 150 и 1864. Проверьте ещё одну пару по своему выбору. Для каждой оставьте оценку и аргумент. Они сохраняются при смене пары и попадают в TXT блокнота.</p>
+<div class="table-wrap"><table><thead><tr><th>Оценка</th><th>Как проверить своё решение</th></tr></thead>
+<tbody><tr><td>Высокая</td><td>Несколько согласующихся полей позволяют опознать действие. Назовите эти поля и обоснуйте, почему их совпадение существенно.</td></tr>
+<tr><td>Средняя</td><td>Есть общий контекст. Для исключения другого действия в том же контексте требуется дополнительное поле.</td></tr>
+<tr><td>Низкая</td><td>Есть косвенный признак, например близость времени. Назовите правдоподобное совпадение.</td></tr>
+<tr><td>Не установлена</td><td>Общего признака для проверяемой связи пока недостаточно. Сформулируйте запрос на дополнительные данные.</td></tr></tbody></table></div>
+<div class="iv-box" data-iv-compare aria-label="Сопоставление двух записей"></div><div class="iv-tools iv-start" data-iv-pairs aria-label="Вернуться к своей оценке пары" hidden></div>
+<p>Подсказка учитывает поля выбранной пары и вашу оценку. Она не читает текст обоснования. Под полями появляются кнопки с сохранёнными оценками. Нажмите на пару, чтобы перечитать свои аргументы. Если в меню А выбрать запись Б, карточки поменяются местами. Ищите полезное различие между «совпала секунда» и «установлен процесс».</p>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>При проверке времени сравните запись 145 сначала с последним обращением Apache, затем с 1863. В какой паре есть совпадения, кроме времени? Можно ли перенести вывод из одной пары на другую?</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>Сопоставление событий называют корреляцией. Сначала выберите, какую связь проверяете. Для вопроса об одном процессе важны узел, PID и ограниченный период. Для сеанса — терминал, учётная запись и идентификатор сеанса. Для цепочки от запроса до запуска программы нужен след через несколько источников.</p>
+<p>Уверенность относится к конкретному утверждению. Можно уверенно говорить, что сеанс открыли, и одновременно оставить открытым вопрос, какой запрос с этим связан. При близком времени учитывайте точность часов и возможную задержку записи.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<p>Выберите один путь. Если уже скачали CSV из карточек, после переноса запускайте проверку ниже. Если предпочитаете Calc, заполните тот же бланк вручную. В обоих случаях итоговые столбцы совпадают.</p>
+<details class="rescue"><summary>Путь через Calc · ввод, проверка и сохранение</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab06/timeline.csv
 </code></pre></div>
 <p>При <strong>открытии файла</strong> выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → только Comma</strong>. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. В новом бланке видны восемь заголовков. Если вы открываете уже заполненный CSV, выделите все восемь столбцов в предпросмотре и задайте <strong>Column type → Text</strong>. Нажмите <strong>OK</strong>.</p>
 <details class="visual calc-file"><summary>Проверить окно открытия timeline.csv</summary><figure class="cells"><button type="button" class="zoom" aria-label="Увеличить снимок. Проверить окно открытия timeline.csv"><img width="944" height="758" alt="Окно Text Import для timeline.csv. Выбраны UTF-8 и только Comma. Внизу видны все восемь заголовков." src="images/calc-open.svg"></button><figcaption>У пустого бланка в предпросмотре одна строка. Проверьте крайние заголовки <code>time_utc</code> и <code>missing_evidence</code>.</figcaption></figure></details>
@@ -207,42 +507,128 @@ done
 </table></div>
 <p><strong>При ручном вводе</strong> выделите <strong>A2:H8</strong> и выберите <strong>Ctrl+1 → Numbers → Text → OK</strong>. Заполните все ячейки. Время и путь каждого события должны целиком занимать по одной ячейке.</p>
 <p><strong>При вставке из буфера</strong> подготовьте семь строк без заголовков, разделив поля табуляцией. Выберите <strong>A2 → Ctrl+Shift+V → Use text import dialog</strong>. Укажите <strong>Separated by → только Tab</strong>. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Щёлкните над первым столбцом, затем с нажатой <strong>Shift</strong> над восьмым. Установите для всей группы <strong>Column type → Text</strong>.</p>
-<p>Если русские слова в предпросмотре превратились в символы, отмените вставку. Скопируйте текст заново и проверьте кодировку буфера. В Xubuntu при вставке Calc может предложить <strong>UTF-16</strong>. Оставьте её, если русские слова читаются правильно. При сохранении самого CSV используйте <strong>UTF-8</strong>.</p>
-</section>
-<section id="step6"><h2><span>06</span>Проверьте таблицу и запишите первую версию</h2><p>Выделите столбцы <strong>A–H</strong> и дважды щёлкните по границе между буквами. Проверьте <strong>A5</strong> и <strong>A8</strong> по строкам Audit. Убедитесь, что в первых двух строках данных путь начинается с <code>apache2/</code> и заканчивается на <code>-access.log.2</code>. Проверьте русские слова в столбцах F–H.</p>
+<p>Если русские слова в предпросмотре превратились в символы, отмените вставку. Скопируйте текст заново и проверьте кодировку буфера. В Xubuntu при вставке Calc может предложить <strong>UTF-16</strong>. Оставьте её, если русские слова читаются правильно. При сохранении самого CSV используйте <strong>UTF-8</strong>.</p><p>Выделите столбцы <strong>A–H</strong> и дважды щёлкните по границе между буквами. Найдите две строки Audit. Проверьте доли секунды в столбце A. Убедитесь, что в первых двух строках данных путь начинается с <code>apache2/</code> и заканчивается на <code>-access.log.2</code>. Проверьте русские слова в столбцах F–H.</p>
 <details class="visual calc-result"><summary>Сверить расположение данных в A1:H8</summary><figure class="cells"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить расположение данных в A1:H8"><img width="1127" height="173" alt="Хронология в Calc. Два ответа HTTP, переход su, открытие сеанса, два сообщения sudo и событие USER_CMD." src="images/calc-timeline.svg"></button><figcaption>В этом примере строка 1863 помещена рядом с сообщением <code>su</code>, а 1864 — рядом с сообщением <code>sudo</code>. Сравните точность времени в столбце A. Формулировки и оценки в D–H могут отличаться.</figcaption></figure></details>
 <p>Сохраните файл через <strong>Ctrl+S → Use Text CSV Format</strong>. Если появится окно экспорта, выберите <strong>UTF-8</strong> и <strong>запятую</strong>. Закройте Calc и вернитесь в терминал.</p>
+</details>
+<h3>Проверка обоих вариантов в Xubuntu</h3>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 python3 -m tools.analysis.check_timeline
 </code></pre></div>
 <p>Программа сверяет путь, исходный номер, отметку UTC и порядок событий с журналами <code>gather</code>. В столбцах D–H она проверяет только заполнение. При ошибке исправьте указанную ячейку, сохраните CSV и повторите проверку.</p>
-<details class="visual"><summary>Посмотреть результат проверки семи событий</summary><figure style="max-width:641px"><button type="button" class="zoom" aria-label="Увеличить снимок. Посмотреть результат проверки семи событий"><img width="641" height="83" alt="Проверка timeline.csv завершилась результатом OK. В файле семь событий, пути, номера, время и порядок верны." src="images/timeline-check.svg"></button><figcaption>Проверка не читает разметку и не оценивает вашу гипотезу. Если два события известны только с точностью до одной секунды, их взаимный порядок внутри этой секунды может остаться неизвестным.</figcaption></figure></details>
-<p><strong>Перед просмотром меток</strong> запишите в черновике, какой запрос ближе всего к переходу и какая пара записей лучше всего подтверждает открытие сеанса. Выберите, что проверили бы первым. Приведите одну версию, при которой ближайший веб-запрос и переход произошли независимо.</p>
+<p>Если ошибок нет, получите сообщение о числе событий. Для этого задания их семь. Если проверка называет B, сверьте путь без начального каталога <code>logs/</code>. Для C возьмите номер до фильтрации, для A — время UTC с исходной точностью. Если вернулись к карточкам и что-то исправили, скачайте и перенесите обновлённый CSV ещё раз.</p>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<details class="visual"><summary>Посмотреть результат проверки семи событий</summary><figure style="max-width:641px"><button type="button" class="zoom" aria-label="Увеличить снимок. Посмотреть результат проверки семи событий"><img width="641" height="83" alt="Проверка timeline.csv завершилась результатом OK. В файле семь событий, пути, номера, время и порядок верны." src="images/timeline-check.svg"></button><figcaption>Проверка не читает разметку и не оценивает вашу гипотезу. Если два события известны только с точностью до одной секунды, их взаимный порядок внутри этой секунды может остаться неизвестным.</figcaption></figure></details><p>До <code>su</code> прошло 2272 секунды от 8529 и 15 секунд от 8530. События 145 и 1863 попадают в одну секунду, как и 150 с 1864. В каждой из этих пар допустимы оба порядка. Быстрый способ проверить сопоставление — мысленно скрыть время и назвать оставшиеся общие поля.</p>
+<p>Пример разницы между полями. Для 145 подсветка PID объединяет две строки. Терминал объединяет пять, если учесть уточнение из 146. Это расширяет круг кандидатов. Связь 145 с 1863 поддерживает ещё и совпадение PID.</p>
+</details>
+</div>
+<details class="rescue"><summary>Проверить файл из браузера без повторного ввода в Calc</summary>
+<p>После переноса в папку отчёта выполните команду. Если файл открылся в Calc, сначала сохраните изменения и закройте окно.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+python3 -m tools.analysis.check_timeline
+</code></pre></div><p>Ожидайте <code>OK</code> и семь событий. Скрипт проверяет источники, порядок и наличие всех полей. Смысл текста и уверенность вы защищаете самостоятельно.</p>
+</details>
+<p class="checkpoint">Остановитесь до меток. Впишите ниже ближайший запрос, самую убедительную пару и то, что проверите первым. Приведите одно объяснение, при котором последний HTTP-запрос не запускал переход. Скачайте копию JSON, если хотите вернуться к этой точке.</p>
+<div class="iv-noteline"><div data-iv-note="prior"></div><div data-iv-finish="6"></div></div>
 </section>
-<section id="step7"><h2><span>07</span>Сверьте гипотезу с разметкой AIT</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity --labels |
-  grep -E '^ *(8529|8530|145|149|150|186[3-5]) '
+<section id="step7">
+<h2><span>07</span>Что меняет разметка AIT<small>35 мин</small></h2>
+<p>Откройте блокнот. В поле «Моё решение перед сверкой» должны быть ваши собственные аргументы. Вновь посмотрите на H1–H4 и оцените их до знакомства с метками. Если вы ещё не приняли решение, через пункт «Хронология» вернитесь к сравнению записей в разделе 6.4.</p>
+<p>Кнопка ниже сохранит копию предварительного решения, зафиксирует оценки первого шага и откроет сверку. Можно продолжить и с пустым полем. Тогда отсутствие первой версии будет отмечено в блокноте. Подсказки по чтению разметки находятся внизу шага.</p>
+<button type="button" class="iv-btn iv-primary" data-iv-reveal>Зафиксировать версию и открыть сверку</button>
+<div data-iv-labels hidden><div class="iv-feedback" tabindex="-1" data-iv-snapshot></div>
+<details class="rescue"><summary>Вернулся после перерыва · восстановить пути в терминале</summary>
+<p>Откройте терминал через <strong>Ctrl+Alt+T</strong>. Скопируйте оба блока по очереди. Вставляйте через <strong>Ctrl+Shift+V</strong>. Переменные хранятся до закрытия окна терминала. В другом окне их нужно задать снова.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 </code></pre></div>
-<p><code>marked=1</code> означает, что авторы AIT поставили строке хотя бы одну метку. При <code>marked=0</code> у строки в этой выборке метки нет. Какой из двух HTTP-ответов оказался ближе к <code>su</code>? У какого есть метка? Сверьте каждый ответ с расчётом на шаге 4.</p>
-<details class="visual"><summary>Сравнить две строки Apache и шесть системных записей</summary><figure style="max-width:618px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить две строки Apache и шесть системных записей"><img width="618" height="154" alt="У запроса 8529 стоит marked=1, у 8530 стоит marked=0. В показанных строках auth.log и Audit есть метки." src="images/ait-labels.svg"></button><figcaption>В терминале восемь строк, в таблице семь. Дополнительная строка 1865 помогает определить программу, которой принадлежит PID из 1864.</figcaption></figure></details>
-<p>Проверьте последнюю размеченную строку по всему файлу меток Apache. Если вы открыли новое окно терминала, повторите <code>cd ~/LinuxAnalysisCTI</code> и три присваивания из шага 3.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+logs=AIT-v2.0/gather/intranet_server/logs
+web=apache2/intranet.smith.russellmitchell.com-access.log.2
+</code></pre></div></details>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity --labels |
+  grep -E '^ *(8529|8530|145|149|150|186[3-5]) '
+</code></pre></div><p>Параметр <code>--labels</code> добавляет к сводке признак наличия метки. <code>grep -E</code> выбирает нужные номера. Символ <code>^</code> задаёт начало строки, пробел со звёздочкой допускает отступ, вертикальные черты разделяют варианты. Запись <code>186[3-5]</code> выбирает три числа от 1863 до 1865.</p>
+<p><code>marked=1</code> означает, что авторы AIT поставили этой строке хотя бы одну метку. <code>marked=0</code> означает, что у неё здесь нет метки. Сравните оба HTTP-запроса, затем системные записи. У какой строки изменился ваш приоритет?</p>
+<h3>Повторная оценка H1–H4</h3>
+<p>Для каждой версии оставьте одну проверяемую причину сохранить или изменить оценку. Подойдёт ссылка на журнал и строку с объяснением, какую часть версии она затрагивает. Если данных по-прежнему мало, назовите конкретное недостающее поле.</p>
+<div class="iv-grid" data-iv-versions="after"></div></div>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Отдельно спросите, какой запрос ближе, какой размечен и какой удалось связать с процессом. Для этих вопросов могут потребоваться три разных ответа.</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>Метка отражает решение авторов набора о конкретной строке. Она помогает найти фрагмент учебного сценария. Она не содержит автоматически ID запроса, PID обработчика или разрешение сотрудника на работу. Отсутствие метки тоже требует осторожности.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<p>Скопируйте первоначальную версию в блокнот и откройте сверку. Чтобы убедиться, что фильтр не скрыл более позднюю метку, найдите максимальный номер строки в разметке доступа. В новом окне восстановите переменные через панель под кнопкой сверки.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">labels=AIT-v2.0/labels/intranet_server/logs
 unzip -p &quot;$z&quot; &quot;$labels/$web&quot; |
   python3 -c 'import json,sys; print(max(json.loads(x)[&quot;line&quot;] for x in sys.stdin))'
-</code></pre></div>
-<p>В файле разметки поле <code>line</code> отсылает к исходному журналу. Максимальное значение этого поля даёт номер последней размеченной строки. Сравните его с номером последней записи доступа. Запишите, что именно вы изменили в своей версии после просмотра меток и почему.</p>
+</code></pre></div><p>В каталоге <code>labels</code> каждая строка представляет объект JSON. <code>python3 -c</code> выполняет короткое выражение, <code>sys.stdin</code> читает поток от <code>unzip</code>. Функция <code>json.loads</code> разбирает отдельную запись, поле <code>line</code> отсылает к исходному журналу. <code>max</code> выбирает самое большое значение. Сравните его с концом файла доступа из шага 2.</p>
+</details>
+<details><summary>4 · Разобрать результат</summary>
+<details class="visual"><summary>Сравнить две строки Apache и шесть системных записей</summary><figure style="max-width:618px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить две строки Apache и шесть системных записей"><img width="618" height="154" alt="У запроса 8529 стоит marked=1, у 8530 стоит marked=0. В показанных строках auth.log и Audit есть метки." src="images/ait-labels.svg"></button><figcaption>В терминале восемь строк, в таблице семь. Дополнительная строка 1865 помогает определить программу, которой принадлежит PID из 1864.</figcaption></figure></details><p>Максимальный номер с меткой равен 8529. В файле доступа есть ещё 8530. Ближайшее к <code>su</code> обращение пропадает, если выбрать только размеченные строки. Одно совпадение с разметкой добавляет основание проверить 8529. Причинный переход между HTTP и процессом остаётся открытым.</p>
+<p>Чтобы проверить себя, представьте, что метки 8529 и 8530 поменяли местами. Изменились бы интервалы, PID и терминалы? Нет. Изменился бы повод обратить внимание на один из запросов. Это и есть граница такого свидетельства.</p>
+</details>
+</div>
+<fieldset class="question"><legend>Какое дополнительное свидетельство сильнее всего прояснит H1?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="six-label">Ещё одна отметка HTTP 200</label><p class="feedback" role="status">Это ещё один ответ сервера. Для связи с программой нужна дополнительная информация.</p>
+<label><input autocomplete="off" type="radio" name="six-label">Связь ID запроса с обработчиком и событиями создания процессов</label><p class="feedback good" role="status">Верно. Теперь можно проследить, запускался ли su из цепочки обработки запроса.</p>
+<label><input autocomplete="off" type="radio" name="six-label">Совпадение всех пользовательских имён</label><p class="feedback" role="status">Имя учётной записи может относиться к разным сеансам.</p></div></fieldset>
+<p class="checkpoint">Сформулируйте двумя предложениями, что вы изменили после сверки и что сохранили. Если решение осталось прежним, поясните почему. Исходный текст зафиксирован отдельно.</p>
+<div class="iv-noteline"><div data-iv-note="after"></div><div data-iv-finish="7"></div></div>
 </section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод для дежурного аналитика</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab06/conclusion.txt
+<section id="step8">
+<h2><span>08</span>Передайте дело следующей смене<small>30 мин</small></h2>
+<p>Представьте, что у следующей смены есть десять минут до разговора с владельцем узла. В первом предложении назовите действие, которое предлагаете выполнить сейчас. В следующих разделах объясните основания, границы уверенности и ожидаемый результат.</p>
+<h3>Семь коротких разделов</h3>
+<p>В каждом поле достаточно нескольких точных предложений. Пишите так, чтобы другой человек мог открыть те же строки и проверить вашу логику. Для просмотра предыдущих ответов нажмите <strong>Мои заметки</strong>. Черновик сохраняется после каждого изменения.</p>
+<div class="iv-coach"><div class="iv-title">Помощь наставника</div>
+<details><summary>1 · Куда посмотреть</summary>
+<p>Начните с наблюдения, которое сможете защитить даже без разметки. Затем добавьте наиболее важное неизвестное. Если времени хватит только на одну проверку, какая из них сильнее всего изменит дальнейшие действия?</p>
+</details>
+<details><summary>2 · Вспомнить теорию</summary>
+<p>Решение должно следовать из фактов. Отделите срочную проверку от предложения на будущее. Если хотите улучшить журналирование, назовите недостающее поле, где оно должно появиться и каким безопасным тестом проверить результат. Изменять настройки стенда в этой работе не требуется.</p>
+<p>Сопоставляйте каждую меру с проблемой. Например, при потере связи между двумя службами можно вести общий идентификатор операции и проверять его по разрешённому тестовому обращению. При обсуждении хранения запрашивайте только необходимые поля.</p>
+</details>
+<details><summary>3 · Пройти по шагам</summary>
+<h3>Пример на другом событии · очередь печати</h3>
+<div class="table-wrap"><table><thead><tr><th>Часть</th><th>Пример формулировки</th></tr></thead>
+<tbody><tr><td>Решение</td><td>Сначала сохранить журнал очереди до его ротации. Проверить задание 27.</td></tr>
+<tr><td>Факты</td><td>В 10:00 документ открыт, в 10:01 очередь приняла задание 27. Время обеих систем приведено к UTC.</td></tr>
+<tr><td>Связи</td><td>Одинаковое имя пользователя и близость времени поддерживают связь. ID документа не записан.</td></tr>
+<tr><td>Альтернатива</td><td>Из второго окна могли отправить другой документ.</td></tr>
+<tr><td>Ограничения</td><td>Очередь зарегистрировала приём. Завершение печати ещё не проверено.</td></tr>
+<tr><td>Проверка</td><td>Запросить у приложения ID документа и задания, у принтера — исход выполнения задания 27.</td></tr>
+<tr><td>Рекомендации</td><td>Сохранять ID задания в приложении. На пробной странице сверить идентификаторы в обеих системах.</td></tr></tbody></table></div>
+<p>При работе через Mousepad откройте файл командой ниже и перенесите названия семи разделов. Заполните их последовательно, сохраните через <strong>Ctrl+S</strong>. При работе в браузере используйте форму под подсказками и перенесите загрузку в папку отчёта по примеру CSV.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab06/conclusion.txt
+</code></pre></div></details>
+<details><summary>4 · Разобрать результат</summary>
+<p>Самопроверка. В разделе фактов найдите два номера веб-строк и два интервала. В разделе связей укажите, откуда взяты терминал и имя программы. В разделе ограничений оставьте хотя бы один нерешённый вопрос. Для каждой из двух следующих проверок назовите поле и ожидаемый результат.</p>
+<p>Избегайте утверждения «атака доказана», если вся опора — близкое время. Уточните факт, который позволяет действовать уже сейчас, например подтверждённое открытие сеанса. Полный разбор откройте после собственного ответа.</p>
+</details>
+</div>
+<div class="iv-box"><div class="iv-title">Заключение по INC-2022-0124 <span class="iv-badge" data-iv-written></span></div>
+<div class="iv-report" data-iv-report></div>
+<div class="iv-tools"><button type="button" class="iv-btn iv-primary" data-iv-conclusion>Скачать conclusion.txt</button><button type="button" class="iv-btn" data-iv-open>Мои заметки</button></div>
+<div role="status" class="iv-status" data-iv-report-note></div></div>
+<h3>Последняя проверка перед передачей</h3>
+<p>Если вы скачали вывод, в Thunar перенесите его в ту же папку, что и таблицу. Сохраните прежнюю копию, если там уже есть ваши записи. Проверьте имена и содержимое файлов на диске. Команды ниже только читают данные.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+d=~/Workspace/reports/lab06
+ls -l "$d/timeline.csv" "$d/conclusion.txt"
+python3 -m tools.analysis.check_timeline
+cat "$d/conclusion.txt"
 </code></pre></div>
-<p>Напишите короткое заключение. Начните с решения, что проверять первым. Дежурному нужны основания для следующего действия.</p>
-<ol>
-<li><strong>Факты.</strong> Приведите номера строк и время обоих запросов, два интервала до <code>su</code> и основание для выбора UTC в <code>auth.log</code>. Укажите, чем ограничено наблюдение за Apache.</li>
-<li><strong>Связи.</strong> Покажите, как в Audit подтверждается открытие сеанса. Назовите следующее событие и объясните, насколько уверенно можно связать его с этим сеансом.</li>
-<li><strong>Версия.</strong> Сопоставьте первоначальное предположение с метками. Что осталось неизвестным? Какое другое объяснение совместимо с теми же фактами?</li>
-<li><strong>Проверка.</strong> Назовите два конкретных источника или поля и поясните, какую часть цепочки восстановит каждый.</li>
-</ol>
-<p>Сохраните текст через <strong>Ctrl+S</strong>. Проверьте, что в <code>~/Workspace/reports/lab06/</code> лежат заполненный <code>timeline.csv</code> и <code>conclusion.txt</code>. Откройте разбор после того, как сформулировали собственный вывод.</p>
+<p><code>ls -l</code> покажет размер и дату изменения. Проверьте, что оба файла непустые. Прочитайте вывод <code>cat</code>. Для CSV нужна проверка семи событий без ошибок. Если открылась старая версия, сверьте папку загрузок, имена и время изменения. Повторная выгрузка из браузера может получить номер в имени.</p>
+<p class="checkpoint">Сравните свою работу с <a href="#answer">разбором наставника</a>. Сохраните заметки, затем отметьте работу выполненной в портале. Вы завершили расследование семестрового мини-курса. На другом наборе повторите главный вопрос этой смены. Какая запись могла бы изменить ваше решение?</p>
+<div class="iv-noteline"><div data-iv-finish="8"></div></div>
 </section>
-<details id="answer"><summary>Разбор работы<small>Почему ближайший запрос и последний запрос с меткой оказались разными</small></summary><div class="answercontent"><h3>Что говорят часы</h3>
+<details id="answer"><summary>Разбор работы<small>Сверьте свой вывод и основания для проверки</small></summary><div class="answercontent">
+<h3>Как оценить собственный разбор</h3>
+<p>Вариант ниже показывает один способ расставить приоритеты. Если вы выбрали другое действие, проверьте, указаны ли наблюдение, исходная строка, риск промедления и условие, при котором решение пришлось бы изменить. «Не установлено» допустимо, когда названо недостающее доказательство.</p>
+<h3>Что говорят часы</h3>
 <p>Оба запроса поступили 24 января 2022 года. В таблице показано время UTC и интервал от каждого запроса до сообщения <code>su</code> в 04:37:40. В <code>auth.log</code> год и смещение отсутствуют. Мы приняли их по данным Audit, поскольку совпали день, время до секунды, PID, имя пользователя и терминал.</p>
 <div class="table-wrap evidence"><table>
 <thead>
@@ -280,6 +666,20 @@ unzip -p &quot;$z&quot; &quot;$labels/$web&quot; |
 <p>Возможно, запрос 8530 был обычным обращением, а смену пользователя инициировали в ранее открытом сеансе. Для проверки нужен журнал приложения, в котором <strong>идентификатор запроса связан с PID обработчика</strong>. Затем по <strong>PID и PPID при создании процессов</strong> можно проверить, есть ли цепочка от обработчика до <code>su[27950]</code> и далее до <code>sudo[27966]</code>.</p>
 </div></details>
 <footer><h3>Материалы курса</h3><p>Источник — Max Landauer, Florian Skopik, Maximilian Frank, Wolfgang Hotwagner, Markus Wurzenberger и Andreas Rauber. <a href="https://doi.org/10.5281/zenodo.5789064">AIT Log Data Set V2.0</a>. Выборка и адаптированные фрагменты распространяются по лицензии <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Для занятия выбраны поля журналов одного узла, добавлены номера строк, время UTC и расчёт интервалов. Описание и условия находятся в <code>~/LinuxAnalysisCTI/datasets/public/ait-v2/LICENSE.md</code>.</p>
+<h3>Хочу разобраться глубже</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1918.html#section-3">RFC 1918 · диапазоны частных адресов</a> · <a href="https://httpd.apache.org/docs/2.4/logs.html">Apache · журналы и поля</a> · <a href="https://man7.org/linux/man-pages/man1/su.1.html">su</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man8/sudo.8.html">sudo</a> · <a href="https://man7.org/linux/man-pages/man1/ps.1.html">ps</a> · <a href="https://man7.org/linux/man-pages/man1/pstree.1.html">pstree</a></p>
+<p>Откройте один источник и проверьте своё объяснение поля. Без сети используйте <code>man ps</code> или <code>man su</code>. Для поиска нажмите <code>/</code>, введите слово и нажмите <strong>Enter</strong>. Выйдите клавишей <code>q</code>. Внешние ссылки нужны только для углублённого чтения.</p>
 </footer>
-</main></div>
+</main>
+<dialog class="iv-drawer" id="iv-drawer" aria-labelledby="iv-book-title">
+<div class="iv-title"><span id="iv-book-title">Блокнот аналитика</span><button type="button" class="iv-btn" data-iv-close autofocus>Закрыть ×</button></div>
+<div class="iv-tools"><strong>INC-2022-0124</strong><span class="iv-badge" data-iv-progress></span></div>
+<div class="iv-status" data-iv-status></div>
+<div class="iv-tools iv-start"><button class="iv-btn iv-primary" type="button" data-iv-download>Скачать заметки TXT</button><button class="iv-btn" type="button" data-iv-backup>Скачать копию JSON</button>
+<button class="iv-btn" type="button" data-iv-restore>Открыть копию</button><input type="file" accept=".json,application/json" data-iv-file aria-label="Копия блокнота"></div>
+<div class="iv-status" role="status" data-iv-transfer></div>
+<details><summary>Как перенести работу</summary><p>Скачайте копию перед перерывом. В другой вкладке или в Xubuntu откройте шестую работу, выберите «Мои заметки» и «Открыть копию». Укажите свой файл lab06.json. Подтверждение заменит данные этой работы. Перед заменой сохраните прежнюю копию.</p><p>TXT подходит для чтения. JSON восстанавливает записи, порядок, поля карточек, оценки пар, отметки и черновик вывода. Страница курса и отдельная методичка могут хранить данные раздельно.</p></details>
+<details open><summary>Что уже проверено</summary><div data-iv-list></div></details>
+<div data-iv-notes></div><details><summary>Новая попытка</summary><p>Сначала сохраните копию JSON. При новой попытке блокнот и ответы этой работы в браузере очищаются. Скачанные файлы остаются у вас.</p><button class="iv-btn" type="button" data-iv-fresh>Начать заново</button></details><p class="iv-sub">Уточняйте оценки пар на шаге 6 и текст заключения на шаге 8. Скачиваемые заметки включают и эти записи.</p></dialog>
+</div>
 <dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

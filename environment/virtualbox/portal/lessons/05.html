@@ -66,22 +66,89 @@ header p,section p,li,.visual figcaption{max-width:92ch}.visual figcaption{margi
 #answer summary{display:list-item}#answer summary small{display:block;font-weight:400;margin:2px 0 0 20px}
 @media(max-width:570px){#answer td{min-width:auto}#answer .table-wrap{overflow:auto}#answer th,#answer td{padding:7px;white-space:nowrap}#answer summary small{margin-left:0}#answer summary{padding:14px}.visual summary{line-height:1.4}.visual figure{margin-top:12px}}
 @media print{.visual{break-inside:avoid}.visual .zoom img{width:auto;max-height:105mm}#answer .table-wrap{overflow:visible}}
+
+/* PRACTICE */
 </style>
 <div class="page">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
 
-<nav aria-label="Содержание"><div class="group">Два журнала</div><a href="#step1"><span>01</span>Архив и бланк</a><a href="#step2"><span>02</span>Смена пользователя</a><a href="#step3"><span>03</span>Linux Audit</a><div class="group">Время и таблица</div><a href="#step4"><span>04</span>UTC и Москва</a><a href="#step5"><span>05</span>Девять полей</a><a href="#step6"><span>06</span>Проверка CSV</a><div class="group">Результат</div><a href="#step7"><span>07</span>Метки AIT</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+<nav aria-label="Содержание">
+<div class="group">Записи двух систем</div>
+<a href="#step1"><span>01</span>Кто и где работает</a>
+<a href="#step2"><span>02</span>Узел и auth.log</a>
+<a href="#step3"><span>03</span>События Audit</a>
+<div class="group">Доказательства</div>
+<a href="#step4"><span>04</span>Проверка времени</a>
+<a href="#step5"><span>05</span>Таблица фактов</a>
+<a href="#step6"><span>06</span>Сверка записей</a>
+<div class="group">Проверка версии</div>
+<a href="#step7"><span>07</span>Разметка AIT</a>
+<a href="#step8"><span>08</span>Вывод для смены</a>
+</nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
 <main id="top">
 <header><div class="eyebrow">Лабораторная работа 05 <b>·</b> Xubuntu в VirtualBox</div>
 <h1>Смена пользователя в auth.log и Linux Audit</h1>
-<p><strong>За одну секунду о сеансе сообщили два процесса. Сколько раз сменился пользователь?</strong> Сначала восстановите последовательность действий по журналам. Затем проверьте, как этот эпизод отметили авторы учебной сети AIT.</p>
-<p>Войдите в Xubuntu под именем <code>student</code>. Откройте тот же архив узла <code>intranet_server</code>, с которым вы работали в лабораторной №4. Менять пользователя в своей виртуальной машине не нужно.</p>
-<p>В папке <code>~/Workspace/reports/lab05/</code> сохраните таблицу <code>audit.csv</code> и короткий вывод <code>conclusion.txt</code>. В таблице оставьте исходные отметки времени рядом с переводом в UTC.</p>
-
+<p>В одном журнале написано, что смена пользователя прошла успешно. В другом за ту же секунду появились четыре события. <strong>Сколько раз пользователь сменил учётную запись и кто открыл сеанс?</strong> Проверьте версии по полям двух журналов.</p>
+<div class="schedule"><span><b>Часть 1</b> · От своего терминала к Audit · 85 мин</span><span><b>Часть 2</b> · Время, доказательства и разметка · 75 мин</span></div>
+<p>Выполните безопасный опыт под своей учётной записью <code>student</code>, затем перейдите к архиву AIT. На своей машине менять пользователя, правила аудита или права доступа не требуется. Записи AIT изучаем как текст. Все основные материалы доступны без сети.</p>
+<p>В <code>~/Workspace/reports/lab05/</code> сохраните <code>audit.csv</code> и своё объяснение в <code>conclusion.txt</code>. После шага 3 удобно сделать перерыв. Запишите пути журналов и номера исходных строк.</p>
 </header>
-<section id="step1"><h2><span>01</span>Проверьте архив и подготовьте бланк</h2><p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Разверните окно, чтобы длинные записи помещались по ширине. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>.</p>
+
+<section id="step1">
+<h2><span>01</span>Различите пользователя, процесс и терминал<small>25 мин</small></h2>
+<p><strong>Учётная запись</strong> определяет, от чьего имени выполняется программа. Её числовое обозначение — UID. У одной записи может быть сразу несколько запущенных программ. <strong>Процесс</strong> — работающий экземпляр программы. У него есть номер PID и номер родительского процесса PPID. <strong>Терминал</strong> связывает сеанс ввода и вывода с процессами. Один терминал можно увидеть у нескольких процессов.</p>
+<h3>Узнайте свои значения</h3>
+<p>Откройте терминал через <strong>Ctrl+Alt+T</strong>. Перед запуском предположите, совпадут ли числа, которые покажут <code>id -u</code> и <code>echo "$$"</code>. Работайте в одном окне. Повторять числа из учебного примера на своей машине не требуется.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">whoami
+id
+id -u
+tty
+echo "$$"
+ps -p "$$" -o pid,ppid,uid,user,tty,comm
+</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Фрагмент</th><th>Ожидаемое наблюдение</th></tr></thead>
+<tbody><tr><td><code>id</code> и <code>id -u</code></td><td>Первый вывод содержит UID пользователя, GID основной группы и список групп. Второй показывает числовой идентификатор действующего пользователя.</td></tr>
+<tr><td><code>tty</code></td><td>В графическом терминале вы увидите путь вроде <code>/dev/pts/0</code>. Номер может отличаться. Это виртуальный терминал внутри сеанса.</td></tr>
+<tr><td><code>$$</code> и <code>-p</code></td><td>Оболочка подставляет свой PID. Параметр <code>-p</code> просит ps показать только этот процесс.</td></tr>
+<tr><td><code>-o</code></td><td>Задаёт состав и порядок столбцов. Сравните <code>UID</code> с выводом <code>id -u</code>, а <code>USER</code> с выводом <code>whoami</code>. Поле <code>tty</code> на снимке подписано <code>TT</code>. В нём путь к терминалу указан без <code>/dev/</code>. В столбце <code>COMMAND</code> видно имя программы.</td></tr></tbody></table></div>
+<h3>Создайте второй процесс без смены пользователя</h3>
+<p>Выпишите PID своей оболочки. Следующая команда запускает ещё один Bash. После <code>-c</code> он выполнит текст в одинарных кавычках. Благодаря кавычкам <code>$$</code> раскрывается внутри новой оболочки. После вывода она завершится и управление вернётся в исходный терминал.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">bash -c 'ps -p "$$" -o pid,ppid,uid,user,tty,comm; echo "child=$$"'
+echo "parent=$$"
+</code></pre></div>
+<ol><li>Найдите значение <code>child</code> в столбце <code>PID</code> второй таблицы. Прочитайте соседнее число в <code>PPID</code>. Где оно встречается в первой таблице? Сверьте его со строкой <code>parent</code>.</li>
+<li>Сравните имя пользователя, UID и терминал у обеих оболочек. Предскажите, какие значения изменятся при следующем запуске. Повторите только блок с <code>bash -c</code> в том же окне и проверьте прогноз.</li>
+<li>Представьте, что одной учётной записью пользуются несколько человек. Можно ли по полю <code>USER</code> установить, кто из них ввёл команду?</li></ol>
+<details class="visual"><summary>Найти родительский процесс по двум таблицам ps</summary>
+<figure style="max-width:568px"><button type="button" class="zoom" aria-label="Увеличить снимок терминала с двумя процессами Bash"><img width="568" height="170" alt="В первой таблице PID 16736 и PPID 3477. Во второй PID 17703 и PPID 16736. Обе строки содержат UID 1000, имя student, терминал pts/0 и команду bash." src="images/parent-child.svg"></button><figcaption>Сначала прочитайте только две таблицы <code>ps</code>. Строки <code>child</code> и <code>parent</code> оставьте для самопроверки.</figcaption></figure>
+<fieldset class="question"><legend>Какой PID у непосредственного родителя процесса 17703 на снимке?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="ps-parent">3477</label><p class="feedback" role="status">Это родитель первой оболочки с PID 16736. Вы поднялись на один уровень выше, чем нужно. Прочитайте PPID в строке с PID 17703.</p>
+<label><input autocomplete="off" type="radio" name="ps-parent">16736</label><p class="feedback good" role="status">Верно. Число 16736 стоит в столбце PPID у второй оболочки и в столбце PID у первой. Если так же прочитать PPID первой оболочки, получится вся видимая цепочка от родителя к потомкам — 3477 → 16736 → 17703.</p>
+<label><input autocomplete="off" type="radio" name="ps-parent">17703</label><p class="feedback" role="status">Это PID самой дочерней оболочки. Сдвиньтесь на один столбец вправо к PPID и найдите это число среди PID в первой таблице.</p></div></fieldset>
+<p>Если скрыть PPID в обеих таблицах, останутся два процесса <code>bash</code> пользователя <code>student</code> в терминале <code>pts/0</code>. Такие же совпадения возможны и у двух процессов, которые одна оболочка запустила по очереди. По общему пользователю и терминалу нельзя определить, какой процесс запустил другой.</p>
+</details>
+<details class="rescue"><summary>Если не видите ожидаемую пару</summary>
+<p>Выполните оба блока в одном окне в обычном терминале Xubuntu. Не подменяйте внешние одинарные кавычки двойными. Иначе подстановка номера может произойти раньше. <code>ps</code> показывает состояние в момент чтения. После окончания команды дочерняя оболочка исчезает.</p>
+</details>
+<h3>Отделите текст от полей, добавленных системой</h3>
+<p>Повторим опыт с <code>logger</code> из первой работы. Своё сообщение содержит PID оболочки, которую вы видите в терминале. Проверьте, какой процесс отправит его в журнал. Какой PID ожидаете в поле <code>_PID</code>?</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tag="cti-process-$(date +%s)"
+echo "shell=$$"
+logger -t "$tag" "shell=$$ practice"
+journalctl -b -t "$tag" -n 1 -o verbose --no-pager
+</code></pre></div>
+<p>Найдите <code>MESSAGE</code>, <code>_PID</code>, <code>_UID</code> и, если доступно, <code>_COMM</code>. Подчеркните, какую часть вы сами могли изменить, заменив строку в кавычках. Если вывод ещё пуст, повторите только чтение через несколько секунд и проверьте <code>echo "$tag"</code>. Пропущенное поле так и отметьте.</p>
+<fieldset class="question"><legend>В MESSAGE написано shell=840, а в _PID стоит 955. В чём может быть дело?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="shell">Запись испорчена</label><p class="feedback" role="status">Сравните, кто создал строку, а кто доставил сообщение.</p>
+<label><input autocomplete="off" type="radio" name="shell">Номер оболочки передан в тексте, а журнал зафиксировал отправителя</label><p class="feedback good" role="status">Верно. Оболочка подставила свой PID, затем программа logger отправила подготовленный текст.</p>
+<label><input autocomplete="off" type="radio" name="shell">Сменился пользователь</label><p class="feedback" role="status">Смена PID сама по себе ничего не говорит об изменении UID.</p></div></fieldset>
+<p class="checkpoint"><strong>Переход к расследованию.</strong> В заметках достаточно одной фразы о том, что сохранилось при создании дочернего процесса. В таблицу AIT свои локальные значения не переносите.</p>
+</section>
+<section id="step2">
+<h2><span>02</span>Найдите переход между учётными записями<small>30 мин</small></h2>
+<h3>Найдите узел и исходные журналы</h3>
+<p>Исследователи AIT сохранили данные нескольких систем. Нужен один узел — <code>intranet_server</code>. Внутри его исходных строк имя выглядит как <code>intranet-server</code>. Перед сравнением полей проверим происхождение файлов.</p>
+<p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Разверните окно, чтобы длинные записи помещались по ширине. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Работайте без <code>sudo</code>.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 mkdir -p ~/Workspace/reports/lab05
 if [ ! -e ~/Workspace/reports/lab05/audit.csv ]; then
@@ -108,9 +175,18 @@ fi
 </tr>
 </tbody>
 </table></div>
-<p>До шага 7 используйте только журналы из каталога <code>gather</code>. Папка <code>labels</code> понадобится для проверки вашей версии.</p>
-</section>
-<section id="step2"><h2><span>02</span>Найдите смену пользователя в auth.log</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+<p>До шага 7 используйте только журналы из каталога <code>gather</code>. Папка <code>labels</code> понадобится для проверки вашей версии.</p><p>В каталоге <code>gather</code> лежат исходные записи. Сначала найдите файлы сами. Команда ниже показывает только оглавление архива и отбирает пути с одним фрагментом имени. Выпишите путь к журналу аутентификации и путь к журналу аудита.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">z=datasets/public/ait-v2/samples/intranet-server.zip
+unzip -Z1 "$z" | grep -F 'gather/'
+head -n 12 datasets/public/ait-v2/README.md
+</code></pre></div>
+<p>Вспомните назначение двух файлов с <code>apache2</code> из предыдущей работы. Какие два оставшихся подходят для проверки учётной записи? Обратите внимание, что у одного из них есть дополнительная папка. Почему нельзя выписать просто «строка 145», потеряв имя файла?</p>
+<details class="rescue"><summary>Публикация и учебный ZIP</summary>
+<p>При наличии интернета откройте <a href="https://zenodo.org/records/5789064">описание AIT v2_0</a> и найдите <code>russellmitchell.zip</code>. Размер полной выгрузки около 7,1 ГБ. Объясните, почему нельзя сравнивать её контрольную сумму с учебным ZIP. Для работы хватает подготовленного фрагмента с четырьмя журналами одного узла и четырьмя файлами разметки. Эти данные находятся в разных каталогах.</p>
+</details>
+<h3>Кто и в какую учётную запись перешёл</h3>
+<p>Программа <code>su</code> позволяет запустить сеанс под другой учётной записью. PAM — набор механизмов, которыми программы пользуются для проверки пользователя и работы с сеансами. Служба <code>systemd-logind</code> ведёт учёт сеансов. В журнале у каждой программы может быть свой номер процесса.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 z=datasets/public/ait-v2/samples/intranet-server.zip
 logs=AIT-v2.0/gather/intranet_server/logs
 unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | nl -ba -w3 -s '  ' | sed -n '145,148p'
@@ -121,8 +197,20 @@ unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | nl -ba -w3 -s '  ' | sed -n
 <li>Найдите в строках 146 и 147 терминал и идентификатор пользователя (UID). Сравните имена программ и номера процессов (PID) в квадратных скобках в строках 145–148.</li>
 <li>Кто сообщил об открытии сеанса в строке 147? Какой процесс зарегистрировал новый сеанс в строке 148?</li>
 </ol>
-<details class="visual"><summary>Сверить строки 145–148 в auth.log</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить строки 145–148 в auth.log"><img alt="Три сообщения su с PID 27950 и одно сообщение systemd-logind с PID 957 о сеансе c1 пользователя jhall." src="images/auth-su.svg"></button><figcaption>Сравните <code>su[27950]</code> и <code>systemd-logind[957]</code>. Время и имя пользователя совпадают, а сообщения исходят от разных процессов.</figcaption></figure></details></section>
-<section id="step3"><h2><span>03</span>Разберите четыре записи Linux Audit</h2><p>Продолжайте в том же терминале. Если открыли новое окно, сначала повторите команды шага 2.</p>
+<details class="visual"><summary>Сверить строки 145–148 в auth.log</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить строки 145–148 в auth.log"><img alt="Три сообщения su с PID 27950 и одно сообщение systemd-logind с PID 957 о сеансе c1 пользователя jhall." src="images/auth-su.svg"></button><figcaption>Сравните <code>su[27950]</code> и <code>systemd-logind[957]</code>. Время и имя пользователя совпадают, а сообщения исходят от разных процессов.</figcaption></figure></details><div class="inspect"><div class="tokens"><small>Как прочитать строку 145 · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">Jan 24 04:37:40</button><button type="button" class="gap" data-field="k1" aria-pressed="false">intranet-server</button><button type="button" class="gap" data-field="k2" aria-pressed="false">su[27950]</button><button type="button" class="gap" data-field="k3" aria-pressed="false">Successful su</button><button type="button" class="gap" data-field="k4" aria-pressed="false">for jhall</button><button type="button" class="gap" data-field="k5" aria-pressed="false">by www-data</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0">Видны день и часы до секунды. Часовой пояс и год проверим по другому источнику.</p>
+<p data-explain="k1" hidden>Имя узла в записи. Сопоставьте с путём к выбранной машине.</p>
+<p data-explain="k2" hidden>Имя программы и PID в этой системе. У системной службы в строке 148 другой PID.</p>
+<p data-explain="k3" hidden>Результат перехода по записи su. Правомерность действий устанавливают отдельно.</p>
+<p data-explain="k4" hidden>Учётная запись, в которой открывают сеанс.</p>
+<p data-explain="k5" hidden>От чьего имени начат переход. Имя сервисной учётной записи не устанавливает личность человека.</p></div></div>
+<fieldset class="question"><legend>Какую дополнительную строку стоит привести для проверки направления перехода?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="direction">146 с парой www-data:jhall</label><p class="feedback good" role="status">Верно. Сопоставьте порядок имён с for и by, а терминал с последующими событиями.</p>
+<label><input autocomplete="off" type="radio" name="direction">Только 148 с именем jhall</label><p class="feedback" role="status">Эта запись показывает новый сеанс. Для установления исходной записи нужно ещё одно поле.</p></div></fieldset>
+<p class="checkpoint"><strong>До открытия Audit</strong> запишите версию одной фразой. Оставьте в ней два имени, время в исходном виде, терминал и PID программы. Заранее укажите одно поле, которое могло бы опровергнуть эту связь.</p>
+</section>
+<section id="step3">
+<h2><span>03</span>Восстановите этапы по событиям Audit<small>30 мин</small></h2>
+<p>Подсистема Linux Audit регистрирует события, связанные с работой системы и пользователей. В файле <code>audit.log</code> встречаются структурированные пары «имя поля и значение». Одно событие Audit может иметь несколько записей с общей отметкой и серийным номером. Одна операция пользователя, в свою очередь, может вызвать несколько разных событий.</p>
+<p>Продолжайте в том же терминале. Если открыли новое окно, сначала повторите команды шага 2.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">unzip -p &quot;$z&quot; &quot;$logs/audit/audit.log&quot; | nl -ba -w4 -s '  ' |
   sed -n '1860,1863p' | sed 's/ msg=/\n      msg=/2'
 </code></pre></div>
@@ -158,8 +246,43 @@ unzip -p &quot;$z&quot; &quot;$logs/auth.log&quot; | nl -ba -w3 -s '  ' | sed -n
 </tbody>
 </table></div>
 <p>Найдите минимум три признака, связывающих эти записи с <code>auth.log</code>. Проверьте, отличаются ли первые два события, если их время и PID совпадают. Какое поле позволяет их различить?</p>
-<details class="visual"><summary>Сверить поля и границы записей 1860–1863</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить поля и границы записей 1860–1863"><img alt="Четыре события одного процесса. В первых двух записях совпадают доли секунды .603 и различаются номера 2226 и 2227." src="images/audit-su.svg"></button><figcaption>Проверьте <code>acct</code>, <code>exe</code> и <code>terminal</code> во второй части каждой записи. В последней строке найдите операцию открытия сеанса и её результат.</figcaption></figure></details></section>
-<section id="step4"><h2><span>04</span>Согласуйте время двух журналов</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity | grep -E '^ *(14[5-8]|186[0-3]) '
+<details class="visual"><summary>Сверить поля и границы записей 1860–1863</summary><figure style="max-width:929px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить поля и границы записей 1860–1863"><img alt="Четыре события одного процесса. В первых двух записях совпадают доли секунды .603 и различаются номера 2226 и 2227." src="images/audit-su.svg"></button><figcaption>Проверьте <code>acct</code>, <code>exe</code> и <code>terminal</code> во второй части каждой записи. В последней строке найдите операцию открытия сеанса и её результат.</figcaption></figure></details><h3>Прочитайте цепочку действий</h3>
+<p>Внутри <code>msg=audit(1642999060.603:2226)</code> перед двоеточием находится время, после него номер события. У одной и той же миллисекунды может оказаться несколько номеров. Более поздние номер и время нужно проверять вместе с узлом и содержанием.</p>
+<div class="table-wrap"><table><thead><tr><th>Этап в этом журнале</th><th>Смысл</th><th>Поле для сверки</th></tr></thead>
+<tbody><tr><td>USER_AUTH</td><td>Проверка подлинности</td><td><code>op=PAM:authentication</code></td></tr>
+<tr><td>USER_ACCT</td><td>Проверка условий использования учётной записи</td><td><code>op=PAM:accounting</code></td></tr>
+<tr><td>CRED_ACQ</td><td>Установка данных, необходимых для работы в новом контексте</td><td><code>op=PAM:setcred</code></td></tr>
+<tr><td>USER_START</td><td>Открытие сеанса</td><td><code>op=PAM:session_open</code></td></tr></tbody></table></div>
+<p><code>res=success</code> описывает результат каждого отдельного этапа. Сопоставьте <code>uid=33</code> с <code>uid=33</code> в строке 147 и <code>acct="jhall"</code> с именем после <code>for</code>. Таблица локальных пользователей Xubuntu относится к другой системе. Для идентификации UID используйте свидетельства именно узла AIT.</p>
+<details class="rescue"><summary>Почему uid, auid и acct могут различаться</summary>
+<p><code>uid</code> здесь указывает числовую учётную запись процесса. <code>acct</code> в сообщении PAM обозначает учётную запись, с которой выполняется проверка. <code>auid</code> предназначен для идентификатора исходного входа. У этих записей <code>auid=4294967295</code> — значение не задано. Восстановить по нему имя человека нельзя. Поле <code>ses</code> в данном фрагменте также не помогает различать сеансы.</p>
+</details>
+<h3>Тренажёр · какие строки потеряет фильтр</h3>
+<p>В таблице сохранены только явно видимые в каждой записи признаки. Для терминала используем короткую запись <code>pts/1</code> и для <code>/dev/pts/1</code>. Выберите признак PID и значение 27950. Затем попробуйте ID и 2229, затем терминал и pts/1. Пары разных типов вводятся намеренно, чтобы проверить, что произойдёт при ошибочном выборе поля.</p>
+<div class="exercise" data-exercise="audit"><p class="task">Укажите поле и значение для точного поиска</p>
+<div class="controls"><label>Поле<select autocomplete="off"><option value="pid">PID</option><option value="serial">ID события Audit</option><option value="terminal">Терминал</option><option value="all">Все строки</option></select></label>
+<label>Значение<select autocomplete="off"><option value="27950">27950</option><option value="957">957</option><option value="2229">2229</option><option value="pts/1">pts/1</option></select></label><button type="button" class="clear" data-reset-exercise>Сбросить</button></div>
+<div class="table-wrap"><table><thead><tr><th>Строка</th><th>Программа или этап</th><th>PID</th><th>ID</th><th>Терминал</th><th>Отбор</th></tr></thead>
+<tbody><tr data-row="145" data-pid="27950"><td>145</td><td>su</td><td>27950</td><td>—</td><td>—</td><td>·</td></tr>
+<tr data-row="146" data-pid="27950" data-terminal="pts/1"><td>146</td><td>su</td><td>27950</td><td>—</td><td>pts/1</td><td>·</td></tr>
+<tr data-row="147" data-pid="27950"><td>147</td><td>su</td><td>27950</td><td>—</td><td>—</td><td>·</td></tr>
+<tr data-row="148" data-pid="957"><td>148</td><td>systemd-logind</td><td>957</td><td>—</td><td>—</td><td>·</td></tr>
+<tr data-row="1860" data-pid="27950" data-serial="2226" data-terminal="pts/1"><td>1860</td><td>USER_AUTH</td><td>27950</td><td>2226</td><td>pts/1</td><td>·</td></tr>
+<tr data-row="1861" data-pid="27950" data-serial="2227" data-terminal="pts/1"><td>1861</td><td>USER_ACCT</td><td>27950</td><td>2227</td><td>pts/1</td><td>·</td></tr>
+<tr data-row="1862" data-pid="27950" data-serial="2228" data-terminal="pts/1"><td>1862</td><td>CRED_ACQ</td><td>27950</td><td>2228</td><td>pts/1</td><td>·</td></tr>
+<tr data-row="1863" data-pid="27950" data-serial="2229" data-terminal="pts/1"><td>1863</td><td>USER_START</td><td>27950</td><td>2229</td><td>pts/1</td><td>·</td></tr></tbody></table></div>
+<output aria-live="polite">Сначала сделайте прогноз. Измените условие или нажмите «Сбросить» для проверки исходного варианта.</output></div>
+<fieldset class="question"><legend>У двух строк одинаковые pid и время, но номера 2226 и 2227. Как их учитывать?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="audit-id">Удалить вторую как повтор</label><p class="feedback" role="status">Вы потеряете отдельный этап. Сравните type и op.</p>
+<label><input autocomplete="off" type="radio" name="audit-id">Оставить оба события</label><p class="feedback good" role="status">Верно. Они могут относиться к одному действию, но у каждого собственный номер.</p>
+<label><input autocomplete="off" type="radio" name="audit-id">Посчитать два входа</label><p class="feedback" role="status">Найдите, сколько из этих этапов описывают открытие сеанса.</p></div></fieldset>
+<p class="checkpoint"><strong>Перед перерывом.</strong> Сохраните путь к архиву и номера 145–148, 1860–1863. Запишите, какая строка потеряется при жёстком поиске по PID программы su. В новом окне начните с <code>cd ~/LinuxAnalysisCTI</code>. Для повторного чтения архива восстановите переменные из шага 2.</p>
+</section>
+<section id="step4">
+<h2><span>04</span>Установите единую шкалу времени<small>20 мин</small></h2>
+<p>В <code>auth.log</code> нет года и смещения. Audit хранит время Unix — число секунд от начала 1 января 1970 года UTC. После точки находятся доли секунды. Сравним отметки двух источников. Перед переводом убедитесь, что имя узла и другие признаки действительно согласуются.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+</code></pre></div>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity | grep -E '^ *(14[5-8]|186[0-3]) '
 </code></pre></div>
 <p>Программа показывает номера исходных строк и переводит время Unix в UTC. В верхних четырёх строках время осталось в том виде, в каком его записал <code>auth.log</code>. Найдите в них день и время суток. Какие части полной даты отсутствуют?</p>
 <p>Перепроверьте первую отметку Audit двумя способами. Символ <code>@</code> перед числом указывает, что передано время Unix. Параметр <code>-u</code> задаёт UTC, а <code>TZ=Europe/Moscow</code> действует только для второй команды.</p>
@@ -168,8 +291,19 @@ TZ=Europe/Moscow date -d @1642999060.603 '+%FT%T.%3N%:z'
 </code></pre></div>
 <p>Сопоставьте день, время, PID, программу и имя учётной записи. Если они согласуются, укажите, откуда взяли год и на каком основании приняли UTC для этой записи <code>auth.log</code>. Сохраните точность исходной строки до секунды.</p>
 <p>Посчитайте интервал от <code>USER_AUTH</code> до <code>USER_START</code> в миллисекундах. Сначала проверьте, совпадает ли целая часть времени Unix. Только в пределах одной секунды достаточно вычесть трёхзначные доли.</p>
-<details class="visual"><summary>Сравнить время в журналах, UTC и Москве</summary><figure style="max-width:985px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить время в журналах, UTC и Москве"><img alt="В первом событии Audit время 04:37:40.603 UTC соответствует 07:37:40.603 по Москве 24 января 2022 года." src="images/audit-time.svg"></button><figcaption>В <code>auth.log</code> нет долей секунды. Не переносите в него миллисекунды из ближайшего события Audit.</figcaption></figure></details></section>
-<section id="step5"><h2><span>05</span>Откройте audit.csv и заполните пять строк</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab05/audit.csv
+<details class="visual"><summary>Сравнить время в журналах, UTC и Москве</summary><figure style="max-width:985px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сравнить время в журналах, UTC и Москве"><img alt="В первом событии Audit время 04:37:40.603 UTC соответствует 07:37:40.603 по Москве 24 января 2022 года." src="images/audit-time.svg"></button><figcaption>В <code>auth.log</code> нет долей секунды. Не переносите в него миллисекунды из ближайшего события Audit.</figcaption></figure></details><details class="rescue"><summary>Разберите шаблон вывода date</summary>
+<p><code>%F</code> даёт год, месяц и день, буква T отделяет дату от часов. <code>%T</code> выводит часы, минуты и секунды, <code>%3N</code> добавляет три цифры долей секунды. <code>%:z</code> записывает смещение с двоеточием. Вы можете заменить только число после <code>@</code> значением из строки 1863 и сравнить результат с программой курса.</p>
+</details>
+<p>Числа <code>.603</code> и <code>.627</code> находятся в пределах одной целой секунды. Запись <code>04:37:40</code> из auth.log имеет точность до секунды. Записывать для неё выдуманные миллисекунды нельзя. Отдельно отметьте, на чём основано предположение о годе и UTC.</p>
+<fieldset class="question"><legend>Дополнительный случай. Первое событие в 04:37:40.980, второе в 04:37:41.015. Каков интервал?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="milliseconds">965 мс</label><p class="feedback" role="status">Здесь сменилась целая секунда. Найдите сначала расстояние до 41.000.</p>
+<label><input autocomplete="off" type="radio" name="milliseconds">35 мс</label><p class="feedback good" role="status">Верно. До границы оставалось 20 мс, после неё прошло ещё 15.</p>
+<label><input autocomplete="off" type="radio" name="milliseconds">1 035 мс</label><p class="feedback" role="status">Попробуйте вычесть 40,980 из 41,015 как два числа в секундах.</p></div></fieldset>
+<p class="checkpoint"><strong>Самостоятельно.</strong> Расположите четыре вида событий на шкале времени. Какие этапы нельзя упорядочить по одной отметке с точностью до миллисекунд? Какие дополнительные признаки помогут различить их?</p>
+</section>
+<section id="step5">
+<h2><span>05</span>Сохраните исходные поля и обоснования<small>20 мин</small></h2>
+<p>В таблице сохраните и то, что напечатал источник, и перевод к общей шкале времени. Это позволит следующему аналитику перепроверить перевод. В столбец доказательств пишите наблюдаемый признак и его значение для проверки версии.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab05/audit.csv
 </code></pre></div>
 <p>В <strong>Text Import</strong> выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → только Comma</strong>. Снимите <strong>Merge delimiters</strong>, <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Проверьте, что заголовки занимают девять столбцов от <code>file</code> до <code>evidence</code>. Если в файле уже есть данные, выделите все девять столбцов в предпросмотре и задайте <strong>Column type → Text</strong>. Нажмите <strong>OK</strong>.</p>
 <details class="visual"><summary>Сверить открытие пустого бланка audit.csv</summary><figure style="max-width:646px"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить открытие пустого бланка audit.csv"><img alt="Окно Text Import для audit.csv с UTF-8 и единственным разделителем Comma. Внизу девять заголовков." src="images/calc-audit-open.svg"></button><figcaption>У пустого бланка только строка заголовков. Значения времени появятся при заполнении таблицы.</figcaption></figure></details>
@@ -222,17 +356,32 @@ TZ=Europe/Moscow date -d @1642999060.603 '+%FT%T.%3N%:z'
 </table></div>
 <p><strong>При ручном вводе</strong> выделите диапазон <strong>A2:I6</strong>, нажмите <strong>Ctrl+1 → Numbers → Text → OK</strong>. Это сохранит точку, доли секунды и смещение времени.</p>
 <p><strong>При вставке из буфера</strong> подготовьте пять строк без заголовка. Разделяйте поля табуляцией, сохраняя пробелы внутри значений. Выберите <strong>A2 → Ctrl+Shift+V → Use text import dialog</strong>. Оставьте <strong>Separated by → только Tab</strong>. Снимите <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. Щёлкните по заголовку первого столбца предпросмотра, затем с зажатой <strong>Shift</strong> по девятому. Выберите <strong>Column type → Text</strong> для всей группы.</p>
-<details class="visual"><summary>Проверить разделитель и типы полей при вставке</summary><figure style="max-width:1041px"><button type="button" class="zoom" aria-label="Увеличить снимок. Проверить разделитель и типы полей при вставке"><img alt="Фрагмент Text Import. Выбран только Tab, над всеми девятью столбцами стоит Text. Время в каждой строке помещается в одну ячейку." src="images/calc-audit-paste.svg"></button><figcaption>При вставке проверьте пять строк и девять столбцов. В каждой строке исходное время и UTC должны занимать по одной ячейке. Убедитесь, что кириллица читается правильно.</figcaption></figure></details></section>
-<section id="step6"><h2><span>06</span>Проверьте точность и сохраните CSV</h2><p>Выделите столбцы <strong>A–I</strong> и дважды щёлкните по границе между буквами выделенных столбцов. Выберите <strong>C3</strong> и сравните число в строке формул с исходным временем из строки 1860 журнала Audit.</p>
+<details class="visual"><summary>Проверить разделитель и типы полей при вставке</summary><figure style="max-width:1041px"><button type="button" class="zoom" aria-label="Увеличить снимок. Проверить разделитель и типы полей при вставке"><img alt="Фрагмент Text Import. Выбран только Tab, над всеми девятью столбцами стоит Text. Время в каждой строке помещается в одну ячейку." src="images/calc-audit-paste.svg"></button><figcaption>При вставке проверьте пять строк и девять столбцов. В каждой строке исходное время и UTC должны занимать по одной ячейке. Убедитесь, что кириллица читается правильно.</figcaption></figure></details><details class="rescue"><summary>Как выбрать обоснование для столбца I</summary>
+<p>Слабый вариант «Пользователь точно злоумышленник» нельзя подтвердить этими полями. Более точный пример для одного из этапов — «В USER_ACCT указан тот же acct, операция PAM:accounting завершилась успешно». Для остальных строк найдите собственный признак. В строке auth.log отдельно отметьте источник восстановленного года и смещения.</p>
+</details>
+<p class="checkpoint"><strong>Дополнительная сверка.</strong> Отдельно покажите номер строки 1860, номер события 2226 и PID 27950. Объясните, какое значение задаёт положение в файле, какое связывает записи события и какое относится к процессу.</p>
+</section>
+<section id="step6">
+<h2><span>06</span>Проверьте точность записей<small>10 мин</small></h2>
+<p>Проверим две ошибки. При автоформате Calc может скрыть дробную часть времени. Если убрать событие с такой же отметкой, потеряется один из этапов. Проверьте и отображение ячеек, и сохранённый текст.</p>
+<p>Выделите столбцы <strong>A–I</strong> и дважды щёлкните по границе между буквами выделенных столбцов. Выберите <strong>C3</strong> и сравните число в строке формул с исходным временем из строки 1860 журнала Audit.</p>
 <p>Сравните <strong>D3</strong> и <strong>D4</strong>, затем <strong>F3</strong> и <strong>F4</strong>. Если при совпадении времени отличаются номера событий, оставьте обе записи.</p>
 <details class="visual calc-result"><summary>Сверить заполненные ячейки A1:I6</summary><figure class="cells"><button type="button" class="zoom" aria-label="Увеличить снимок. Сверить заполненные ячейки A1:I6"><img alt="В таблице audit.csv пять строк данных. У первых двух событий аудита одинаковое время, разные номера и разные типы." src="images/calc-audit-result.svg"></button><figcaption>У строки 145 в столбце F стоит дефис. Миллисекунды появляются только в четырёх строках Audit. Пояснения в столбце I могут отличаться.</figcaption></figure></details>
 <p>Нажмите <strong>Ctrl+S</strong> и подтвердите <strong>Use Text CSV Format</strong>. Если Calc запросит параметры экспорта, выберите <strong>UTF-8</strong> и <strong>запятую</strong>. Закройте Calc и вернитесь в терминал.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 python3 -m tools.analysis.check_audit
 </code></pre></div>
-<p>Программа читает сохранённый CSV и два исходных журнала. При расхождении она укажет ячейку и предложит, что проверить. В столбце <code>evidence</code> она проверяет только наличие текста. Убедитесь, что каждое пояснение можно подтвердить по журналу.</p>
+<p>Программа читает сохранённый CSV и два исходных журнала. При расхождении она укажет ячейку и предложит, что проверить. В столбце <code>evidence</code> она проверяет только наличие текста. Убедитесь, что каждое пояснение можно подтвердить по журналу.</p><h3>Самопроверка без программы</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">head -n 4 ~/Workspace/reports/lab05/audit.csv
+</code></pre></div>
+<p>Найдите глазами две одинаковые исходные отметки времени. Сравните серийные номера. Если видна запись в научном формате, например с буквой E и степенью, заново введите исходные значения в ячейки типа <strong>Text</strong>. Расширение колонки помогает при скрытых символах, но не восстанавливает утраченные доли секунды.</p>
+<p class="checkpoint"><strong>Зафиксируйте первую версию.</strong> Сохраните в начале <code>conclusion.txt</code> направление перехода, свидетельства и одну неопределённость. Закройте Mousepad и только после этого откройте следующий шаг.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab05/conclusion.txt
+</code></pre></div>
 </section>
-<section id="step7"><h2><span>07</span>Сравните свою версию с разметкой AIT</h2><p>Сначала сформулируйте, какие действия удалось подтвердить по журналам и почему у одного сеанса могут оказаться разные PID. Затем откройте разметку.</p>
+<section id="step7">
+<h2><span>07</span>Сопоставьте свою версию с разметкой<small>15 мин</small></h2>
+<p>Сначала сформулируйте, какие действия удалось подтвердить по журналам и почему у одного сеанса могут оказаться разные PID. Затем откройте разметку.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 -m tools.analysis.ait_activity --labels | grep -E '^ *(14[5-8]|186[0-3]) '
 </code></pre></div>
 <p>Значение <code>marked=1</code> означает, что у строки есть хотя бы одна метка AIT. Найдите строку 148 и сравните её с остальными. Можно ли по совпадению <code>marked</code> заключить, что сообщения записал один процесс?</p>
@@ -242,18 +391,40 @@ python3 -m tools.analysis.check_audit
 labels=AIT-v2.0/labels/intranet_server/logs
 unzip -p &quot;$z&quot; &quot;$labels/auth.log&quot; | grep -F '&quot;line&quot;: 148,' | python3 -m json.tool
 </code></pre></div>
-<p>Какое действие в сообщении <code>systemd-logind</code> соответствует части имени правила <code>newsession</code>? Отделите собственные наблюдения от сведений, полученных из разметки.</p>
+<p>Какое действие в сообщении <code>systemd-logind</code> соответствует части имени правила <code>newsession</code>? Отделите собственные наблюдения от сведений, полученных из разметки.</p><h3>Разделите наблюдение и интерпретацию</h3>
+<p>Команда <code>python3 -m json.tool</code> форматирует JSON. Поле <code>line</code> связывает описание с исходной строкой. В <code>labels</code> перечислены категории. В <code>rules</code> видно, какому правилу соответствует категория. Сопоставьте значение <code>newsession</code> с буквальным сообщением в строке 148.</p>
+<div class="table-wrap"><table><thead><tr><th>Проверяемая версия</th><th>Что найти в материалах</th></tr></thead>
+<tbody><tr><td>Восемь строк записал один процесс</td><td>Сравните PID и имена программ. Укажите строку, расходящуюся с версией.</td></tr>
+<tr><td>Успехов четыре, значит было четыре сеанса</td><td>Разделите этапы PAM и найдите событие открытия сеанса.</td></tr>
+<tr><td>Разметка позволяет узнать человека за клавиатурой</td><td>Найдите поле, где это было бы прямо указано. Если его нет, предложите дополнительный источник.</td></tr></tbody></table></div>
+<fieldset class="question"><legend>Что подтверждает запись New session c1 of user jhall?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="ses">Служба зарегистрировала новый сеанс jhall</label><p class="feedback good" role="status">Верно. Для связи с su нужны и другие признаки этого узла.</p>
+<label><input autocomplete="off" type="radio" name="ses">Человек jhall лично выполнил su</label><p class="feedback" role="status">Имя целевой записи не устанавливает, кто управлял процессом.</p>
+<label><input autocomplete="off" type="radio" name="ses">Процесс 957 сменил пользователя</label><p class="feedback" role="status">Посмотрите, какая именно программа написала эту строку.</p></div></fieldset>
 </section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab05/conclusion.txt
+<section id="step8">
+<h2><span>08</span>Передайте результат следующей смене<small>10 мин</small></h2>
+<p>Откройте прежний текст и сохраните первую версию. Добавьте отдельный абзац после сверки. Если позиция изменилась, укажите, какое новое свидетельство повлияло на решение.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab05/conclusion.txt
 </code></pre></div>
 <p>Объясните, кто сменил учётную запись и как это связано с открытием сеанса. Укажите номера строк, минимум три совпадающих признака, четыре этапа и длительность между крайними отметками. Отдельно запишите, что вы восстановили о времени <code>auth.log</code>, что добавила разметка и каких данных не хватает для вывода о правомерности действий.</p>
 <p>Сохраните текст через <strong>Ctrl+S</strong>, закройте редактор и проверьте оба результата.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 python3 -m tools.analysis.check_audit
 cat ~/Workspace/reports/lab05/conclusion.txt
-</code></pre></div>
+</code></pre></div><h3>Проверка на новом условии</h3>
+<p>Представьте, что из архива исчезла строка 145. Какие части версии можно восстановить по 146, 147 и событиям Audit? Гарантирует ли отсутствие отдельной записи, что перехода не было? Запишите два оставшихся основания и то, что проверить стало сложнее.</p>
+<p class="checkpoint"><strong>Готово, если</strong> вы показываете цепочку от исходной учётной записи к целевой, отдельно обосновываете часовой пояс, называете длительность, а для проверки правомерности предлагаете конкретный источник.</p>
 </section>
-<details id="answer"><summary>Разбор работы<small>Откройте после проверки таблицы и сохранения своего вывода</small></summary><div class="answercontent"><h3>Кто открыл сеанс</h3>
+<details id="answer"><summary>Разбор работы<small>Откройте после проверки таблицы и сохранения своего вывода</small></summary><div class="answercontent">
+<h3>Собственный опыт в Xubuntu</h3>
+<p>В двух экземплярах оболочки один и тот же пользователь и общий терминал, а PID разные. Номер родительской оболочки виден у дочерней в PPID. Если вы открыли другое окно, мог измениться и терминал. Указанный в сообщении shell — число, которое в текст подставила оболочка. <code>_PID</code> в подробной записи относится к процессу, отправившему сообщение. Сопоставьте это с тем, откуда взято каждое поле в AIT.</p>
+<h3>Что изменил выбор поля</h3>
+<p>Отбор по PID 27950 в восьми строках оставит три записи auth.log и четыре Audit. При этом исчезнет регистрация сеанса службой systemd-logind. При отборе по одному номеру события 2229 останется только строка 1863. Если отбирать только явно напечатанный терминал pts/1, останутся строка 146 и четыре строки Audit. Пропущенное поле отличается от противоречащего значения.</p>
+<p>В дополнительном примере от 40,980 до 41,000 прошло 20 мс и ещё 15 мс до 41,015. Итого 35 мс. Разность 15 и 980 без учёта целых секунд дала бы неверный знак.</p>
+<h3>Как проверить альтернативу</h3>
+<p>Утверждение «все восемь строк записала программа su» опровергает строка 148. Утверждение «открыто четыре сеанса» не согласуется с типами четырёх событий Audit. Только один из этих типов обозначает начало сеанса. Для выяснения обстоятельств нужны данные о том, кто запустил процесс, и запись о согласованных работах.</p>
+<p>При отсутствии 145 строка 146 сохраняет пару имён и терминал, строка 147 показывает открытие сеанса для jhall и UID инициатора. Audit подтверждает этапы и успех. Буквальную фразу об успешном переходе из 145 уже нельзя процитировать. Уверенность в направлении теперь зависит от сопоставления нескольких записей.</p>
+<h3>Кто открыл сеанс</h3>
 <p>На узле <code>intranet-server</code> процесс <code>su[27950]</code> зарегистрировал переход от <code>www-data</code> к <code>jhall</code> в строке 145. Строка 146 указывает терминал <code>/dev/pts/1</code>. Строка 147 сообщает об открытии сеанса для <code>jhall</code> с исходным UID 33. В строке 148 служба <code>systemd-logind[957]</code> зарегистрировала новый сеанс <code>c1</code> того же пользователя.</p>
 <p>В Audit совпадают PID 27950, программа <code>/bin/su</code>, учётная запись <code>jhall</code>, терминал и UID 33. Во всех четырёх записях указано <code>res=success</code>. Два источника согласуются по времени до секунды.</p>
 <h3>Почему четыре события относятся к одному переходу</h3>
@@ -306,6 +477,9 @@ cat ~/Workspace/reports/lab05/conclusion.txt
 <p>Успешное выполнение операции не устанавливает, кто управлял исходным процессом и были ли у него полномочия. Для такой проверки нужны сведения об инициаторе, цепочке процессов и разрешённых действиях. В следующей работе вы проверите, можно ли связать переход с конкретным веб-запросом.</p>
 </div></details>
 <footer><h3>Материалы курса</h3><p>Источник — Max Landauer, Florian Skopik, Maximilian Frank, Wolfgang Hotwagner, Markus Wurzenberger и Andreas Rauber. AIT Log Data Set V2.0, DOI <code>10.5281/zenodo.5789064</code>, лицензия CC BY-NC-SA 4.0. Для занятия отобраны строки журналов одного узла. В примерах добавлены номера строк, переносы и перевод времени. Описание и условия лежат в <code>~/LinuxAnalysisCTI/datasets/public/ait-v2/LICENSE.md</code>.</p>
+<h3>Хочу разобраться глубже</h3>
+<p><a href="https://man7.org/linux/man-pages/man1/id.1.html">id · учётная запись и группы</a> · <a href="https://man7.org/linux/man-pages/man1/ps.1.html">ps · процессы и поля вывода</a> · <a href="https://man7.org/linux/man-pages/man1/tty.1.html">tty · устройство терминала</a></p>
+<p><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files">Red Hat · чтение полей событий Audit</a> · <a href="https://zenodo.org/records/5789064">AIT Log Data Set V2.0 · исходная публикация</a>. В примере Red Hat найдите <code>pid</code>, <code>uid</code> и <code>auid</code>. Для этого опыта нужны только пояснения к формату. Настройки системы оставьте прежними.</p>
 </footer>
 </main></div>
 <dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

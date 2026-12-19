@@ -1,6 +1,7 @@
 """Сборка локального практикума VirtualBox. Нужна только стандартная библиотека."""
 import argparse
 import base64
+import json
 import os
 import re
 import tempfile
@@ -30,7 +31,7 @@ def data_uri(raw):
 
 def validate(fragment, number):
     steps = re.findall(r'<section id="step(\d+)">', fragment)
-    if steps != list("12345678") or 'id="answer"' not in fragment:
+    if steps != [str(i) for i in range(1, 11 if number == "07" else 9)] or 'id="answer"' not in fragment:
         raise ValueError(f"{number}. Проверьте разделы и разбор.")
     if not IMAGE.search(fragment) or 'src="data:' in fragment:
         raise ValueError(f"{number}. Проверьте привязку иллюстраций.")
@@ -45,6 +46,9 @@ def import_guides(directory):
         src = directory / f"LinuxAnalysisCTI-Lab{number}.html"
         html = src.read_text(encoding="utf-8-sig")
         styles = html.split("<style>", 1)[1].split("</style>", 1)[0].strip()
+        styles = styles.replace(practice_styles(), "/* PRACTICE */")
+        if number == "06":
+            styles = styles.replace(investigation_styles(), "/* INVESTIGATION */")
         page = html.split("<body>", 1)[1].split("<script>", 1)[0].strip()
         if f"Лабораторная работа {number}" not in page:
             raise ValueError(f"Несовпадение номера в {src.name}")
@@ -65,17 +69,58 @@ def import_guides(directory):
         (LESSONS / f"{number}.html").write_bytes(content.encode("utf-8"))
 
 
+def practice_styles():
+    return (HERE / "practice.css").read_text(encoding="utf-8").strip()
+
+
+def investigation_styles():
+    return (HERE / "investigation.css").read_text(encoding="utf-8").strip()
+
+
+def render(number):
+    """Подставить стили упражнений и изображения в отдельную работу."""
+    template = (LESSONS / f"{number}.html").read_text(encoding="utf-8")
+    validate(template, number)
+    if number == "07":
+        template = template.replace("/* RESEARCH */", (HERE / "research.css").read_text(encoding="utf-8"))
+    folder = image_dir(number)
+    template = template.replace("/* PRACTICE */", practice_styles())
+    if number == "06":
+        template = template.replace("/* INVESTIGATION */", investigation_styles())
+    return IMAGE.sub(lambda m: 'src="' + data_uri(svg(folder / m[1])) + '"', template)
+
+
+def research_script():
+    # При прямом запуске build.py Python видит только каталог портала.
+    import sys
+    sys.path.insert(0, str(LABS.parent))
+    try:
+        from tools.analysis.practicum import check_inputs, data
+        check_inputs()
+        payload = json.dumps(data(), ensure_ascii=False).replace("<", "\\u003c")
+    finally:
+        sys.path.pop(0)
+    return "const researchData = " + payload + ";\n" + (HERE / "research.js").read_text(encoding="utf-8")
+
+
+def research_guide():
+    """Самостоятельная версия для студента без остальных шести уроков."""
+    header = ('<!doctype html>\n<!-- LinuxAnalysisCTI / VirtualBox / offline -->\n<html lang="ru">'
+              '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+              '<meta name="referrer" content="no-referrer"><title>07★ · LinuxAnalysisCTI</title></head><body>')
+    viewer = (HERE / "viewer.js").read_text(encoding="utf-8")
+    script = viewer + "\n" + research_script() + "\nmountResearch(document);\nmountViewer(document);"
+    return (header + render("07") + '<script>' + script + '</script></body></html>').encode("utf-8")
+
+
 def build():
     """Включить в один документ только локальные тексты, стили, иллюстрации и код."""
     def read(name):
         return (HERE / name).read_text(encoding="utf-8")
 
     parts = []
-    for number in NUMBERS:
-        template = read(f"lessons/{number}.html")
-        validate(template, number)
-        folder = image_dir(number)
-        content = IMAGE.sub(lambda m: 'src="' + data_uri(svg(folder / m[1])) + '"', template)
+    for number in (*NUMBERS, "07"):
+        content = render(number)
         parts.append(f'<template id="lesson-{number}">\n{content}</template>')
     page = read("portal.html")
     for slot, value in {
@@ -83,7 +128,7 @@ def build():
         "STYLE": read("portal.css"),
         "ART": read("illustration.svg"),
         "LESSONS": "\n".join(parts),
-        "SCRIPT": read("portal.js"),
+        "SCRIPT": "\n".join([read("practice.js"), read("investigation.js"), research_script(), read("viewer.js"), read("portal.js")]),
     }.items():
         marker = "<!-- " + slot + " -->"
         if page.count(marker) != 1:
@@ -116,11 +161,14 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--import-guides", type=Path, help="Обновить lessons из шести HTML автора")
     cli.add_argument("--output", type=Path, default=Path.home() / "Workspace/LinuxAnalysisCTI.html")
+    cli.add_argument("--research-only", action="store_true", help="Собрать только практикум 07★")
     args = cli.parse_args()
     try:
         if args.import_guides:
             import_guides(args.import_guides)
-        write(args.output, build())
+        if args.research_only and args.output == Path.home() / "Workspace/LinuxAnalysisCTI.html":
+            args.output = args.output.with_name("LinuxAnalysisCTI-Lab07.html")
+        write(args.output, research_guide() if args.research_only else build())
     except (OSError, ValueError, IndexError) as error:
         cli.exit(1, f"Ошибка сборки. {error}\n")
-    print(f"Готово. Шесть лабораторных работ в {args.output}")
+    print(f"Готово. {args.output}")

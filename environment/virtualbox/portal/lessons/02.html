@@ -49,17 +49,45 @@ tbody tr:hover td{background:#f4faf9}
 @media print{.reader{color:#163243;background:#f3f6f7}.reader p+p{border-top-color:#bdcdd5}
 #answer .series td,#answer .series th{font-size:8pt;padding:4px} .reader{break-inside:avoid}
 }
+
+/* PRACTICE */
 </style>
 <div class="page">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
-<nav aria-label="Содержание"><div class="group">Журнал SSH</div><a href="#step1"><span>01</span>Рабочая папка</a><a href="#step2"><span>02</span>Две записи</a><a href="#step3"><span>03</span>Три серии</a><div class="group">Сверка и таблица</div><a href="#step4"><span>04</span>Список IP</a><a href="#step5"><span>05</span>Таблица в Calc</a><a href="#step6"><span>06</span>Самопроверка</a><div class="group">Полный журнал</div><a href="#step7"><span>07</span>Повторы в Loghub</a><a href="#step8"><span>08</span>Вывод</a></nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
+<nav aria-label="Содержание">
+<div class="group">Учебный журнал</div>
+<a href="#step1"><span>01</span>Клиент и сервер</a>
+<a href="#step2"><span>02</span>Читаем запись</a>
+<a href="#step3"><span>03</span>Границы серии</a>
+<a href="#step4"><span>04</span>Выборка адресов</a>
+<div class="group">Проверка и Loghub</div>
+<a href="#step5"><span>05</span>Таблица и сверка</a>
+<a href="#step6"><span>06</span>Загрузка Loghub</a>
+<a href="#step7"><span>07</span>Строки и повторы</a>
+<a href="#step8"><span>08</span>Решение дежурного</a>
+</nav><div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
 <main id="top">
-<header><div class="eyebrow">Лабораторная работа 02 <b>·</b> Xubuntu в VirtualBox</div><h1>Как читать журнал входов по SSH</h1><p><strong>Какую серию отказов мы пропустим, если проверим только адреса из списка индикаторов?</strong> Разберите 12 учебных строк, проверьте свои наблюдения по сохранённой выборке адресов и выясните, как считать повторные сообщения в большом журнале.</p>
-<p>Работайте в Xubuntu под именем <code>student</code>. Все данные уже есть в виртуальной машине. Для работы достаточно локальных файлов. Подключаться к адресам из журналов не нужно.</p>
-<p>Сохраните в <code>~/Workspace/reports/lab02/</code> два файла — таблицу <code>series.csv</code> и короткий вывод <code>conclusion.txt</code>.</p></header>
-<section id="step1"><h2><span>01</span>Подготовьте рабочую папку</h2><p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Выполняйте их по порядку в одном окне. Если открыли новый терминал, сначала перейдите в каталог курса командой <code>cd ~/LinuxAnalysisCTI</code>.</p>
+<header><div class="eyebrow">Лабораторная работа 02 <b>·</b> Xubuntu в VirtualBox</div><h1>Как читать журнал входов по SSH</h1>
+<p>Дежурный нашёл пять отказов подряд у одного адреса и один отказ у другого. Затем коллега показал ещё пять, которые дежурный пропустил. <strong>Как воспроизвести его поиск и проверить, что выпало из выборки?</strong></p>
+<div class="schedule"><span><b>Часть 1</b> · От подключения до серии · 75 мин</span><span><b>Часть 2</b> · Открытые данные и проверка · 75 мин</span></div>
+<p>Работайте в учебной Xubuntu под именем <code>student</code>. Подключаться к серверам не потребуется. В шаге 6 можно самостоятельно получить архив из интернета или проверить его копию в машине.</p>
+<p>Сохраните таблицу <code>series.csv</code> и своё объяснение в <code>conclusion.txt</code> в папке <code>~/Workspace/reports/lab02/</code>. Перед перерывом после шага 4 запишите номера строк каждой серии.</p>
+</header>
+
+<section id="step1">
+<h2><span>01</span>Проследите путь от клиента до журнала<small>15 мин</small></h2>
+<p>Представьте, что системный администратор открывает терминал на другом компьютере. На его машине работает <strong>клиент</strong> SSH, а на удалённом узле соединения принимает программа <strong>sshd</strong>. SSH задаёт правила защищённого обмена. В журнале сервера видно, для какой учётной записи проверяли способ входа и чем закончилась проверка.</p>
+<div class="table-wrap"><table><thead><tr><th>Элемент</th><th>Как его прочитать в нашем опыте</th></tr></thead>
+<tbody><tr><td>Узел</td><td>Компьютер, на котором ведётся журнал. Его имя в примере — <code>lab-linux</code>.</td></tr>
+<tr><td>IP-адрес</td><td>Сетевой адрес, видимый серверу. Несколько людей могут выходить через один адрес, например через общий шлюз организации.</td></tr>
+<tr><td>Порт</td><td>Число, помогающее различать соединения. Сервер SSH часто слушает порт 22. При подключении система клиента обычно выбирает временный порт.</td></tr>
+<tr><td>Учётная запись</td><td>Имя, под которым пытаются войти. Адрес и имя отвечают на разные вопросы.</td></tr>
+<tr><td>Аутентификация</td><td>Проверка того, что клиент может подтвердить свою личность. Здесь сервер проверяет пароль. Дальнейшие действия после успешной проверки нужно устанавливать отдельно.</td></tr></tbody></table></div>
+<h3>Подготовьте копию и проверьте исходные данные</h3>
+<p>В первой работе вы создали своё сообщение через <code>logger</code>. Здесь мы читаем уже сохранённые файлы. Учебный журнал составлен из придуманных событий, а большой журнал в шаге 6 опубликован исследователями. Все команды работают локально.</p>
+<p>Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Вставляйте команды через <strong>Ctrl+Shift+V</strong>. Выполняйте их по порядку в одном окне. Если открыли новый терминал, сначала перейдите в каталог курса командой <code>cd ~/LinuxAnalysisCTI</code>.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
 mkdir -p ~/Workspace/reports/lab02
 if [ ! -e ~/Workspace/reports/lab02/series.csv ]; then
@@ -67,11 +95,24 @@ if [ ! -e ~/Workspace/reports/lab02/series.csv ]; then
 fi
 (cd datasets &amp;&amp; sha256sum --check checksums.sha256)
 </code></pre></div>
-<p>Если в рабочей папке уже есть таблица, эти команды сохранят её содержимое. В результатах проверки найдите <code>ssh-sample.log</code>, <code>ioc.csv</code> и <code>SSH.tar.gz</code>. Напротив каждого должно быть <strong>OK</strong>. Если видите ошибку, проверьте путь к проекту и восстановите исходную копию указанного файла перед подсчётом.</p></section>
-<section id="step2"><h2><span>02</span>Сопоставьте первые две записи</h2><p>Разверните терминал в ширину. Команда <code>nl</code> добавляет номера строк только при выводе. Эти номера понадобятся для обоснования выводов.</p>
+<p>Если в рабочей папке уже есть таблица, эти команды сохранят её содержимое. В результатах проверки найдите <code>ssh-sample.log</code>, <code>ioc.csv</code> и <code>SSH.tar.gz</code>. Напротив каждого должно быть <strong>OK</strong>. Если видите ошибку, проверьте путь к проекту и восстановите исходную копию указанного файла перед подсчётом.</p><details class="rescue"><summary>Разберите подготовку по одной строке</summary>
+<ol><li><code>cd</code> задаёт рабочую папку. Все пути, начинающиеся с <code>datasets/</code> или <code>labs/</code>, отсчитываются от неё. Проверьте <code>pwd</code>, если видите <code>No such file or directory</code>.</li>
+<li><code>mkdir -p</code> создаёт каталог для ваших результатов. Между <code>if</code> и <code>fi</code> оболочка проверяет условие. Внутри скобок <code>-e</code> проверяет существование файла, <code>!</code> обращает ответ. Копирование выполнится только при отсутствии таблицы.</li>
+<li>В круглых скобках запускается отдельная оболочка. Она переходит к данным и при успехе выполняет команду после <code>&amp;&amp;</code>. Основная оболочка остаётся в папке курса.</li>
+<li>Контрольная сумма — вычисленная по байтам файла последовательность символов. <code>sha256sum --check</code> вычисляет её заново и сравнивает с сохранённой. Совпадение помогает заметить случайную подмену версии. О происхождении данных судим по публикации авторов.</li></ol>
+</details>
+<fieldset class="question"><legend>Какой журнал нужен, чтобы узнать, принял ли сервер пароль?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="ssh-port">История команд клиента</label><p class="feedback" role="status">Она покажет, что человек набрал, но ответ удалённой системы там может отсутствовать.</p>
+<label><input autocomplete="off" type="radio" name="ssh-port">Журнал аутентификации сервера</label><p class="feedback good" role="status">Верно. Решение принимал сервер. Теперь найдите его сообщение.</p>
+<label><input autocomplete="off" type="radio" name="ssh-port">Список известных адресов</label><p class="feedback" role="status">Список пригодится для сравнения с IP, когда уже найдена сама попытка.</p></div></fieldset>
+</section>
+<section id="step2">
+<h2><span>02</span>Разберите два ответа сервера<small>20 мин</small></h2>
+<p>Сначала сделайте прогноз. Если пользователь ошибся при первом вводе пароля и исправился в том же подключении, какие поля могут остаться прежними?</p>
+<p>Разверните терминал в ширину. Команда <code>nl</code> добавляет номера строк только при выводе. Эти номера понадобятся для обоснования выводов.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">nl -ba -w2 -s '  ' datasets/synthetic/ssh-basic/ssh-sample.log
 </code></pre></div>
 <details class="visual log-shot"><summary>Сверить вывод в терминале. Все 12 строк</summary><figure style="max-width:854px"><button class="zoom" type="button" aria-label="Увеличить снимок журнала SSH"><img alt="Команда nl и 12 пронумерованных строк журнала SSH в терминале Xubuntu." src="images/ssh-sample.svg" /></button><figcaption>Слева видны номера строк файла. Они понадобятся для столбца <code>source_lines</code>.</figcaption></figure></details>
+<p><code>-ba</code> нумерует все строки, включая пустые. <code>-w2</code> задаёт ширину номера в два знака. После <code>-s</code> стоят два пробела в кавычках — промежуток между номером и записью. Повторите команду без <code>-s</code> и убедитесь, что меняется только вывод.</p>
 <p>Сначала прочитайте только строки 1 и 2.</p>
 <div class="reader" aria-label="Первые две строки журнала"><p><span class="ln">01</span><code>Nov 22 09:00:10 lab-linux sshd[1001]: <mark>Failed password</mark> for student from 192.0.2.10 port 51001 ssh2</code></p><p><span class="ln">02</span><code>Nov 22 09:00:22 lab-linux sshd[1001]: <mark>Accepted password</mark> for student from 192.0.2.10 port 51001 ssh2</code></p></div>
 <p>Найдите в каждой узел, имя пользователя, IP после <code>from</code>, порт клиента и PID в квадратных скобках. Какие значения совпадают? Что изменилось за 12 секунд?</p>
@@ -101,15 +142,65 @@ fi
 </tr>
 </tbody>
 </table></div>
-<p>В первой работе смещение было частью отметки. Здесь в журнале нет ни года, ни часового пояса. Сохраните время в исходном виде <code>09:00:10</code>, а общую дату <code>Nov 22</code> укажите в выводе. Московское время рабочего стола не определяет часовой пояс источника.</p></section>
-<section id="step3"><h2><span>03</span>Выделите три серии</h2><p>Объедините строки с одинаковыми узлом, именем пользователя и адресом клиента. В этом коротком примере для каждой такой тройки есть одна серия. Смена PID или клиентского порта сама по себе серию не прерывает.</p>
+<p>В первой работе смещение было частью отметки. Здесь в журнале нет ни года, ни часового пояса. Сохраните время в исходном виде <code>09:00:10</code>, а общую дату <code>Nov 22</code> укажите в выводе. Московское время рабочего стола не определяет часовой пояс источника.</p><h3>Отделите службу от клиента</h3>
+<div class="inspect"><div class="tokens"><small>Строка 1 · журнал учебного сервера · Нажмите на фрагмент</small><div class="token-row"><button type="button" class="gap" data-field="k0" aria-pressed="true">Nov 22 09:00:10</button><button type="button" class="gap" data-field="k1" aria-pressed="false">lab-linux</button><button type="button" class="gap" data-field="k2" aria-pressed="false">sshd[1001]:</button><button type="button" class="gap" data-field="k3" aria-pressed="false">Failed password</button><button type="button" class="gap" data-field="k4" aria-pressed="false">for student</button><button type="button" class="gap" data-field="k5" aria-pressed="false">from 192.0.2.10</button><button type="button" class="gap" data-field="k6" aria-pressed="false">port 51001</button><button type="button" class="gap" data-field="k7" aria-pressed="false">ssh2</button></div></div><div class="token-key" aria-live="polite"><p data-explain="k0"><strong>Время источника.</strong> Есть месяц, день и часы. Года и зоны здесь нет. Уточнить их можно по настройкам источника и соседним журналам с полной датой.</p>
+<p data-explain="k1" hidden><strong>Сервер.</strong> Здесь зарегистрирована попытка. Имя вашей виртуальной машины может отличаться.</p>
+<p data-explain="k2" hidden><strong>Процесс.</strong> В скобках PID обработчика. Сравните с номером в следующей строке.</p>
+<p data-explain="k3" hidden><strong>Результат.</strong> Проверка пароля завершилась отказом. Причину ошибки и намерение человека строка не устанавливает.</p>
+<p data-explain="k4" hidden><strong>Целевая учётная запись.</strong> Имя назвал клиент. При отказе это ещё не подтверждённая личность.</p>
+<p data-explain="k5" hidden><strong>Адрес клиента.</strong> С него сервер видит соединение.</p>
+<p data-explain="k6" hidden><strong>Порт клиента.</strong> У следующего соединения того же клиента порт может измениться.</p>
+<p data-explain="k7" hidden><strong>Версия протокола.</strong> Цифра 2 не считает попытки.</p></div></div>
+<h3>Найдите строки через grep</h3>
+<p>Фильтр <code>grep</code> читает текст и оставляет совпавшие строки. <code>-n</code> добавляет исходный номер, <code>-F</code> ищет буквальную фразу. Кавычки удерживают несколько слов в одном аргументе. Сохраните путь в переменной <code>s</code>. Кавычки вокруг <code>"$s"</code> позволяют передать весь путь как одно значение.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">s=datasets/synthetic/ssh-basic/ssh-sample.log
+grep -nF 'for student ' "$s"
+grep -cF 'password' "$s"
+</code></pre></div>
+<p>В первой выдаче должны быть две записи. Во второй <code>-c</code> заменил сами строки их количеством. Входит ли туда успешная проверка? Замените поисковую фразу так, чтобы посчитать только отказы, затем отдельно только успехи.</p>
+<details class="rescue"><summary>Подсказка и сверка после попытки</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">grep -cF 'Failed password for' "$s"
+grep -cF 'Accepted password for' "$s"
+</code></pre></div>
+<p>Сложите два числа. Если они не дают 12, проверьте регистр и пробелы. При пустой переменной повторите присваивание <code>s=…</code> из предыдущего блока.</p>
+</details>
+<fieldset class="question"><legend>Коллега записал 51001 как порт службы SSH. Что покажете ему?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="port">Число в квадратных скобках</label><p class="feedback" role="status">Это PID процесса сервера. Номер порта ищите после адреса клиента.</p>
+<label><input autocomplete="off" type="radio" name="port">Связку from … port …</label><p class="feedback good" role="status">Верно. Здесь описана клиентская сторона подключения. Порт, на котором слушал сервер, нужно выяснять отдельно.</p>
+<label><input autocomplete="off" type="radio" name="port">Последнее слово ssh2</label><p class="feedback" role="status">Оно указывает версию протокола.</p></div></fieldset>
+</section>
+<section id="step3">
+<h2><span>03</span>Решите, какие попытки считать вместе<small>25 мин</small></h2>
+<h3>Попробуйте два способа группировки</h3>
+<p>Серия — несколько событий, которые мы решили рассматривать вместе. Ключ группировки задаёт признаки, по которым события попадут в одну группу. Порог задаёт, когда группу отправить на проверку. Сначала потренируемся на другом коротком примере.</p>
+<p>В таблице ниже один сервер, один IP и одна учётная запись. Все события укладываются в 300 секунд. Цель — найти пять отказов. Предскажите счётчик для всей серии и для одного порта. Сравните при пороге 5, затем повысьте его на единицу.</p>
+<div class="exercise" data-exercise="ssh"><p class="task">Что случится, если считать попытки по одному порту?</p>
+<div class="controls"><label>Какие строки взять<select autocomplete="off"><option value="all">Все порты</option><option value="51011">Порт 51011</option><option value="51015">Порт 51015</option></select></label>
+<label>Порог отказов<select autocomplete="off"><option value="5">5</option><option value="6">6</option><option value="1">1</option></select></label><button type="button" class="clear" data-reset-exercise>Сбросить</button></div>
+<div class="table-wrap"><table><thead><tr><th>№</th><th>Время</th><th>Порт</th><th>Результат</th><th>Отбор</th></tr></thead>
+<tbody><tr data-row="1" data-port="51011" data-result="failed"><td>1</td><td>10:00:00</td><td>51011</td><td>Failed</td><td>·</td></tr>
+<tr data-row="2" data-port="51012" data-result="failed"><td>2</td><td>10:00:25</td><td>51012</td><td>Failed</td><td>·</td></tr>
+<tr data-row="3" data-port="51013" data-result="failed"><td>3</td><td>10:00:50</td><td>51013</td><td>Failed</td><td>·</td></tr>
+<tr data-row="4" data-port="51014" data-result="failed"><td>4</td><td>10:01:15</td><td>51014</td><td>Failed</td><td>·</td></tr>
+<tr data-row="5" data-port="51015" data-result="failed"><td>5</td><td>10:01:40</td><td>51015</td><td>Failed</td><td>·</td></tr>
+<tr data-row="6" data-port="51015" data-result="accepted"><td>6</td><td>10:01:45</td><td>51015</td><td>Accepted</td><td>·</td></tr></tbody></table></div>
+<output aria-live="polite">Сначала сделайте прогноз. Измените условие или нажмите «Сбросить» для проверки исходного варианта.</output></div>
+<p>Верните порог 5. Оставьте только порт 51015. Объясните, почему два события на этом порту дали один отказ. Придумайте, какой вывод изменится при подсчёте всех портов вместе.</p>
+<h3>Вернитесь к файлу из 12 строк</h3>
+<p>Объедините строки с одинаковыми узлом, именем пользователя и адресом клиента. В этом коротком примере для каждой такой тройки есть одна серия. Смена PID или клиентского порта сама по себе серию не прерывает.</p>
 <ol>
 <li>Для каждой серии выпишите номера исходных строк и время первого и последнего события. Учитывайте и отказы, и успешную аутентификацию.</li>
 <li>Отдельно посчитайте <code>Failed password</code> и <code>Accepted password</code>. Сумма двух счётчиков по всем сериям должна дать 12.</li>
 <li>Проверьте порог. Найдутся ли в одной серии <strong>пять отказов за 300 секунд</strong>? Если между первым и пятым отказом прошло ровно 300 секунд, порог тоже достигнут. При большем числе отказов проверяйте каждую последовательность из пяти отказов.</li>
 </ol>
-<p>Для первой серии начните с <code>192.0.2.10</code>. Посмотрите, засчитывается ли вторая строка при проверке порога. Объясните, почему по результатам аутентификации нельзя определить, кто находился за клавиатурой.</p></section>
-<section id="step4"><h2><span>04</span>Сверьте адреса с выборкой</h2><p>Сначала определите порог для каждой серии. Только после этого откройте сохранённую выборку из десяти IP-адресов.</p>
+<p>Для первой серии начните с <code>192.0.2.10</code>. Посмотрите, засчитывается ли вторая строка при проверке порога. Объясните, почему по результатам аутентификации нельзя определить, кто находился за клавиатурой.</p><details class="rescue"><summary>Как посчитать интервал через границу минуты</summary>
+<p>От <code>09:10:50</code> до <code>09:11:15</code> остаются 10 секунд до смены минуты и ещё 15 после неё. Для проверки переведите каждое время в секунды с начала часа. Вычтите первое значение из последнего. Для порога сравниваются только отказы.</p>
+</details>
+<p class="checkpoint"><strong>Проверка с изменённым условием.</strong> Представьте, что порог сократили до пяти отказов за 90 секунд. Вернитесь к времени первой и пятой неудач в строках 3–7. Запишите прогноз отдельно. В бланке оставьте исходные 300 секунд.</p>
+</section>
+<section id="step4">
+<h2><span>04</span>Сопоставьте поведение и список IP<small>15 мин</small></h2>
+<p>Индикатор компрометации (IoC) здесь — адрес, который источник связал с подозрительной активностью. Мы получили только десять адресов из опубликованного списка. Этот фрагмент позволяет проверить точное совпадение. Когда запись попала в список и насколько она относится к нашему случаю, предстоит выяснять отдельно.</p>
+<p>Сначала определите порог для каждой серии. Только после этого откройте сохранённую выборку из десяти IP-адресов.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat datasets/indicators/blocklist-de/ioc.csv
 </code></pre></div>
 <details class="visual ioc-shot"><summary>Посмотреть все десять адресов из ioc.csv</summary><figure style="max-width:782px"><button class="zoom" type="button" aria-label="Увеличить снимок выборки индикаторов"><img alt="Команда cat, заголовок ip, source, retrieved_utc и десять строк из ioc.csv в терминале Xubuntu." src="images/ioc-sample.svg" /></button><figcaption>Сопоставьте адрес после <code>from</code> в журнале SSH с полем <code>ip</code> в каждой строке выборки.</figcaption></figure></details>
@@ -118,8 +209,21 @@ fi
 <li><code>source</code> показывает, откуда взята выборка.</li>
 <li><code>retrieved_utc</code> показывает, когда значение получили в UTC. Это время получения данных. Дата события в журнале SSH устанавливается отдельно.</li>
 </ul>
-<p>Запишите для каждой серии два независимых ответа. Достигнут ли порог? Есть ли IP в этой версии списка? Отметьте серию, которую вы пропустили бы при проверке только по списку.</p></section>
-<section id="step5"><h2><span>05</span>Заполните таблицу в Calc</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab02/series.csv
+<p>Запишите для каждой серии два независимых ответа. Достигнут ли порог? Есть ли IP в этой версии списка? Отметьте серию, которую вы пропустили бы при проверке только по списку.</p><h3>Проверьте одно совпадение в терминале</h3>
+<p>Сопоставим полный первый столбец. <code>-F,</code> у <code>awk</code> назначает запятую разделителем. <code>$1</code> обозначает первое поле, <code>NR</code> — номер строки. Условие <code>NR&gt;1</code> пропускает заголовок. В кавычках CSV остались сами адреса. <code>gsub</code> убирает двойные кавычки из первого поля в памяти.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">ioc=datasets/indicators/blocklist-de/ioc.csv
+awk -F, 'NR&gt;1 {gsub(/"/,"",$1); if ($1=="192.0.2.10") print NR,$1}' "$ioc"
+</code></pre></div>
+<p>Здесь простой файл без запятых внутри полей. Для более сложного CSV применяют специальное средство чтения, его увидим в следующей работе. Стрелкой вверх верните команду <code>awk</code> и замените только адрес на значение из строки 3, а затем из строки 8. Сравните с просмотром списка глазами.</p>
+<fieldset class="question"><legend>Команда завершилась без ошибки и ничего не напечатала. Что уже известно?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="no-ip">Адрес безопасен</label><p class="feedback" role="status">Вы смотрели лишь десять значений. Вернитесь к числу отказов.</p>
+<label><input autocomplete="off" type="radio" name="no-ip">Совпадения в этой выборке нет</label><p class="feedback good" role="status">Верно. При необходимости проверьте полноту, дату и назначение списка.</p>
+<label><input autocomplete="off" type="radio" name="no-ip">Входа не было</label><p class="feedback" role="status">Проверьте отдельно, что записано в журнале.</p></div></fieldset>
+<p class="checkpoint"><strong>Перерыв.</strong> В заметках должны быть три группы строк и два решения для каждой. В новом терминале начните с <code>cd ~/LinuxAnalysisCTI</code>. Шаг 5 использует полный путь к вашей таблице.</p>
+</section>
+<section id="step5">
+<h2><span>05</span>Заполните и проверьте три серии<small>15 мин</small></h2>
+<p>Сохраните свои результаты до просмотра образца. В таблице каждая строка представляет серию. Исходные события можно снова найти по номерам в последнем столбце. В этой выборке каждому IP соответствует ровно одна серия.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab02/series.csv
 </code></pre></div>
 <p>При открытии <code>series.csv</code> в окне <strong>Text Import</strong> выберите <strong>Unicode (UTF-8)</strong> и <strong>Separated by → Comma</strong>. Оставьте только запятую. Снимите <strong>Detect special numbers</strong>. Если в шаблоне пока только заголовки, оставьте <strong>Standard</strong> во всех восьми столбцах. Нажмите <strong>OK</strong>.</p>
 <p><strong>При ручном вводе</strong> сначала выделите <strong>A2:C4</strong>. Нажмите <strong>Ctrl+1 → Numbers → Text → OK</strong>. Повторите для <strong>H2:H4</strong>, чтобы Calc сохранил адреса, ведущие нули во времени и пробелы между номерами строк.</p>
@@ -174,22 +278,85 @@ fi
 </ol>
 <details class="visual calc-paste"><summary>Сверить настройки вставки на примере трёх заполненных строк</summary><figure><button class="zoom" type="button" aria-label="Увеличить окно вставки в Calc"><img alt="Окно Text Import при вставке трёх строк. Выбраны UTF-8 и Tab. У столбцов A, B, C и H указан тип Text." src="images/calc-paste.svg" /></button><figcaption>Время в каждом из столбцов B и C видно целиком. В последнем столбце номера строк одной серии остаются в одной ячейке.</figcaption></figure></details>
 <p>Если часть значений скрыта, выделите столбцы <strong>A–H</strong> и дважды щёлкните по границе между буквами <strong>H</strong> и <strong>I</strong>.</p>
-<p>Нажмите <strong>Ctrl+S</strong> и подтвердите <strong>Use Text CSV Format</strong>. При запросе параметров выберите <strong>UTF-8</strong> и <strong>запятую</strong>. Табуляция нужна только для вставки из буфера. Закройте Calc, чтобы вернуться в терминал.</p></section>
-<section id="step6"><h2><span>06</span>Проверьте серии по журналу</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat ~/Workspace/reports/lab02/series.csv
+<p>Нажмите <strong>Ctrl+S</strong> и подтвердите <strong>Use Text CSV Format</strong>. При запросе параметров выберите <strong>UTF-8</strong> и <strong>запятую</strong>. Табуляция нужна только для вставки из буфера. Закройте Calc, чтобы вернуться в терминал.</p><h3>Проверьте, где могла возникнуть ошибка</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat ~/Workspace/reports/lab02/series.csv
 python3 -m tools.analysis.check_series
 </code></pre></div>
 <p>В файле должны быть заголовок и три строки данных. Проверка заново вычислит границы серий, оба счётчика, порог, совпадения с выборкой и номера строк. Она только читает файлы.</p>
 <p>Если проверка указала ячейку, например <code>F3</code>, вернитесь к исходным строкам из <code>H3</code>. Исправьте значение в Calc, сохраните CSV и повторите проверку. При сообщении о заголовках проверьте, остались ли в файле восемь исходных имён через запятую.</p>
 <p>При успехе увидите <code>OK — три серии совпали с журналом и выборкой индикаторов.</code></p>
-<details class="visual calc-result"><summary>Сверить готовую таблицу в Calc после проверки</summary><figure class="cells"><button class="zoom" type="button" aria-label="Увеличить диапазон A1:H4"><img alt="Готовая таблица series.csv в Calc. В строках 2–4 стоят три IP-адреса. Значения threshold равны 0, 1, 1, а in_ioc равны 0, 1, 0." src="images/calc-result.svg" /></button><figcaption>Пять отказов за 100 секунд дают <code>F4 = 1</code>. Адреса <code>198.51.100.20</code> в выборке нет, поэтому <code>G4 = 0</code>.</figcaption></figure></details></section>
-<section id="step7"><h2><span>07</span>Сравните строки и сообщения в Loghub</h2><p>Теперь откройте отдельный журнал OpenSSH из набора Loghub v8. События двух журналов не связаны. Выполняйте команды от имени <code>student</code> без <code>sudo</code>. Команда <code>sed</code> выводит только строки 29–31.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf datasets/public/loghub/SSH.tar.gz SSH.log | nl -ba -w2 -s '  ' | sed -n '29,31p'
+<details class="visual calc-result"><summary>Сверить готовую таблицу в Calc после проверки</summary><figure class="cells"><button class="zoom" type="button" aria-label="Увеличить диапазон A1:H4"><img alt="Готовая таблица series.csv в Calc. В строках 2–4 стоят три IP-адреса. Значения threshold равны 0, 1, 1, а in_ioc равны 0, 1, 0." src="images/calc-result.svg" /></button><figcaption>Пять отказов за 100 секунд дают <code>F4 = 1</code>. Адреса <code>198.51.100.20</code> в выборке нет, поэтому <code>G4 = 0</code>.</figcaption></figure></details><p class="checkpoint"><strong>Самостоятельная сверка.</strong> Выберите одну строку с пятью отказами и закройте столбцы F–G ладонью. По номерам из H восстановите время, отказы и совпадение со списком. Объясните оба флага независимо друг от друга.</p>
+</section>
+<section id="step6">
+<h2><span>06</span>Найдите и проверьте открытый журнал<small>25 мин</small></h2>
+<p>Loghub — коллекция опубликованных журналов разных систем. Авторы описывают их на GitHub, а версии архивов размещают в хранилище Zenodo. Для повторяемого подсчёта нам нужен именно выпуск v8. Сначала найдите его, затем сравните файл с имеющейся копией. Запишите, каким путём вы его получили.</p>
+<h3>Рабочее место для загрузок</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
+mkdir -p ~/Workspace/downloads/lab02
+less datasets/public/loghub/README.md
+</code></pre></div>
+<p>В <code>less</code> найдите слово OpenSSH через <code>/OpenSSH</code> и <code>Enter</code>. Буква <code>q</code> возвращает в терминал. Вспомните, каким было бы имя источника в отчёте. «Файл из папки» ничего не говорит о происхождении.</p>
+<h3>С сетью · получите файл с сайта авторов</h3>
+<ol><li>В Firefox откройте <a href="https://github.com/logpai/loghub">каталог Loghub</a>. Через <strong>Ctrl+F</strong> найдите OpenSSH. Выпишите назначение и число строк из таблицы. Сравните название набора с именем сервиса в первой записи.</li>
+<li>На <a href="https://zenodo.org/records/8196385">странице Loghub v8</a> проверьте версию и условия использования. Найдите <strong>SSH.tar.gz</strong> в списке файлов. Скопируйте значение рядом с MD5 в заметки. Скачайте именно этот архив, около 4,6 МБ. Остальные файлы коллекции для этого шага не нужны.</li>
+<li>Откройте список загрузок Firefox через <strong>Ctrl+Shift+Y</strong> или значок загрузок. Нажмите значок папки у файла. В Thunar выделите архив, нажмите <strong>Ctrl+C</strong>, затем <strong>Ctrl+L</strong>, введите <code>/home/student/Workspace/downloads/lab02</code> и нажмите <strong>Enter</strong>, затем <strong>Ctrl+V</strong>. При совпадении имён сохраните старую копию, выбрав другое имя для новой. Укажите его в следующей команде.</li></ol>
+<div class="cmd"><div class="cap"><span>Путь к своей загрузке</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">a=~/Workspace/downloads/lab02/SSH.tar.gz
+ls -l "$a"
+</code></pre></div>
+<h3>Без сети · выберите локальный архив</h3>
+<p>Пропустите эту команду, если выбрали собственную загрузку. В описании рядом с копией найдите версию и назначение, а в файле <code>LICENSE</code> прочитайте условия. Запишите, что сверялись с локальным описанием.</p>
+<div class="cmd"><div class="cap"><span>Только для работы с готовой копией</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">a=~/LinuxAnalysisCTI/datasets/public/loghub/SSH.tar.gz
+head -n 8 datasets/public/loghub/LICENSE
+</code></pre></div>
+<h3>Оба пути · сверьте архив до чтения</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">echo "$a"
+md5sum "$a"
+sha256sum "$a"
+grep -F SSH.tar.gz datasets/checksums.sha256
+</code></pre></div>
+<p>Первая строка должна указывать на выбранный архив. Сравните MD5 только со значением MD5 у издателя. Сравните более длинную SHA-256 с первой колонкой последней строки. Пути могут отличаться. Контрольные суммы относятся к сжатому архиву. У файла внутри сумма будет другой.</p>
+<details class="rescue"><summary>Что сравнить и что делать при несовпадении</summary>
+<p>В выпуске v8 опубликовано <code>a44e40b4348697dabf2bba56885e0a38</code> для MD5. У учебной копии размер 4 596 666 байт. Сверьте полный SHA-256 с реестром. Если файл отличается, проверьте версию и завершение загрузки. Оставьте его отдельно и назначьте переменную <code>a</code> по варианту без сети. Сохраните сведения о расхождении.</p>
+</details>
+<p>Посмотрите имена в архиве. <code>tar</code> работает с архивами. В <code>-tzf</code> буква <code>t</code> означает список файлов, <code>z</code> — сжатие gzip, <code>f</code> указывает, что дальше идёт путь. Проверьте точное написание <code>SSH.log</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -tzf "$a"
+tar -xOzf "$a" SSH.log | head -n 2
+</code></pre></div>
+<p><code>x</code> извлекает файл, заглавная <code>O</code> направляет его содержимое на экран. Символ <code>|</code> передаёт этот поток следующей команде. Здесь <code>head</code> оставляет две первые строки. Исходный архив сохраняется. Содержимое строк читайте как данные.</p>
+<details class="rescue"><summary>Как получить отдельный текстовый файл</summary>
+<p>Для проверки достаточно чтения через конвейер. Если хотите открыть весь журнал через <code>less</code>, понадобится примерно 75 МБ свободного места. Сначала проверьте свободное место через <code>df -h ~/Workspace</code>. В примере <code>&gt;</code> записывает вывод в новый файл, а <code>test -e</code> защищает уже имеющуюся копию.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">out=~/Workspace/downloads/lab02/SSH.log
+test -e "$out" || tar -xOzf "$a" SSH.log &gt; "$out"
+less "$out"
+</code></pre></div>
+<p>В <code>less</code> найдите <code>/message repeated</code> и нажмите <code>Enter</code>. Для следующего совпадения нажмите <code>n</code>, для выхода <code>q</code>. Если файл уже существовал, для воспроизводимого анализа вернитесь к чтению из проверенного архива.</p>
+</details>
+<h3>Один журнал и два счётчика</h3>
+<p><code>wc -l</code> считает символы перевода строки. <code>awk</code> по умолчанию обрабатывает записи между переводами строки и последнюю непустую часть файла. Блок <code>END</code> срабатывает после чтения всего ввода. Сделайте прогноз до запуска.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf "$a" SSH.log | wc -l
+tar -xOzf "$a" SSH.log | awk 'END {print NR}'
+tar -xOzf "$a" SSH.log | tail -c 1 | od -An -tx1
+</code></pre></div>
+<details class="rescue"><summary>Как увидеть невидимый символ</summary>
+<p><code>tail -c 1</code> оставляет последний байт. <code>od</code> показывает его код, <code>-An</code> убирает адрес позиции, <code>-tx1</code> выводит отдельные байты шестнадцатеричными числами. Перевод строки в Linux имеет код <code>0a</code>. Проверьте свою версию на двух коротких строках.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">printf 'one\ntwo' | wc -l
+printf 'one\ntwo\n' | wc -l
+</code></pre></div>
+<p><code>printf</code> печатает переданный текст. Каждое <code>\n</code> в этой строке формата задаёт один перевод строки. Сколько слов в обоих опытах? Какой символ изменил результат?</p>
+</details>
+<p class="checkpoint"><strong>Паспорт набора.</strong> Запишите название, версию, ссылку или путь к копии, дату своей проверки, имя архива и файла, результат сверки SHA-256 и оба счётчика. Для нового терминала заново выберите переменную <code>a</code>.</p>
+</section>
+<section id="step7">
+<h2><span>07</span>Отличите строки от сообщений<small>20 мин</small></h2>
+<p>Прежде чем читать полный журнал, найдите в маленьком файле слова <code>Failed password</code> и <code>Accepted password</code>. Там одному сообщению соответствует одна строка. В большом файле часть одинаковых сообщений объединена в сводки. Проверим, к чему приводит обычный подсчёт совпадений.</p>
+<p>Продолжайте с проверенным архивом из шага 6. На снимках показана локальная копия того же выпуска. События двух журналов не связаны. Выполняйте команды от имени <code>student</code> без <code>sudo</code>. Команда <code>sed</code> выводит только строки 29–31.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf "$a" SSH.log | nl -ba -w2 -s '  ' | sed -n '29,31p'
 </code></pre></div>
 <details class="visual loghub-rows"><summary>Сверить строки 29–31 в терминале</summary><figure style="max-width:1002px"><button class="zoom" type="button" aria-label="Увеличить строки 29–31 журнала SSH.log"><img alt="В строке 29 записан отказ, в строке 30 видна сводка message repeated 5 times, в строке 31 произошло отключение." src="images/loghub-ssh.svg" /></button><figcaption>Смотрите на номера слева. Фрагмент <code>2]</code> завершает строку 30. Терминал перенёс его из-за ширины окна.</figcaption></figure></details>
 <p>Найдите обычный отказ и сводку <code>message repeated 5 times</code>. Сколько строк содержат фразу <code>Failed password for</code>? Сколько сообщений об отказе они представляют, если учесть все указанные повторы? Можно ли назвать секунду каждого повтора?</p>
 <p>Посчитайте строки с этой фразой во всём файле. Затем запустите модуль курса. Дождитесь окончания обеих команд.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf datasets/public/loghub/SSH.tar.gz SSH.log | grep -Fc 'Failed password for'
-python3 -m tools.analysis.loghub SSH
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tar -xOzf "$a" SSH.log | grep -Fc 'Failed password for'
+python3 -m tools.analysis.loghub SSH "$a"
 </code></pre></div>
 <div class="table-wrap"><table>
 <thead>
@@ -218,8 +385,23 @@ python3 -m tools.analysis.loghub SSH
 </tbody>
 </table></div>
 <details class="visual loghub-counts"><summary>Сверить вывод grep и модуля курса</summary><figure style="max-width:1002px"><button class="zoom" type="button" aria-label="Увеличить результаты подсчёта по SSH.log"><img alt="grep нашёл 197 587 строк. Модуль насчитал 160 620 прямых сообщений, 184 011 повторов, 655 147 строк журнала и 36 967 сводок." src="images/loghub-counts.svg" /></button><figcaption>В журнале 655 147 строк (<code>rows</code>). Из них 197 587 содержат фразу <code>Failed password for</code>.</figcaption></figure></details>
-<p>Сравните <strong>два расчёта</strong>. Сумма <code>direct + summaries</code> должна совпасть с числом из <code>grep</code>. Сумма <code>direct + repeats</code> учитывает кратность повторов. Во втором расчёте каждую сводку заменяют указанным в ней числом сообщений. Ещё раз прибавлять <code>summaries</code> не нужно.</p></section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab02/conclusion.txt
+<p>Сравните <strong>два расчёта</strong>. Сумма <code>direct + summaries</code> должна совпасть с числом из <code>grep</code>. Сумма <code>direct + repeats</code> учитывает кратность повторов. Во втором расчёте каждую сводку заменяют указанным в ней числом сообщений. Ещё раз прибавлять <code>summaries</code> не нужно.</p><details class="rescue"><summary>Как прочитать конвейер слева направо</summary>
+<p><code>tar</code> даёт поток исходного текста. <code>nl</code> сначала присваивает номера всем строкам. <code>sed -n</code> отключает обычную печать, а <code>29,31p</code> выводит диапазон включительно. Если сначала отобрать строки и затем пронумеровать, вы потеряете исходные номера. <code>grep -Fc</code> считает строки с буквальной фразой. Модуль курса разбирает две разные формы сообщения.</p>
+</details>
+<fieldset class="question"><legend>Вместо пяти повторов в сводке оказалось семь. Как изменится grep -Fc при том же тексте отказа?</legend><div class="choices"><label><input autocomplete="off" type="radio" name="repeats">Увеличится на два</label><p class="feedback" role="status">Цифра внутри сообщения меняет кратность, но совпала та же строка.</p>
+<label><input autocomplete="off" type="radio" name="repeats">Останется прежним</label><p class="feedback good" role="status">Верно. Кратность можно восстановить по числу в сводке.</p>
+<label><input autocomplete="off" type="radio" name="repeats">Увеличится на семь</label><p class="feedback" role="status">Сводка остаётся одной строкой.</p></div></fieldset>
+</section>
+<section id="step8">
+<h2><span>08</span>Перепроверьте вывод дежурного<small>15 мин</small></h2>
+<h3>Новый случай для проверки</h3>
+<p>Дежурный пишет «Я вижу три записи об отказе. До порога в пять ещё далеко». В копии журнала два отдельных отказа и одна сводка о трёх повторах. Время каждого повтора неизвестно. Какую часть вывода можно опровергнуть? Можно ли доказать достижение порога за пять минут?</p>
+<details class="rescue"><summary>Подсказка к случаю</summary>
+<p>Раздельно ответьте на три вопроса. Сколько строк напечатает фильтр? Сколько сообщений стоит за каждой? Известно ли время каждого отказа?</p>
+</details>
+<h3>Оформите результат</h3>
+<p>Добавьте короткий паспорт из шага 6, ответ дежурному и результат замены 300 секунд на 90. Сохраните исходные настройки в таблице. Если в файле уже есть прежний вывод, начните новый абзац с даты опыта.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab02/conclusion.txt
 </code></pre></div>
 <p>Запишите короткий вывод своими словами. Сохраните его сочетанием <strong>Ctrl+S</strong>.</p>
 <ul>
@@ -227,9 +409,20 @@ python3 -m tools.analysis.loghub SSH
 <li>Для какой серии порог достигнут, хотя IP отсутствует в выборке? Укажите адрес, интервал, число отказов и номера строк. Какую роль играют <code>source</code> и <code>retrieved_utc</code>?</li>
 <li>Сколько строк и сколько сообщений об отказе вы насчитали в Loghub? Приведите оба расчёта. Почему по сводке нельзя восстановить точную последовательность всех попыток?</li>
 </ul>
-<p><strong>Перед сдачей</strong> проверьте наличие <code>series.csv</code> и <code>conclusion.txt</code> в папке <code>~/Workspace/reports/lab02/</code>. Сначала сохраните собственный вывод и только потом откройте разбор.</p></section>
+<p><strong>Перед сдачей</strong> проверьте наличие <code>series.csv</code> и <code>conclusion.txt</code> в папке <code>~/Workspace/reports/lab02/</code>. Сначала сохраните собственный вывод и только потом откройте разбор.</p><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">ls -l ~/Workspace/reports/lab02
+cat ~/Workspace/reports/lab02/conclusion.txt
+</code></pre></div>
+</section>
 <details id="answer"><summary>Разбор работы</summary>
-<div class="answercontent"><h2>Как связаны первые две строки</h2>
+<div class="answercontent">
+<h3>Почему фильтр меняет ответ</h3>
+<p>В тренажёре у одной учётной записи пять отказов за 100 секунд. При отборе по одному порту остаётся только один отказ. Во всех шести строках совпадает клиентский адрес, поэтому для сравнения серий здесь полезны узел, адрес, пользователь и время. Успех в конце важен для проверки обстоятельств входа, но число отказов остаётся равным пяти.</p>
+<p>В маленьком файле поиск по слову <code>password</code> возвращает 12 строк. Из них 11 с отказом и одна с успехом. Если учитывать все строки подряд как отказы, первая серия получит лишний отказ. В записи журнала можно проверить результат аутентификации. Личность человека уточняют, например, по подтверждению владельца учётной записи и журналу доступа к рабочему месту.</p>
+<h3>Что произошло на последней строке архива</h3>
+<p>В копии SSH.log из Loghub v8 команда <code>wc -l</code> считает 655 146 переводов строки, а <code>awk</code> видит 655 147 записей. В конце последней записи нет завершающего перевода строки. Команда <code>tail -c 1</code> показывает последний байт, и в этом файле он отличается от <code>0a</code>. Разница в одну единицу при совпадающем файле объяснима способом подсчёта. Повреждение архива мы проверяли отдельно.</p>
+<p>В дополнительном примере два одиночных сообщения и сводка о трёх повторах дают три физические строки и пять сообщений. Без отдельных временных отметок нельзя подтвердить, что все пять уложились в 300 секунд.</p>
+<p>В строках 3–7 прошло 100 секунд. При окне 90 секунд все пять одновременно не помещаются. Сохранённое в таблице значение для окна 300 секунд менять не следует.</p>
+<h2>Как связаны первые две строки</h2>
 <p>Обе записи относятся к узлу <code>lab-linux</code>, процессу <code>sshd[1001]</code>, пользователю <code>student</code> и клиенту <code>192.0.2.10</code> с портом <code>51001</code>. В 09:00:10 сервер отклонил пароль. Через 12 секунд аутентификация прошла успешно. Так мог выглядеть повторный ввод после опечатки. Подтвердить эту причину по двум сообщениям нельзя.</p>
 <p>День и месяц указаны как <code>Nov 22</code>. Год и часовой пояс отсутствуют. Можно измерить промежуток между событиями в пределах этого журнала. Для перевода отметок в UTC потребуется информация о настройках источника.</p>
 <h2>Что получилось в серии для каждого адреса</h2>
@@ -308,6 +501,9 @@ python3 -m tools.analysis.loghub SSH
 <p>В следующей работе у разных пользователей окажется один общий адрес. Проверьте, как изменится результат, если объединить их отказы только по IP.</p></div></details>
 <footer><h3>Материалы курса</h3>
 <p>Короткий учебный журнал и копия выборки blocklist.de лежат в <code>~/LinuxAnalysisCTI/datasets/</code>. Сведения о происхождении данных и контрольные суммы записаны в <code>manifest.csv</code>.</p>
-<p>Loghub v8, набор OpenSSH. <a href="https://zenodo.org/records/8196385">Публикация авторов на Zenodo</a> · <a href="https://github.com/logpai/loghub">Описание набора Loghub</a></p></footer>
+<p>Loghub v8, набор OpenSSH. <a href="https://zenodo.org/records/8196385">Публикация авторов на Zenodo</a> · <a href="https://github.com/logpai/loghub">Описание набора Loghub</a></p><h3>Хочу разобраться глубже</h3>
+<p>До чтения выпишите один вопрос. После чтения объясните ответ на своей строке журнала. В терминале доступны <code>man grep</code> и <code>man wc</code>. Для выхода нажмите <code>q</code>.</p>
+<p><a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu об устройстве OpenSSH</a> · <a href="https://man.openbsd.org/sshd">Как сервер sshd обрабатывает подключения</a> · <a href="https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html">Что считает wc по документации GNU</a></p>
+</footer>
 </main></div>
 <dialog id="viewer" aria-label="Просмотр снимка"><div class="viewer-controls"><button type="button" class="magnify">Увеличить</button><button class="close" type="button" autofocus>Закрыть ×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>

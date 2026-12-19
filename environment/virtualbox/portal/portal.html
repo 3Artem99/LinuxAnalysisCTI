@@ -59,41 +59,49 @@
         <ol class="lessons">
           <li><a href="#lab01" class="tile jade">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-terminal"/></svg></span><span class="num">01</span></div>
-            <h3>Системный журнал</h3>
-            <p>Найдите запись в journalctl и сравните время одного события в МСК и UTC.</p>
+            <h3>Основы Linux и журнал</h3>
+            <p>Откройте терминал, создайте свои события и выясните, почему журнал показывает разное время.</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>observation.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
           <li><a href="#lab02" class="tile blue">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-key"/></svg></span><span class="num">02</span></div>
             <h3>Входы по SSH</h3>
-            <p>Найдите серии отказов и успешные входы. Учтите повторы в журнале.</p>
+            <p>Соберите серию отказов. Найдите журнал OpenSSH в Loghub и проверьте, как считать повторы.</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>series.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
           <li><a href="#lab03" class="tile purple">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-target"/></svg></span><span class="num">03</span></div>
-            <h3>Индикаторы угроз</h3>
-            <p>Сравните четыре правила на 24 тестовых эпизодах SSH. Какие входы они пропустили?</p>
+            <h3>OSINT и индикаторы угроз</h3>
+            <p>Сравните источники, составьте карточку IP и оцените четыре правила на событиях SSH.</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>decisions.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
           <li><a href="#lab04" class="tile sky">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-globe"/></svg></span><span class="num">04</span></div>
             <h3>Журналы Apache</h3>
-            <p>Сверьте ответы HTTP с метками AIT. Какие запросы пропустит фильтр по коду 404?</p>
+            <p>Получите ответы 200 и 404 на своём сервере. Какие обращения пропустит фильтр по коду?</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>http.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
           <li><a href="#lab05" class="tile orange">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-user"/></svg></span><span class="num">05</span></div>
             <h3>Смена пользователя</h3>
-            <p>Сопоставьте записи auth.log и Linux Audit, чтобы установить, кто открыл сеанс.</p>
+            <p>Сравните процессы в своём терминале. Восстановите смену пользователя по двум журналам.</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>audit.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
           <li><a href="#lab06" class="tile mint">
             <div class="tile-top"><span class="glyph"><svg><use href="#i-search"/></svg></span><span class="num">06</span></div>
-            <h3>Итоговое расследование</h3>
-            <p>Соберите хронологию и проверьте, связан ли веб-запрос со сменой пользователя.</p>
+            <h3>Расследование инцидента</h3>
+            <p>Финал мини-курса. Сопоставьте семь событий и обоснуйте решение в блокноте аналитика.</p>
             <div class="tile-end"><svg><use href="#i-doc"/></svg>timeline.csv<svg><use href="#i-arrow"/></svg></div>
           </a></li>
         </ol>
+        <a href="#lab07" id="bonus">
+          <strong aria-hidden="true">★</strong>
+          <div><small>07 · Повышенная сложность · По желанию</small>
+            <h3>Исследовательский практикум</h3>
+            <p>Проверьте, как список IP меняет очередь тревог, и испытайте своё правило на новых событиях.</p>
+          </div>
+          <span id="bonus-state">Начать исследование</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
       </section>
       <footer class="note"><svg><use href="#i-school"/></svg><span>Результаты работ сохраняйте в <code>~/Workspace/reports/</code></span><span id="storage-note"></span></footer>
     </main>
@@ -102,13 +110,15 @@
     <form method="dialog"><button class="dismiss" aria-label="Закрыть" autofocus><svg><use href="#i-x"/></svg></button></form>
     <h2 id="help-title">Как работать с курсом</h2>
     <h3>1. Откройте лабораторную</h3>
-    <p>Начните с первой работы или выберите нужную карточку. В каждой методичке восемь шагов. Снимки раскрываются по заголовку, а по щелчку открываются крупнее.</p>
+    <p>В каждой основной работе восемь шагов. Снимки раскрываются по заголовку и увеличиваются по щелчку. Шесть работ дают полный прогресс. У добровольного исследования 07★ десять шагов и своя отметка.</p>
+    <p>В 07★ скачивайте блокнот JSON после каждого занятия. Для продолжения на другом устройстве загрузите его в начале работы. Загруженные списки IP в блокнот не включаются.</p>
     <h3>2. Выполните команды в Xubuntu</h3>
     <p>Откройте терминал через <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. Нажмите «Скопировать» над командой и вставьте её в терминал через <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>.</p>
     <h3>3. Сохраните результат</h3>
     <p>Положите таблицу CSV и <code>conclusion.txt</code> в папку своей работы, например <code>~/Workspace/reports/lab01/</code>. Проверьте таблицу по методичке и откройте разбор.</p>
     <h3>4. Отметьте работу выполненной</h3>
     <p>Кнопка вверху методички ставит или снимает отметку. Браузер запоминает отметки и последний шаг на этом устройстве. Портал не читает содержимое папки с результатами.</p>
+    <p>В работе 06 блокнот сохраняет записи в браузере. Для переноса используйте копию JSON. Хронологию и вывод скачайте отдельно в конце расследования.</p>
     <small>Все задания и иллюстрации открываются без сети. Интернет понадобится только для перехода к внешним источникам.</small>
   </dialog>
   <div id="workspace" hidden>

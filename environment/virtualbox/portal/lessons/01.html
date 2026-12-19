@@ -27,77 +27,318 @@
 @media(max-width:880px){.page{padding:0}aside{width:100%;position:static;display:block;padding:18px 22px}.brand{margin-bottom:13px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:0}.group,.print{display:none}nav a{padding:4px 6px;font-size:13px;gap:8px}.aside-foot{border:none;padding-top:6px}.reveal{justify-content:start;padding:4px 6px}main{padding:28px 22px}.eyebrow{font-size:11px}h1{font-size:35px}}
 @media(max-width:570px){body{font-size:15px}main{padding:24px 16px}section h2{font-size:22px}.table-wrap{overflow:visible}table,tbody,td,tr{display:block}th,thead{display:none}td,td:first-child{white-space:normal;padding:5px 10px;border-bottom:0}td:first-child{padding-top:12px;font-weight:bold;color:var(--teal)}td:last-child{padding-bottom:12px}tr{border-bottom:1px solid var(--line)}.answercontent{padding-inline:13px}.cap{padding-inline:10px}.cmd pre{padding:13px;font-size:13px}.cmd code{font-size:inherit}}
 @media print{@page{margin:15mm}body{background:white;color:#111;font-size:10pt}aside,.cap,.print,dialog{display:none!important}.page{padding:0}main{margin:0;padding:0;max-width:none}h1{font-size:23pt}header p,header p:last-child{font-size:11pt}section{padding:12px 0}.cmd{background:#f0f3f5;border:1px solid #d5e0e9}.cmd pre{color:#102d42;padding:9px}.cmd code,code,td code{font-size:9pt}section h2{font-size:16pt}h2,h3,summary{break-after:avoid}.cmd,tr,li,figure{break-inside:avoid}.pair+small{display:none}td,th{padding:5px;font-size:9pt}.zoom img{max-height:105mm}#answer[open]{break-before:page}footer{break-inside:avoid}}
+
+/* PRACTICE */
 </style>
 <div class="page">
 <aside>
 <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#99e2d3"/><path d="M7 10l6 6-6 6M16 21h9" fill="none" stroke="#0f3045" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LinuxAnalysis<span>CTI</span></a>
-<nav aria-label="Содержание"><div class="group">Журнал Linux</div><a href="#step1"><span>01</span>Рабочая папка</a><a href="#step2"><span>02</span>Сообщение</a><a href="#step3"><span>03</span>Поля журнала</a><a href="#step4"><span>04</span>МСК и UTC</a><div class="group">LibreOffice Calc</div><a href="#step5"><span>05</span>Открытие CSV</a><a href="#step6"><span>06</span>Восемь полей</a><div class="group">Результат</div><a href="#step7"><span>07</span>Самопроверка</a><a href="#step8"><span>08</span>Вывод</a></nav>
+<nav aria-label="Содержание">
+<div class="group">Знакомство с Linux</div>
+<a href="#step1"><span>01</span>Первая команда</a>
+<a href="#step2"><span>02</span>Папки и файлы</a>
+<a href="#step3"><span>03</span>Процессы и службы</a>
+<a href="#step4"><span>04</span>Своя запись</a>
+<div class="group">Поиск и проверка</div>
+<a href="#step5"><span>05</span>МСК и UTC</a>
+<a href="#step6"><span>06</span>Фильтры журнала</a>
+<a href="#step7"><span>07</span>Таблица и проверка</a>
+<a href="#step8"><span>08</span>Проверка версии</a>
+</nav>
 <div class="aside-foot"><a href="#answer" class="reveal">Разбор работы <span>↘</span></a><button type="button" class="print">Печать</button></div>
 </aside>
 <main id="top">
-<header><div class="eyebrow">Лабораторная работа 01 <b>·</b> Xubuntu в VirtualBox</div>
-<h1>Как Linux записывает события</h1>
-<p><strong>Как установить, что две строки с разным временем описывают одно событие?</strong> В учебной Xubuntu вы отправите сообщение в системный журнал Linux, сравните краткий и полный вывод и проверите, как на показания часов влияет часовой пояс.</p>
-<p>К концу работы в папке <code>~/Workspace/reports/lab01/</code> будут два файла — таблица <code>observation.csv</code> и короткий вывод <code>conclusion.txt</code>.</p>
-
+<header>
+<div class="eyebrow">Лабораторная работа 01 <b>·</b> Xubuntu в VirtualBox</div>
+<h1>Первые шаги в Linux и системный журнал</h1>
+<p>Дежурный увидел сообщение о запуске дважды. В одной строке на часах 10:53, в другой 07:53. <strong>Было два запуска или один?</strong> Вы сами создадите запись в Linux и найдёте способ проверить обе версии.</p>
+<div class="schedule"><span><b>Часть 1</b> · Знакомство с Linux · 70 мин</span><span><b>Часть 2</b> · Поиск и проверка · 65 мин</span></div>
+<p>Можно начинать с нуля. Понадобится учебная Xubuntu. Интернет не нужен. Сохраните два файла — таблицу <code>observation.csv</code> и своё объяснение в <code>conclusion.txt</code>.</p>
 </header>
-<section id="step1"><h2><span>01</span>Подготовьте рабочую папку</h2><p>Запустите <code>LinuxAnalysisCTI</code> в VirtualBox и войдите в Xubuntu под именем <code>student</code>. Откройте терминал сочетанием <strong>Ctrl+Alt+T</strong>. Выполняйте команды в этом окне по порядку. Для вставки в терминал используйте <strong>Ctrl+Shift+V</strong>.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~/LinuxAnalysisCTI
-mkdir -p ~/Workspace/reports/lab01
-if [ ! -e ~/Workspace/reports/lab01/observation.csv ]; then
-    cp labs/01-linux-logging/data/observation.csv ~/Workspace/reports/lab01/
-fi
+<section id="step1">
+<h2><span>01</span>Освойтесь в терминале<small>15 мин</small></h2>
+<p><strong>VirtualBox</strong> запускает внутри вашего компьютера отдельный виртуальный компьютер. В нём установлена <strong>Xubuntu</strong> — один из вариантов Linux с рабочим столом, приложениями и системными службами. Ядро Linux распределяет память, время процессора и доступ к устройствам.</p>
+<ol>
+<li>В VirtualBox откройте машину <strong>LinuxAnalysisCTI</strong>. Если появится окно входа, войдите под учебной учётной записью <code>student</code>. На рабочем столе Xubuntu есть ярлык «Начать курс».</li>
+<li>Щёлкните внутри Xubuntu и нажмите <kbd>Ctrl+Alt+T</kbd>. Откроется терминал. В нём работает <strong>командная оболочка</strong> — программа, которая читает и выполняет ваши команды. На стенде это Bash.</li>
+<li>Найдите мигающий курсор. Слева от него оболочка показывает приглашение. Оно уже на экране. Вводите только текст команды после знака <code>$</code>.</li>
+</ol>
+<div class="inspect">
+<div class="tokens"><small>Приглашение Bash · Нажмите на любую часть</small>
+<div class="token-row"><button type="button" data-field="user" aria-pressed="true">student</button><button type="button" data-field="host" aria-pressed="false">@cti-lab</button><button type="button" data-field="folder" aria-pressed="false">:~</button><button type="button" data-field="dollar" aria-pressed="false">$</button></div></div>
+<div class="token-key" aria-live="polite"><p data-explain="user"><strong>Пользователь.</strong> Под этим именем вы вошли в Xubuntu. От учётной записи зависит, какие файлы разрешено читать и изменять.</p>
+<p data-explain="host" hidden><strong>Компьютер.</strong> Знак <code>@</code> отделяет имя пользователя от имени узла. Когда вы сравниваете журналы разных машин, проверьте, где возникла запись.</p>
+<p data-explain="folder" hidden><strong>Рабочая папка.</strong> После двоеточия показано, где вы сейчас находитесь. Тильда <code>~</code> заменяет путь к домашней папке. Для student это <code>/home/student</code>.</p>
+<p data-explain="dollar" hidden><strong>Готовность к вводу.</strong> В стандартном приглашении стенда знак <code>$</code> видит обычный пользователь. У администратора <code>root</code> обычно стоит <code>#</code>. Для этой работы достаточно прав student.</p></div></div>
+<h3>Кто я и где я нахожусь?</h3>
+<p>Переключитесь на английскую раскладку. Наберите <code>whoami</code> и нажмите <kbd>Enter</kbd>. Прочитайте ответ. По очереди выполните ещё две команды. Попробуйте заранее угадать результат по приглашению.</p>
+<div class="cmd"><div class="cap"><span>Три команды · по одной строке</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">whoami
+hostname
+pwd
+</code></pre></div>
+<p><code>whoami</code> выводит имя пользователя, <code>hostname</code> — имя компьютера, <code>pwd</code> — полный путь к текущей папке. Обычно вы увидите <code>student</code>, <code>cti-lab</code> и <code>/home/student</code>. Запомните имя узла. Позже найдите его в журнале.</p>
+<details class="rescue"><summary>Как вставлять, исправлять и повторять команды</summary>
+<p>Нажмите «Скопировать» над блоком. В терминале Xubuntu вставьте через <kbd>Ctrl+Shift+V</kbd>. Прочитайте строки и нажмите <kbd>Enter</kbd>. Каждый перенос отделяет одну команду от следующей. Для копирования выделенного текста из терминала служит <kbd>Ctrl+Shift+C</kbd>.</p>
+<p>Стрелка <kbd>↑</kbd> возвращает предыдущую команду. Исправьте текст клавишами <kbd>←</kbd>, <kbd>→</kbd> и <kbd>Backspace</kbd>. <kbd>Ctrl+L</kbd> очищает экран, сохраняя историю команд. <kbd>Ctrl+C</kbd> прерывает текущую команду или отменяет незаконченный ввод.</p>
+<p>Если видите <code>command not found</code>, проверьте раскладку, регистр и пробелы. Одинокий знак <code>&gt;</code> часто означает, что оболочка ждёт закрывающую кавычку. Отмените ввод через <kbd>Ctrl+C</kbd> и повторите строку целиком.</p>
+</details>
+<fieldset class="question"><legend>Какая часть изменится, если перейти в другую папку в том же терминале?</legend>
+<div class="choices"><label><input autocomplete="off" type="radio" name="prompt">student</label>
+<p class="feedback" role="status">Это учётная запись. Переход между папками сохраняет пользователя.</p>
+<label><input autocomplete="off" type="radio" name="prompt">@cti-lab</label>
+<p class="feedback" role="status">Это имя машины. Папку можно сменить на том же компьютере.</p>
+<label><input autocomplete="off" type="radio" name="prompt">:~</label>
+<p class="feedback good" role="status">Верно. После двоеточия появится путь к новой рабочей папке. Проверьте это в следующем шаге.</p></div></fieldset>
+</section>
+<section id="step2">
+<h2><span>02</span>Найдите файлы и подготовьте бланк<small>20 мин</small></h2>
+<p>Откройте на рабочем столе <strong>Home</strong> двойным щелчком. Файловый менеджер Thunar показывает папки и файлы в виде значков. В терминале те же имена покажет команда <code>ls</code>. Приглашение терминала сохраняет свой путь, даже если в Thunar вы перешли в другую папку.</p>
+<pre class="tree" aria-label="Часть дерева папок учебной машины">/                          корень файловой системы
+├── etc/                   настройки системы
+├── var/log/               журналы служб
+└── home/student/          домашняя папка (~)
+    ├── LinuxAnalysisCTI/  материалы курса
+    └── Workspace/         ваши файлы
+        └── reports/lab01/ папка для первой работы</pre>
+<p>В Linux каталог и папка означают одно и то же. <code>/</code> в начале пути означает корень, а между именами разделяет папки. Например, <code>/var/log</code> — папка log внутри var. <code>root</code> — имя администратора. Пользователь <code>student</code> может читать многие системные файлы и сохранять результаты в своей домашней папке.</p>
+<h3>Путь от домашней папки до файлов курса</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cd ~
+ls
+cd LinuxAnalysisCTI
+pwd
+ls -l labs
+</code></pre></div>
+<p><code>cd</code> меняет рабочую папку. После <code>cd ~</code> команда <code>cd LinuxAnalysisCTI</code> ищет папку внутри домашней. Это <strong>относительный путь</strong>. Путь <code>/home/student/LinuxAnalysisCTI</code> начинается от корня и работает из любой папки. Он называется <strong>абсолютным</strong>. В Linux регистр букв важен.</p>
+<div class="inspect">
+<div class="tokens"><small>Из чего состоит команда · Выберите фрагмент</small>
+<div class="token-row"><button type="button" data-field="ls" aria-pressed="true">ls</button><button type="button" class="gap" data-field="long" aria-pressed="false">-l</button><button type="button" class="gap" data-field="labs" aria-pressed="false">labs</button></div></div>
+<div class="token-key" aria-live="polite"><p data-explain="ls"><strong>Команда.</strong> Выводит список файлов и папок. Без пути смотрит в текущей папке.</p>
+<p data-explain="long" hidden><strong>Параметр.</strong> Буква l означает подробный список. В начале строки <code>d</code> указывает на каталог, <code>-</code> на обычный файл. Далее видны права, владелец, группа, размер и дата.</p>
+<p data-explain="labs" hidden><strong>Аргумент.</strong> Указывает, чьё содержимое нужно показать. Здесь это папка <code>labs</code>. Проверьте путь командой <code>pwd</code>, если папка не найдена.</p></div></div>
+<details class="rescue"><summary>Как прочитать права в начале строки ls -l</summary>
+<p>Разделите пример <code>drwxr-x---</code> на четыре части. Символ <code>d</code> обозначает каталог. Следующие тройки <code>rwx</code>, <code>r-x</code> и <code>---</code> относятся к владельцу, группе и остальным пользователям соответственно. Дефис означает отсутствие указанного права.</p>
+<p>Для обычного файла <code>r</code> означает чтение, <code>w</code> — запись, <code>x</code> — выполнение. Для каталога <code>r</code> разрешает увидеть список имён, <code>x</code> — проходить по пути, а сочетание <code>w</code> и <code>x</code> обычно позволяет создавать в нём новые файлы. Найдите в выводе каталог первой работы. Какие права у его владельца?</p>
+</details>
+<p>Выполните <code>cd ..</code> и снова <code>pwd</code>. Две точки обозначают родительскую папку. Вернитесь в папку курса, набрав <code>cd ~/Lin</code> и нажав <kbd>Tab</kbd> для дополнения имени. Нажмите <kbd>Enter</kbd> и проверьте путь через <code>pwd</code>.</p>
+<h3>Прочитайте файл без редактора</h3>
+<p>В <code>/etc/os-release</code> система хранит сведения о выпуске ОС. Каждая строка задаёт имя и значение. Найдите <code>PRETTY_NAME</code>. В Xubuntu там может быть указана базовая система Ubuntu.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat /etc/os-release
+head -n 2 /etc/os-release
+tail -n 2 /etc/os-release
+</code></pre></div>
+<p><code>cat</code> показывает весь файл, <code>head</code> — начало, <code>tail</code> — конец. Параметр <code>-n 2</code> задаёт число строк. Покажите последние <strong>три</strong> строки, изменив предыдущую команду стрелкой вверх.</p>
+<p>Откройте более длинный текст. Нажмите пробел для перехода вперёд, <kbd>b</kbd> для перехода назад. Наберите <code>/SSH</code>, нажмите <kbd>Enter</kbd> и найдите следующее совпадение клавишей <kbd>n</kbd>. Для выхода из <code>less</code> нажмите латинскую <kbd>q</kbd>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">less ~/LinuxAnalysisCTI/README.md
+</code></pre></div>
+<h3>Подготовьте свою копию</h3>
+<p>Создайте папку для результата и перейдите в неё. Параметр <code>-p</code> у <code>mkdir</code> создаёт также недостающие родительские папки. При успехе команды <code>mkdir</code> и <code>cd</code> обычно ничего не печатают.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mkdir -p ~/Workspace/reports/lab01
+cd ~/Workspace/reports/lab01
+pwd
+</code></pre></div>
+<p>Проверьте, что <code>pwd</code> заканчивается на <code>/Workspace/reports/lab01</code>. Теперь скопируйте бланк. <code>test -e</code> проверяет, есть ли файл. После <code>||</code> выполняется копирование только при отсутствии файла. В команде <code>cp</code> первый путь — исходник, точка в конце означает текущую папку.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">test -e observation.csv || cp ~/LinuxAnalysisCTI/labs/01-linux-logging/data/observation.csv .
+ls -l observation.csv
+head -n 1 observation.csv
+</code></pre></div>
+<p>Если увидите <code>No such file or directory</code>, выполните <code>ls ~/LinuxAnalysisCTI/labs/01-linux-logging/data</code>. Сверьте написание папок и имя файла. В Thunar перейдите из Home в <strong>Workspace → reports → lab01</strong> и найдите ту же копию.</p>
+<p class="checkpoint"><strong>Проверьте себя.</strong> Покажите, в какой папке останется исходный бланк, а в какой вы будете работать. Заголовок копии начинается с <code>source</code> и заканчивается <code>missing_fields</code>.</p>
+</section>
+<section id="step3">
+<h2><span>03</span>От работающей программы к журналу<small>15 мин</small></h2>
+<p>Когда вы набираете <code>ls</code>, система запускает программу. Работающий экземпляр программы называется <strong>процессом</strong>. У него есть числовой идентификатор <strong>PID</strong>. Программа <code>ls</code> уже закончила работу, а оболочка Bash продолжает ждать ваших команд.</p>
+<h3>Найдите две оболочки</h3>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">echo "$$"
+ps -p "$$" -o pid,comm
+</code></pre></div>
+<p><code>echo</code> выводит значение на экран. Bash подставляет вместо <code>$$</code> собственный PID. Команда <code>ps</code> показывает сведения о процессах. Параметр <code>-p</code> указывает номер, <code>-o pid,comm</code> оставляет две колонки — PID и имя процесса.</p>
+<p>Откройте второй терминал через <kbd>Ctrl+Alt+T</kbd> и повторите обе команды. Сравните имена и номера. Закройте только второе окно. Объясните, почему два процесса с одинаковым именем получили разные номера.</p>
+<h3>Кто собирает сообщения?</h3>
+<p>Некоторые программы работают в фоне, даже когда их окно не открыто. Например, служба <code>systemd-journald</code> принимает сообщения от программ и ядра. Службами в Xubuntu управляет система <code>systemd</code>. Через команду <code>systemctl</code> можно узнать их состояние.</p>
+<ol class="route" aria-label="Как сообщение доходит до аналитика">
+<li><b>Программа</b>Отправляет сообщение</li><li class="arrow" aria-hidden="true">→</li>
+<li><b>journald</b>Добавляет поля и хранит запись</li><li class="arrow" aria-hidden="true">→</li>
+<li><b>journalctl</b>Находит и показывает запись</li>
+</ol>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">systemctl show systemd-journald.service -p ActiveState -p MainPID
+ls /var/log
+</code></pre></div>
+<p><code>show</code> выводит свойства службы. Здесь каждый <code>-p</code> выбирает одно свойство. Найдите <code>ActiveState=active</code> и номер работающего процесса в <code>MainPID</code>. Сравните его с номером вашей оболочки. Одни и те же буквы параметров у разных команд могут иметь разный смысл.</p>
+<p>В <code>/var/log</code> встречаются текстовые журналы и каталоги. Набор зависит от установленных служб. Файлы журнала systemd имеют специальный формат. Для их чтения используйте <code>journalctl</code>. Записи могут храниться на диске в <code>/var/log/journal</code> или временно в <code>/run/log/journal</code>.</p>
+<h3>Сузьте поиск</h3>
+<p>Сначала посмотрите последние пять доступных записей текущей загрузки. Затем ограничьте выборку службой журнала. Найдите в каждой выборке время и имя отправителя.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -n 5 --no-pager
+journalctl -b -u systemd-journald.service -n 5 --no-pager
+</code></pre></div>
+<ul>
+<li><code>-b</code> оставляет записи с последнего запуска системы. <code>-n 5</code> выводит до пяти последних записей.</li>
+<li><code>-u</code> выбирает конкретную службу. <code>--no-pager</code> выводит результат прямо в терминал без перехода в просмотрщик.</li>
+</ul>
+<p>Теперь ограничьте поиск временем. Измените десять минут на две. Сколько строк осталось? Может ли равный результат объясняться параметром <code>-n</code>?</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b --since "10 minutes ago" -n 5 --no-pager
+</code></pre></div>
+<details class="rescue"><summary>Вижу мало строк, предупреждение о правах или No entries</summary>
+<p>Посмотрите на имя службы и время начала поиска. Повторите запрос без <code>--since</code>, затем без <code>-u</code>. Пользователю могут быть видны лишь собственные сообщения. При пустой выборке из системной службы переходите к опыту со своей меткой.</p>
+<p>Отсутствие видимых строк допускает несколько объяснений. В выбранное время могло не быть сообщений, фильтр мог исключить их, а учётной записи может не хватать прав. Запишите, что именно вы проверили.</p>
+</details>
+<fieldset class="question"><legend>Пять строк видны и за две, и за десять минут. Что можно утверждать?</legend>
+<div class="choices"><label><input autocomplete="off" type="radio" name="lastlines">За десять минут было ровно пять событий</label>
+<p class="feedback" role="status">Параметр -n 5 ограничивает выдачу. Повторите запрос без этого ограничения.</p>
+<label><input autocomplete="off" type="radio" name="lastlines">За две минуты видны хотя бы пять записей</label>
+<p class="feedback good" role="status">Верно. Более ранние сообщения могли остаться за пределами последних пяти. Одно действие тоже может породить несколько записей.</p></div></fieldset>
+</section>
+<section id="step4">
+<h2><span>04</span>Создайте и разберите запись<small>20 мин</small></h2>
+<p>Теперь известна причина события — вы сами отправите текст <code>course-start</code>. Чтобы найти его среди чужих сообщений, добавьте метку. Оставьте этот терминал открытым до конца опыта.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tag="cti-student-$(date +%s)"
+echo "$tag"
+</code></pre></div>
+<p><code>date +%s</code> возвращает число секунд с начала 1970 года по UTC. Конструкция <code>$(…)</code> подставляет результат команды в текст. Bash сохраняет получившуюся метку в переменной <code>tag</code>. При присваивании вокруг <code>=</code> нет пробелов. Чтобы прочитать переменную, пишут <code>"$tag"</code>.</p>
+<p>Скопируйте метку в свои заметки. Время её создания может отличаться от времени отправки сообщения. Отправьте сообщение <strong>один раз</strong>. Если терминал снова показал приглашение, переходите к чтению.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">logger -t "$tag" "course-start"
+</code></pre></div>
+<p>Утилита <code>logger</code> передаёт сообщение в журнал. Здесь <code>-t</code> задаёт метку, а в следующей команде параметр с такой же буквой отбирает записи по этой метке.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$tag" -o short-iso --no-pager
+</code></pre></div>
+<p>Формат <code>-o short-iso</code> показывает год, дату, время и смещение часового пояса. Сравните свою строку с учебным примером. Нажмите на время, имя компьютера, метку, число в скобках и текст.</p>
+<div class="inspect">
+<div class="tokens"><small>Пример записи · Под каждым фрагментом скрыто объяснение</small>
+<div class="token-row"><button type="button" data-field="stamp" aria-pressed="true">2026-12-17T10:53:07+03:00</button><button type="button" class="gap" data-field="hostname" aria-pressed="false">cti-lab</button><button type="button" class="gap" data-field="tag" aria-pressed="false">cti-student-1797493973</button><button type="button" data-field="pid" aria-pressed="false">[3588]</button><button type="button" data-field="message" aria-pressed="false">: course-start</button></div></div>
+<div class="token-key" aria-live="polite"><p data-explain="stamp"><strong>Когда?</strong> Буква T разделяет дату и время. Смещение <code>+03:00</code> показывает, на сколько местные часы опережают UTC.</p>
+<p data-explain="hostname" hidden><strong>Где?</strong> Сравните имя узла с выводом <code>hostname</code>. В подробной записи это поле <code>_HOSTNAME</code>.</p>
+<p data-explain="tag" hidden><strong>Под какой меткой?</strong> Это значение <code>SYSLOG_IDENTIFIER</code>. Отправитель задал его параметром <code>-t</code>. Имя программы уточните отдельно по <code>_COMM</code>.</p>
+<p data-explain="pid" hidden><strong>Какой процесс?</strong> Проверьте номер в <code>_PID</code>. Он относится к отправителю сообщения. У оболочки и у службы журнала свои номера.</p>
+<p data-explain="message" hidden><strong>Что передали?</strong> В поле <code>MESSAGE</code> хранится текст <code>course-start</code>. Двоеточие перед текстом служит разделителем.</p></div></div>
+<h3>Проверьте, где метка, а где имя программы</h3>
+<p>Покажите последнюю запись со всеми полями. <code>-n 1</code> выбирает одну запись, а <code>-o verbose</code> раскладывает её на множество строк. Найдите поля в любом порядке.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$tag" -n 1 -o verbose --no-pager
+</code></pre></div>
+<ul>
+<li>Какие значения <code>SYSLOG_IDENTIFIER</code> и <code>MESSAGE</code> вы задали сами?</li>
+<li>Сравните <code>_HOSTNAME</code> и <code>_PID</code> с краткой записью. Найдите <code>_COMM</code> — имя процесса, отправившего сообщение. Что стояло перед скобками в краткой записи?</li>
+<li>Найдите <code>_BOOT_ID</code>. Это идентификатор текущей загрузки. Как он поможет при сравнении событий до и после перезагрузки?</li>
+</ul>
+<details class="rescue"><summary>Записи нет, записей несколько или не видно поля</summary>
+<p>Проверьте <code>echo "$tag"</code>. Если вывод пуст, восстановите значение по заметкам командой <code>tag='ваша-метка'</code>, заменив текст внутри кавычек. Убедитесь, что читаете журнал после отправки. Повторите чтение через несколько секунд.</p>
+<p>Если отправили сообщение дважды, <code>-n 1</code> оставит самое позднее. Для чистого опыта можно повторить шаг 4 с новой меткой. Если в подробном выводе нет нужного поля, зафиксируйте пропуск. У соседней записи значение может быть другим.</p>
+</details>
+<p class="checkpoint"><strong>Конец первой части.</strong> Сохраните свою метку и отметьте, где нашли имя программы. После перерыва в том же терминале проверьте <code>echo "$tag"</code>. В новом окне восстановите метку. После перезагрузки создайте свежую запись по шагу 4, поскольку <code>-b</code> выберет новую загрузку.</p>
+</section>
+<section id="step5">
+<h2><span>05</span>Сопоставьте московское время и UTC<small>15 мин</small></h2>
+<p>UTC — единая шкала времени для сравнения событий на разных машинах. На московских часах в нашем опыте на три часа больше. Например, 18:20 в Москве соответствует 15:20 UTC того же дня. При переходе через полночь придётся изменить ещё и дату.</p>
+<fieldset class="question"><legend>В журнале 24 января, 01:15 по Москве. Какой момент стоит искать в UTC?</legend>
+<div class="choices"><label><input autocomplete="off" type="radio" name="midnight">24 января, 04:15</label>
+<p class="feedback" role="status">Проверьте направление. Московские часы уже опережают UTC на три часа.</p>
+<label><input autocomplete="off" type="radio" name="midnight">24 января, 22:15</label>
+<p class="feedback" role="status">Часы переведены верно, но при вычитании трёх часов мы перешли через полночь назад.</p>
+<label><input autocomplete="off" type="radio" name="midnight">23 января, 22:15</label>
+<p class="feedback good" role="status">Верно. Часовые пояса изменили показания часов и календарную дату. Сам момент сохранился.</p></div></fieldset>
+<h3>Прочитайте одно сообщение двумя способами</h3>
+<p>Проверьте метку и часовой пояс. Если метка пустая, вернитесь к подсказке в конце шага 4. На стенде ожидается <code>Europe/Moscow</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">echo "$tag"
 timedatectl show -p Timezone --value
 </code></pre></div>
-<ul>
-<li>Команды создают личную копию бланка. При повторном запуске ранее заполненный файл сохранится.</li>
-<li>Ожидаемый часовой пояс — <code>Europe/Moscow</code>. Если видите другую зону, выполните в Xubuntu <code>sudo timedatectl set-timezone Europe/Moscow</code> и повторите проверку.</li>
-</ul>
-</section>
-<section id="step2"><h2><span>02</span>Отправьте одно сообщение</h2><p>Если вы уже отправили сообщение в этой загрузке системы и сохранили метку, переходите к шагу 3.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">tag=&quot;cti-student-$(date +%s)&quot;
-echo &quot;$tag&quot;
-logger -t &quot;$tag&quot; &quot;course-start&quot;
+<p>Выполните первый запрос и предскажите результат второго. Префикс <code>TZ=Europe/Moscow</code> задаёт московское время для одной команды, даже если на стенде выбрана другая зона. Ключ <code>--utc</code> показывает время UTC. Настройки компьютера сохраняются.</p>
+<div class="cmd"><div class="cap"><span>Московское время</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">TZ=Europe/Moscow journalctl -b -t "$tag" -n 1 -o short-iso --show-cursor --no-pager
 </code></pre></div>
-<p>Запишите метку, которую покажет <code>echo</code>. Она начинается с <code>cti-student-</code> и поможет найти запись среди других сообщений. Команда <code>logger</code> передаёт метку и текст в системный журнал. При успешной отправке терминал обычно сразу возвращает приглашение.</p>
-</section>
-<section id="step3"><h2><span>03</span>Сравните краткую и полную запись</h2><div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t &quot;$tag&quot; -n 1 --no-pager
-journalctl -b -t &quot;$tag&quot; -n 1 -o verbose --no-pager
+<div class="cmd"><div class="cap"><span>Всемирное время</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$tag" -n 1 -o short-iso --utc --show-cursor --no-pager
 </code></pre></div>
-<p>Команда <code>journalctl</code> читает журнал. Параметр <code>-b</code> ограничивает поиск текущей загрузкой, <code>-t</code> отбирает сообщения по метке, <code>-n 1</code> оставляет последнюю запись. Параметр <code>-o verbose</code> раскрывает её поля.</p>
-<p>В кратком выводе найдите <code>course-start</code> и номер процесса (PID) в квадратных скобках. В полном выводе найдите <code>MESSAGE</code>, <code>SYSLOG_IDENTIFIER</code>, <code>_HOSTNAME</code>, <code>_COMM</code> и <code>_PID</code>. Сопоставьте их с краткой строкой. Что стоит перед квадратными скобками? Совпадает ли это значение с <code>_COMM</code>? Найдите также <code>_BOOT_ID</code> — идентификатор текущей загрузки.</p>
-<p><strong>Если запись не нашлась</strong></p>
-<ul>
-<li>Проверьте <code>echo &quot;$tag&quot;</code>. В новом терминале подставьте метку из шага 2 в команду <code>tag='ваша-сохранённая-метка'</code> и повторите чтение.</li>
-<li>При ограничении доступа в учебной ВМ повторите чтение через <code>sudo journalctl</code> с теми же параметрами.</li>
-<li>После перезагрузки <code>-b</code> покажет уже другую загрузку. Для нового опыта повторите шаг 2.</li>
-</ul>
-</section>
-<section id="step4"><h2><span>04</span>Сравните МСК и UTC</h2><p>Запросите запись ещё дважды. Формат <code>short-iso</code> показывает дату и время со смещением. Первая команда использует часовой пояс стенда. Во второй <code>--utc</code> меняет только отображение времени.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t &quot;$tag&quot; -n 1 -o short-iso --show-cursor --no-pager
-journalctl -b -t &quot;$tag&quot; -n 1 -o short-iso --utc --show-cursor --no-pager
+<p>Параметр <code>--show-cursor</code> добавляет указатель на последнюю показанную запись. Сравните значения после <code>-- cursor:</code> целиком. В этом опыте одинаковый курсор подтверждает, что два вывода ссылаются на одну запись журнала. Совпадения текста и секунд для этого недостаточно.</p>
+<p>Для таблицы оставьте под рукой обе отметки со смещениями и поля из <code>verbose</code>. Запишите отдельно, совпали ли курсоры. Полные курсоры и системные идентификаторы в отчёт переносить не нужно.</p>
+<details class="rescue"><summary>Как проверить перевод времени ещё одним способом</summary>
+<p>Подставьте свою московскую отметку в одинарных кавычках. <code>date</code> с параметром <code>-d</code> читает заданное время, <code>-u</code> переводит результат в UTC, <code>-Is</code> задаёт формат до секунд. Сравните и часы, и дату.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">date -u -d '2026-01-24T01:15:00+03:00' -Is
 </code></pre></div>
-<ol>
-<li>В первой строке каждого вывода найдите дату и время. Сохраните обе отметки целиком, включая <code>+03:00</code> и <code>+00:00</code>. Сравните метку, узел, PID и сообщение.</li>
-<li>Сравните значения после <code>-- cursor:</code>. Параметр <code>--show-cursor</code> показывает курсор — указатель на конкретную запись журнала. В отчёте достаточно указать, совпали ли курсоры.</li>
-</ol>
-<p>Проверьте перевод времени. Замените значение в кавычках своей московской отметкой и сравните результат со второй строкой.</p>
-<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">date -u -d '2026-12-17T10:53:07+03:00' -Is
-</code></pre></div>
-<p>Число в конце метки показывает, когда вы выполнили <code>date +%s</code>. До вызова <code>logger</code> могло пройти несколько секунд. В бланк перенесите время из <code>journalctl</code>.</p>
+<p>У этого примера получится <code>2026-01-23T22:15:00+00:00</code>. Если ваша проверка даёт другое время, убедитесь, что скопировали всё смещение, включая его знак.</p>
+</details>
+<p class="checkpoint"><strong>Вернитесь к вопросу дежурного.</strong> Чем различаются показания часов? Сколько секунд прошло между обозначенными моментами? Какой результат позволяет проверить, одну ли запись вы прочитали?</p>
 </section>
-<section id="step5"><h2><span>05</span>Откройте бланк в LibreOffice Calc</h2><p>В терминале Xubuntu выполните команду. Если при первом запуске появится окно <strong>Welcome to LibreOffice</strong>, оставьте стандартное оформление и нажмите <strong>Close</strong>.</p>
+<section id="step6">
+<h2><span>06</span>Проверьте, что пропускает фильтр<small>25 мин</small></h2>
+<p>Дежурный просит показать только предупреждения от одной программы. В журнале у сообщения есть приоритет <code>PRIORITY</code>. Его выбирает отправитель. Сравните результаты поиска по порогу и по точному значению.</p>
+<details class="visual"><summary>Восемь уровней приоритета от 0 до 7</summary>
+<div class="table-wrap"><table><thead><tr><th>Значение</th><th>Как прочитать</th><th>Пример смысла</th></tr></thead>
+<tbody>
+<tr><td>0 · emerg</td><td>Авария</td><td>Системой невозможно пользоваться</td></tr>
+<tr><td>1 · alert</td><td>Срочно</td><td>Требуется немедленное вмешательство</td></tr>
+<tr><td>2 · crit</td><td>Критическое состояние</td><td>Ключевая подсистема недоступна</td></tr>
+<tr><td>3 · err</td><td>Ошибка</td><td>Операция завершилась неудачно</td></tr>
+<tr><td>4 · warning</td><td>Предупреждение</td><td>Свободное место заканчивается</td></tr>
+<tr><td>5 · notice</td><td>Значимое событие</td><td>Программа применила новые настройки</td></tr>
+<tr><td>6 · info</td><td>Информация</td><td>Началась обработка файла</td></tr>
+<tr><td>7 · debug</td><td>Отладка</td><td>Промежуточное значение переменной</td></tr>
+</tbody></table></div>
+<p>Примеры условные. Разные программы могут присвоить похожим событиям разный приоритет.</p></details>
+<p>Чем меньше число, тем выше важность. <code>info</code> имеет номер 6, <code>warning</code> — 4, <code>err</code> — 3. У <code>journalctl</code> параметр <code>-p 4</code> задаёт порог от 0 до 4 включительно. Диапазон <code>-p 4..4</code> задаёт ровно один уровень.</p>
+<h3>Тренажёр. Найдите одно предупреждение</h3>
+<p>Ниже четыре учебных сообщения за один день. Представьте, что сейчас 09:20. Сначала выберите метку <code>backup</code>, затем порог до 4. Объясните, почему осталась ошибка. Добейтесь, чтобы на экране осталось только предупреждение <code>backup</code>.</p>
+<div class="journal-demo" role="group" aria-label="Тренажёр фильтров journalctl">
+<div class="demo-head"><strong>Журнал учебного сервера</strong><button type="button" data-reset-journal>Сбросить фильтры</button></div>
+<div class="demo-filters">
+<label>Метка<select autocomplete="off" data-filter="tag"><option value="">Все метки</option><option>backup</option><option>sync</option></select></label>
+<label>Приоритет<select autocomplete="off" data-filter="level"><option value="">Все уровни</option><option value="4">До 4 включительно</option><option value="4..4">Только 4</option><option value="3">До 3 включительно</option></select></label>
+<label>Время начала<select autocomplete="off" data-filter="since"><option value="">С начала загрузки</option><option value="09:10:00">С 09:10</option><option value="09:15:00">С 09:15</option></select></label>
+</div>
+<code data-query>journalctl -b --no-pager</code>
+<output aria-live="polite">Показано 4 из 4</output>
+<div class="line" data-time="09:02:00" data-tag="backup" data-priority="6"><time>09:02:00</time><b>backup</b><em>6 info</em><span>Начало копирования</span></div>
+<div class="line" data-time="09:10:00" data-tag="backup" data-priority="4"><time>09:10:00</time><b>backup</b><em>4 warning</em><span>Мало места</span></div>
+<div class="line" data-time="09:12:00" data-tag="sync" data-priority="4"><time>09:12:00</time><b>sync</b><em>4 warning</em><span>Задержка передачи</span></div>
+<div class="line" data-time="09:16:00" data-tag="backup" data-priority="3"><time>09:16:00</time><b>backup</b><em>3 err</em><span>Копирование прервано</span></div>
+<p data-empty hidden>Под эти условия не подходит ни одна из четырёх записей. Снимите одно ограничение и повторите сравнение.</p>
+</div>
+<p>Оставьте точный уровень 4 и передвиньте начало поиска на 09:15. Что скрылось? Сбросьте фильтры. Это локальная модель, она работает только с четырьмя строками на странице. Показанная команда иллюстрирует условия поиска.</p>
+<h3>Свой опыт в Xubuntu</h3>
+<p>Создайте четыре безобидных сообщения с текстом учебной проверки. Мы сами назначаем им приоритеты. Эти сообщения не запускают копирование и не вызывают сбой. Новая переменная <code>series</code> позволит отделить их от <code>course-start</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">series="cti-test-$(date +%s)"
+echo "$series"
+logger -t "$series" -p user.info "demo-start"
+logger -t "$series" -p user.warning "demo-space"
+logger -t "$series-alt" -p user.warning "demo-delay"
+logger -t "$series" -p user.err "demo-stop"
+</code></pre></div>
+<p>У <code>logger</code> запись <code>-p user.warning</code> задаёт категорию пользовательских сообщений <code>user</code> и уровень <code>warning</code>. Суффикс <code>-alt</code> в третьей отправке создаёт вторую метку. Запишите обе метки. При повторном запуске начните с новой переменной, чтобы отделить повтор от первого опыта.</p>
+<p>Перед чтением предскажите количество совпадений, если искать только по первой метке. Проверьте два запроса. Для удобства <code>-o cat</code> показывает только текст каждого сообщения.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$series" -o cat --no-pager
+journalctl -b -t "$series" -p warning -o cat --no-pager
+</code></pre></div>
+<p>Сравните списки по именам сообщений. Почему <code>demo-delay</code> отсутствует уже в первом запросе? Почему <code>demo-stop</code> виден во втором?</p>
+<h3>Самостоятельно. Соберите запрос дежурного</h3>
+<p>Покажите <strong>только предупреждения от обеих меток</strong>. Затем уберите первую метку из запроса, оставив только метку с окончанием <code>-alt</code>. Сохраните в заметках свою первую команду и текст сообщений для каждого из двух запросов.</p>
+<details class="rescue"><summary>Подсказка 1 · Что изменить в уже знакомой команде?</summary>
+<p>Стрелкой вверх верните последний запрос. Вспомните, как в тренажёре исключили ошибку уровня 3. Уровень можно записать именем или числом.</p></details>
+<details class="rescue"><summary>Подсказка 2 · Как искать по двум меткам?</summary>
+<p>Дважды задайте <code>-t</code> в одной команде. Достаточно совпадения с одной из указанных меток. Ограничение приоритета действует на обе.</p></details>
+<details class="rescue"><summary>Проверить синтаксис после своей попытки</summary>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$series" -t "$series-alt" -p 4..4 -o cat --no-pager
+</code></pre></div>
+<p>Для второй выборки удалите из этой команды пару <code>-t "$series"</code>. Если видите повторяющиеся сообщения, сверяйте метку, время и PID без параметра <code>-o cat</code>.</p></details>
+<p class="checkpoint"><strong>Проверка с изменённым условием.</strong> Придумайте свой короткий текст и добавьте ещё одно сообщение <code>user.info</code> под второй меткой. Предскажите, изменится ли выборка предупреждений. Проверьте отдельно, что новая запись появилась в выдаче без ограничения приоритета.</p>
+</section>
+<section id="step7">
+<h2><span>07</span>Запишите наблюдения и проверьте CSV<small>15 мин</small></h2>
+<p>Вернитесь к сообщению <code>course-start</code> из шагов 4 и 5. В таблице будет одна строка заголовков и два представления этой записи. Сообщения из опыта с приоритетами понадобятся для вывода.</p>
+<p><strong>CSV</strong> — текстовый файл с таблицей. В нашем бланке запятые отделяют столбцы, а каждая новая строка содержит одно наблюдение. Calc показывает столбцы буквами, строки — числами. Ячейка <code>C2</code> находится на пересечении столбца C и строки 2.</p>
+<details class="rescue"><summary>Как снова показать метку, поля и две отметки времени</summary>
+<p>Убедитесь, что <code>echo "$tag"</code> выводит метку из шага 4. Если переменная пустая, восстановите её по заметкам.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">journalctl -b -t "$tag" -n 1 -o verbose --no-pager
+TZ=Europe/Moscow journalctl -b -t "$tag" -n 1 -o short-iso --show-cursor --no-pager
+journalctl -b -t "$tag" -n 1 -o short-iso --utc --show-cursor --no-pager
+</code></pre></div>
+</details>
+<h3>Откройте копию в LibreOffice Calc</h3><p>В терминале Xubuntu выполните команду. Если при первом запуске появится окно <strong>Welcome to LibreOffice</strong>, оставьте стандартное оформление и нажмите <strong>Close</strong>.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">libreoffice --calc ~/Workspace/reports/lab01/observation.csv
 </code></pre></div>
 <p>В окне <strong>Text Import</strong> проверьте настройки перед нажатием <strong>OK</strong>.</p>
 <ol>
 <li>В поле <strong>Character set</strong> выберите <strong>Unicode (UTF-8)</strong>.</li>
 <li>Выберите <strong>Separated by</strong> и оставьте только <strong>Comma</strong>. В файле CSV поля разделены запятыми.</li>
-<li>Снимите флажок <strong>Detect special numbers</strong>. В области <strong>Fields</strong> нажмите <strong>Standard</strong> над третьим столбцом <code>time</code> и выберите <strong>Column type → Text</strong>.</li>
+<li>Снимите флажки <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. В области <strong>Fields</strong> нажмите <strong>Standard</strong> над третьим столбцом <code>time</code> и выберите <strong>Column type → Text</strong>.</li>
 <li>Убедитесь, что видно восемь заголовков от <code>source</code> до <code>missing_fields</code>, а над <code>time</code> стоит <strong>Text</strong>. Нажмите <strong>OK</strong>.</li>
 </ol>
-<details class="visual"><summary>Как выглядит окно импорта CSV</summary><figure><button class="zoom" type="button" aria-label="Увеличить снимок. При открытии CSV выбраны Unicode (UTF-8), только Comma и тип Text над time."><img alt="При открытии CSV выбраны Unicode (UTF-8), только Comma и тип Text над time." src="images/calc-open.svg" /></button><figcaption>При открытии файла отметьте <strong>Comma</strong>. Проверьте, что над <code>time</code> стоит <strong>Text</strong>.</figcaption></figure></details></section>
-<section id="step6"><h2><span>06</span>Заполните две строки</h2><p>Сохраните заголовки в первой строке. В строку 2 внесите наблюдение в МСК, в строку 3 — в UTC. Для ручного ввода выделите <strong>C2:C3</strong> и задайте <strong>Ctrl+1 → Numbers → Text → OK</strong> до ввода дат. Удобно сначала заполнить <code>A2:H2</code>, скопировать эту строку в <code>A3:H3</code> и изменить только <code>A3</code> и <code>C3</code>.</p>
+<details class="visual"><summary>Как выглядит окно импорта CSV</summary><figure><button class="zoom" type="button" aria-label="Увеличить снимок. При открытии CSV выбраны Unicode (UTF-8), только Comma и тип Text над time."><img alt="При открытии CSV выбраны Unicode (UTF-8), только Comma и тип Text над time." src="images/calc-open.svg" /></button><figcaption>При открытии файла отметьте <strong>Comma</strong>. Проверьте, что над <code>time</code> стоит <strong>Text</strong>.</figcaption></figure></details>
+<h3>Заполните две строки своими данными</h3><p>Сохраните заголовки в первой строке. В строку 2 внесите наблюдение в МСК, в строку 3 — в UTC. Для ручного ввода выделите <strong>C2:C3</strong> и задайте <strong>Ctrl+1 → Numbers → Text → OK</strong> до ввода дат. Удобно сначала заполнить <code>A2:H2</code>, скопировать эту строку в <code>A3:H3</code> и изменить только <code>A3</code> и <code>C3</code>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -149,43 +390,79 @@ journalctl -b -t &quot;$tag&quot; -n 1 -o short-iso --utc --show-cursor --no-pag
 </tr>
 </tbody>
 </table></div>
-<p>Если нужного поля нет даже в полном выводе, укажите в его ячейке «нет данных» и впишите имя поля в H. Несколько имён разделяйте пробелом.</p>
-<details class="visual"><summary>Вставка из буфера и ошибка с двоеточиями</summary><p>Если вы уже заполнили таблицу вручную, переходите к шагу 7. Для вставки из буфера подготовьте в Mousepad две строки в порядке A–H. Между полями нажимайте <strong>Tab</strong>, между строками — <strong>Enter</strong>. Сырая строка <code>journalctl</code> для такой вставки не подходит.</p>
+<p>Если в конце отметки стоит <code>+0300</code> или <code>+0000</code>, добавьте двоеточие между часами и минутами смещения. В таблице нужны <code>+03:00</code> и <code>+00:00</code>. Букву <code>Z</code> в конце отметки UTC замените на <code>+00:00</code>. Само время при такой замене остаётся прежним.</p>
+<p>Если нужного поля нет даже в полном выводе, укажите в его ячейке «нет данных» и впишите имя поля в H. Если все поля доступны в кратком выводе, укажите в H «нет пропусков». Несколько имён разделяйте пробелом.</p>
+<details class="visual"><summary>Вставка из буфера и ошибка с двоеточиями</summary><p>Если вы уже заполнили таблицу вручную, переходите к сохранению файла ниже. Для вставки из буфера подготовьте в Mousepad две строки в порядке A–H. Между полями нажимайте <strong>Tab</strong>, между строками — <strong>Enter</strong>. Сырая строка <code>journalctl</code> для такой вставки не подходит.</p>
 <div class="paste-choice"><div><p>Скопируйте две строки без заголовков. В Calc щёлкните по ячейке <strong>A2</strong> и нажмите <strong>Ctrl+Shift+V</strong>.</p><p>В окне <strong>Paste Special</strong> выберите <strong>Use text import dialog</strong> и нажмите <strong>OK</strong>. Если видите <strong>Bitmap Image (BMP)</strong>, нажмите <strong>Cancel</strong> и ещё раз скопируйте обе строки из Mousepad.</p></div><figure><button class="zoom" type="button" aria-label="Увеличить снимок. Окно Paste Special. Вторая строка списка — Use text import dialog."><img alt="Окно Paste Special. Вторая строка списка — Use text import dialog." src="images/calc-special.svg" /></button><figcaption>Здесь выделен первый пункт. Выберите второй.</figcaption></figure></div>
 <ol>
 <li>В окне <strong>Text Import</strong> выберите <strong>Separated by</strong> и оставьте только <strong>Tab</strong>. На обоих снимках выбрана кодировка <strong>Unicode (UTF-8)</strong>. Если при вставке из буфера Calc предложил другую кодировку и текст читается правильно, оставьте её. Сам CSV сохраняйте в <strong>UTF-8</strong>.</li>
-<li>Снимите флажок <strong>Detect special numbers</strong>. Нажмите <strong>Standard</strong> над датой в третьем столбце и выберите <strong>Column type → Text</strong>.</li>
+<li>Снимите флажки <strong>Detect special numbers</strong> и <strong>Evaluate formulas</strong>. На снимках ниже сравнивайте только разделители и результат в третьем столбце. Обработку формул при вставке оставьте выключенной. Нажмите <strong>Standard</strong> над датой в третьем столбце и выберите <strong>Column type → Text</strong>.</li>
 <li>Проверьте обе строки в области <strong>Fields</strong>. В третьем столбце должны поместиться дата, время и смещение, а в четвёртом должно появиться имя узла. Прокрутите предпросмотр вправо и убедитесь, что всего столбцов восемь. Затем нажмите <strong>OK</strong>.</li>
 </ol>
 <p><strong>Если время разделилось на части</strong>, проверьте, какой переключатель выбран. В режиме <strong>Detected (Tab :)</strong> Calc считает двоеточие вторым разделителем. Тип <strong>Text</strong> не объединяет разделённые значения. Выберите <strong>Separated by</strong>, оставьте только <strong>Tab</strong> и снова задайте <strong>Text</strong> над датой. Если уже нажали <strong>OK</strong>, отмените вставку через <strong>Ctrl+Z</strong> и повторите её.</p>
-<div class="pair"><figure class="err"><button class="zoom" type="button" aria-label="Открыть окно целиком. Режим Detected (Tab :) разделил время на четыре столбца, хотя у третьего столбца стоит Text."><img alt="Режим Detected (Tab :) разделил время на четыре столбца, хотя у третьего столбца стоит Text." src="images/calc-split.svg" /></button><figcaption><strong>Ошибка</strong> В режиме <strong>Detected (Tab :)</strong> минуты попали в отдельный столбец.</figcaption></figure><figure class="ok"><button class="zoom" type="button" aria-label="Открыть окно целиком. В режиме Separated by выбран только Tab. Время со смещением помещается в третьем столбце, за ним идёт имя узла."><img alt="В режиме Separated by выбран только Tab. Время со смещением помещается в третьем столбце, за ним идёт имя узла." src="images/calc-paste.svg" /></button><figcaption><strong>Исправлено</strong> При выборе только <strong>Tab</strong> время вместе со смещением осталось в одной ячейке.</figcaption></figure></div><small>Нажмите на снимок, чтобы увидеть окно целиком.</small></details></section>
-<section id="step7"><h2><span>07</span>Сохраните и проверьте CSV</h2><ol>
+<div class="pair"><figure class="err"><button class="zoom" type="button" aria-label="Открыть окно целиком. Режим Detected (Tab :) разделил время на четыре столбца, хотя у третьего столбца стоит Text."><img alt="Режим Detected (Tab :) разделил время на четыре столбца, хотя у третьего столбца стоит Text." src="images/calc-split.svg" /></button><figcaption><strong>Ошибка</strong> В режиме <strong>Detected (Tab :)</strong> минуты попали в отдельный столбец.</figcaption></figure><figure class="ok"><button class="zoom" type="button" aria-label="Открыть окно целиком. В режиме Separated by выбран только Tab. Время со смещением помещается в третьем столбце, за ним идёт имя узла."><img alt="В режиме Separated by выбран только Tab. Время со смещением помещается в третьем столбце, за ним идёт имя узла." src="images/calc-paste.svg" /></button><figcaption><strong>Исправлено</strong> При выборе только <strong>Tab</strong> время вместе со смещением осталось в одной ячейке.</figcaption></figure></div><small>Нажмите на снимок, чтобы увидеть окно целиком.</small></details>
+<h3>Сохраните и проверьте CSV</h3><ol>
 <li>Если в столбце <strong>F</strong> видны <code>###</code> или часть текста скрыта, выделите столбцы <strong>A–H</strong>. Для этого протяните мышью по буквам от <strong>A</strong> до <strong>H</strong>. Дважды щёлкните по границе между <strong>H</strong> и <strong>I</strong> в строке с буквами. Calc подберёт ширину каждого выделенного столбца.<details class="visual width-help"><summary>Как выглядит таблица до и после подбора ширины</summary><figure class="cells"><button class="zoom" type="button" aria-label="Увеличить снимок. Выделенные столбцы A–H до и после подбора ширины. Вместо решёток в F появился номер процесса 3588."><img alt="Выделенные столбцы A–H до и после подбора ширины. Вместо решёток в F появился номер процесса 3588." src="images/calc-width.svg" /></button><figcaption>После подбора ширины в столбце C видны обе отметки времени, а в F вместо решёток появился PID.</figcaption></figure></details></li>
 <li>Нажмите <strong>Ctrl+S</strong>. Если Calc предложит сменить формат, выберите <strong>Use Text CSV Format</strong>. При запросе параметров экспорта укажите <strong>UTF-8</strong> и <strong>запятую</strong>. Табуляция нужна только при вставке из буфера.</li>
 <li>Закройте Calc и вернитесь в терминал. Посмотрите, что записано на диске.</li>
 </ol>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">cat ~/Workspace/reports/lab01/observation.csv
 </code></pre></div>
-<p>Найдите заголовок и две строки данных. Первая отметка времени заканчивается на <code>+03:00</code>, вторая — на <code>+00:00</code>. Значения в B и D–H совпадают. Терминал может переносить длинные строки на экране. Проверить структуру самого файла можно одной командой.</p>
+<p>Найдите заголовок и две строки данных. Первая отметка времени заканчивается на <code>+03:00</code>, вторая — на <code>+00:00</code>. Значения в B и D–H совпадают. Терминал может переносить длинные строки на экране. Следующая команда запускает готовую программу проверки на Python. Она читает заголовки, считает поля и сравнивает значения времени.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">python3 ~/LinuxAnalysisCTI/labs/01-linux-logging/check_observation.py
 </code></pre></div>
 <p>Скрипт читает только бланк и сохранённый CSV. При ошибке исправьте указанную ячейку или параметры импорта, сохраните таблицу и повторите проверку. При успехе появится строка <code>OK — две строки по восемь полей. МСК и UTC указывают на один момент.</code> Сами значения, в том числе метку и PID, сверьте с выводом <code>journalctl</code>.</p>
 </section>
-<section id="step8"><h2><span>08</span>Сформулируйте вывод</h2><p>Откройте файл в Mousepad. Составьте короткий абзац по своим наблюдениям и сохраните его сочетанием <strong>Ctrl+S</strong>.</p>
+
+<section id="step8">
+<h2><span>08</span>Проверьте версию дежурного<small>10 мин</small></h2>
+<p>Дежурный утверждает, что за ночь программа трижды запустила задачу. Перед вами его сводка с одного компьютера за одну загрузку. В ней одинаковые полные курсоры заменены одинаковыми короткими обозначениями K7 и K8. Время приведено с исходными смещениями.</p>
+<div class="table-wrap">
+<table aria-label="Три строки сводки дежурного">
+<thead><tr><th>Строка</th><th>Время</th><th>Метка, PID и текст</th><th>Курсор</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><code>2026-01-24T00:02:09+03:00</code></td><td><code>job[812]: start</code></td><td>K7</td></tr>
+<tr><td>B</td><td><code>2026-01-23T21:02:09+00:00</code></td><td><code>job[812]: start</code></td><td>K7</td></tr>
+<tr><td>C</td><td><code>2026-01-23T21:02:10+00:00</code></td><td><code>job[915]: start</code></td><td>K8</td></tr>
+</tbody></table></div>
+<p>Переведите A в UTC. Сколько разных записей показано? Какую часть утверждения дежурного можно проверить по этим полям? Сначала сформулируйте своё объяснение.</p>
+<details class="rescue"><summary>Подсказка к сводке</summary><p>Соберите вместе строки с одним курсором. В каждой группе сравните время, PID и сообщение. Посмотрите, есть ли идентификатор самой задачи и сообщение о её завершении.</p></details>
+<fieldset class="question"><legend>Сколько исходных записей подтверждает сводка?</legend>
+<div class="choices"><label><input autocomplete="off" type="radio" name="newcase">Одна</label>
+<p class="feedback" role="status">У текста start есть как минимум два отправителя с разными PID. Сравните и курсоры.</p>
+<label><input autocomplete="off" type="radio" name="newcase">Две</label>
+<p class="feedback good" role="status">Верно. A и B указывают на одну запись. C имеет другой курсор. Теперь объясните, что ещё потребуется для проверки числа запусков.</p>
+<label><input autocomplete="off" type="radio" name="newcase">Три</label>
+<p class="feedback" role="status">Сравните A и B после перевода в UTC. Учитывайте, что изменилась и календарная дата.</p></div></fieldset>
+<h3>Зафиксируйте свой вывод</h3>
+<p>Откройте текстовый редактор Mousepad. Если файл уже содержит старый вывод, сохраните его и добавьте новый абзац с датой опыта. Вставлять команды из журнала в терминал не нужно.</p>
 <div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">mousepad ~/Workspace/reports/lab01/conclusion.txt
 </code></pre></div>
-<ul>
-<li>Какое сообщение и метку вы задали? Какие поля добавила система? Что удалось выяснить только из <code>verbose</code>?</li>
-<li>Приведите обе отметки со смещениями. На сколько часов отличаются показания? Сколько времени прошло между обозначенными моментами?</li>
-<li>По каким признакам вы связали две строки с одной записью? Что показало сравнение курсоров?</li>
-<li>Почему для сопоставления записей после перезагрузки недостаточно PID? Чем помогает <code>_BOOT_ID</code>?</li>
-</ul>
-<p><strong>Перед сдачей</strong> проверьте, что в <code>~/Workspace/reports/lab01/</code> сохранены <code>observation.csv</code> и <code>conclusion.txt</code>. Полные значения курсора, <code>_BOOT_ID</code> и <code>_MACHINE_ID</code> в вывод не включайте. Теперь сверьте свои объяснения с <a href="#answer">разбором</a>.</p>
+<p>Запишите три коротких абзаца. Для каждого вывода приведите наблюдение, на котором он основан.</p>
+<ol>
+<li><strong>Своя запись.</strong> Приведите метку и обе отметки со смещениями. Что видно только в подробной записи? Сколько времени прошло между двумя обозначенными моментами? Совпали ли курсоры? Почему PID после перезагрузки недостаточно?</li>
+<li><strong>Фильтр.</strong> Приведите свой запрос для двух меток, какие сообщения он оставил и какое исчезло при выборе одной метки. Как повлияло новое сообщение уровня <code>info</code>?</li>
+<li><strong>Сводка дежурного.</strong> Какие строки связаны между собой? Что можно установить, а для чего понадобятся дополнительные данные?</li>
+</ol>
+<p>Нажмите <kbd>Ctrl+S</kbd>, закройте редактор и проверьте папку в Thunar или через терминал. В ней должны быть заполненные <code>observation.csv</code> и <code>conclusion.txt</code>. Не включайте в ответ полные курсоры, <code>_BOOT_ID</code> или <code>_MACHINE_ID</code>.</p>
+<div class="cmd"><div class="cap"><span>Терминал Xubuntu</span><button type="button" class="copy">Скопировать</button></div><pre><code class="language-bash">ls -l ~/Workspace/reports/lab01
+cat ~/Workspace/reports/lab01/conclusion.txt
+</code></pre></div>
+<p class="checkpoint"><strong>Теперь откройте <a href="#answer">разбор</a>.</strong> Если ответ отличается, найдите первое расхождение в своих наблюдениях. В следующей работе тот же приём поможет отличить число строк от числа попыток входа по SSH.</p>
 </section>
-
-<details id="answer"><summary>Разбор работы</summary>
-<div class="answercontent"><h2>Как прочитать строку</h2>
-<p>В одном из запусков на учебном стенде краткая запись выглядела так.</p>
+<details id="answer"><summary>Разбор работы · Откройте после своего вывода</summary>
+<div class="answercontent">
+<h2>Сколько записей в дежурной сводке?</h2>
+<p>В строках A и B совпадают курсор K7, узел, метка, номер процесса и текст. Время B получено вычитанием трёх часов с переходом на 23 января. Строка C относится к другой записи. У неё курсор K8, другой PID и время на секунду позже.</p>
+<p>Итак, три строки показывают две записи. Мы можем установить число записей. Чтобы узнать, сколько задач действительно запустилось или завершилось, нужны дополнительные сведения, например идентификаторы заданий и сообщения о результате.</p>
+<h2>Как меняется выборка</h2>
+<p>В тренажёре у <code>backup</code> одно предупреждение «Мало места» в 09:10. После 09:15 у этой программы есть только запись в 09:16. У неё уровень 3, поэтому при точном отборе уровня 4 выдача опустеет. Сбросьте только ограничение времени. Предупреждение снова появится.</p>
+<p>Сразу после четырёх отправок у первой метки три сообщения. Порог <code>warning</code> оставляет два — <code>demo-space</code> и <code>demo-stop</code>. Приоритет 3 у ошибки выше, чем 4 у предупреждения. Точный диапазон <code>4..4</code> и две метки дают <code>demo-space</code> и <code>demo-delay</code>. Со второй меткой остаётся только <code>demo-delay</code>.</p>
+<p>После добавления своего сообщения <code>info</code> оно появится в полной выдаче по второй метке. Запрос предупреждений сохранит прежний результат. Поэтому вывод о том, что никаких сообщений больше нет, был бы ошибочным.</p>
+<h2>Что вы наблюдали в Linux</h2>
+<p>Команда <code>cd ..</code> меняет рабочую папку оболочки. <code>pwd</code> показывает новый путь. Для последних трёх строк подходит <code>tail -n 3 /etc/os-release</code>. В двух окнах работают отдельные экземпляры Bash. У каждого свой PID. Служба журнала — ещё один процесс.</p>
+<h2>Как прочитать строку</h2>
+<p>Ниже приведён пример с учебного стенда. Сравните состав полей со своей строкой.</p>
 <div class="cmd"><pre><code class="language-text">2026-12-17T10:53:07+03:00 cti-lab cti-student-1797493973[3588]: course-start
 </code></pre></div>
 <ul>
@@ -218,7 +495,7 @@ journalctl -b -t &quot;$tag&quot; -n 1 -o short-iso --utc --show-cursor --no-pag
 <h2>Почему одного PID недостаточно</h2>
 <p>После завершения процесса Linux может снова выдать его номер. Поле <code>_BOOT_ID</code> помогает отличить одну загрузку системы от другой. Даже в пределах одной загрузки PID может повториться. Для конкретной записи сравнивайте курсор, а при анализе событий учитывайте также время, узел и программу.</p>
 </div></details>
-<footer><h3>Справочные материалы</h3><p><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">Справочник journalctl</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html">Поля журнала</a></p>
+<footer><h3>Справочные материалы</h3><p>На стенде откройте <code>man journalctl</code> или <code>man logger</code> и нажмите <kbd>q</kbd> для выхода. Для ссылок ниже понадобится интернет.</p><p><a href="https://man7.org/linux/man-pages/man1/logger.1.html">Уровни и метки logger</a> · <a href="https://man7.org/linux/man-pages/man1/journalctl.1.html">Фильтры и курсор journalctl</a></p><p><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">Справочник journalctl</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html">Поля журнала</a></p>
 <p><a href="https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html">Импорт текста в Calc</a> · <a href="https://help.libreoffice.org/latest/en-US/text/scalc/guide/csv_files.html">Открытие и сохранение CSV</a></p>
 </footer>
 </main></div>

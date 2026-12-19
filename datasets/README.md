@@ -6,6 +6,7 @@
 |---|---:|---|
 | [Вводный SSH](synthetic/ssh-basic/ssh-sample.log) | 12 строк | Отказ и последующий вход |
 | [SSH32](synthetic/ssh-32-episodes/events.log) | 137 строк | 32 эпизода, [эталон](synthetic/ssh-32-episodes/labels.csv) открывается после анализа |
+| [SSH16](synthetic/ssh-transfer16/README.md) | 66 строк и 16 эпизодов | Проверка заранее выбранного правила в практикуме 07★ |
 | [blocklist.de](indicators/blocklist-de/README.md) | 10 IPv4 | Совпадения в сохранённой выборке от 22.11.2026 |
 | [Loghub v8](public/loghub/README.md) | 655 147 и 56 482 строки | Отдельные журналы OpenSSH и ошибок Apache |
 | [AIT v2_0](public/ait-v2/README.md) | 11 154 строки | Один узел, четыре журнала, четыре файла разметки |

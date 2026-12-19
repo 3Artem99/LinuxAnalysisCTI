@@ -15,7 +15,9 @@ class PortalTest(unittest.TestCase):
 
     def test_six_lessons_and_navigation(self):
         self.assertTrue(self.page.startswith(build.MARKER))
-        self.assertEqual(self.page.count('<template id="lesson-'), 6)
+        self.assertEqual(self.page.count('<template id="lesson-'), 7)
+        self.assertEqual(self.page.count('class="tile '), 6)
+        self.assertIn('href="#lab07" id="bonus"', self.page)
         for number in build.NUMBERS:
             with self.subTest(lab=number):
                 self.assertIn(f'href="#lab{number}" class="tile ', self.page)
@@ -37,8 +39,23 @@ class PortalTest(unittest.TestCase):
             lesson = (build.LESSONS / f"{number}.html").read_text(encoding="utf-8")
             directory = build.image_dir(number)
             originals.extend(build.svg(directory / name) for name in build.IMAGE.findall(lesson))
-        self.assertEqual(len(images), 40)
+        self.assertEqual(len(originals), 42)
+        bonus = (build.LESSONS / "07.html").read_text(encoding="utf-8")
+        originals.extend(build.svg(build.image_dir("07") / name) for name in build.IMAGE.findall(bonus))
         self.assertEqual(images, originals)
+
+    def test_research_screenshots(self):
+        lesson = (build.LESSONS / "07.html").read_text(encoding="utf-8")
+        directory = build.image_dir("07")
+        guide = (directory.parent / "virtualbox" / "README.md").read_text(encoding="utf-8")
+        standalone = build.research_guide().decode("utf-8")
+        self.assertIn("ssh32-check.svg", build.IMAGE.findall(lesson))
+        for name in build.IMAGE.findall(lesson):
+            self.assertIn(f"](../images/{name})", guide)
+            self.assertIn(build.data_uri(build.svg(directory / name)), standalone)
+        self.assertNotIn('src="images/', standalone)
+        self.assertIn('id="viewer"', standalone)
+        self.assertIn("mountViewer(document)", standalone)
 
     def test_rebuild_preserves_unrelated_files(self):
         with tempfile.TemporaryDirectory() as temp:
